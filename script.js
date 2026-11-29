@@ -46,7 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Email links
   document.querySelectorAll(".js-email").forEach((a) => {
     a.href = `mailto:${CONTACT_EMAIL}`;
-    a.textContent = CONTACT_EMAIL;
+    if (!a.hasAttribute("data-icon")) a.textContent = CONTACT_EMAIL;
   });
 
   // Footer year

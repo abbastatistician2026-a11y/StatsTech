@@ -315,6 +315,11 @@ p { margin: 0; }
 .form__note.is-error { color: #DC2626; }
 
 /* footer */
+.social { display: flex; gap: 10px; margin-top: 22px; }
+.social a { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); transition: background .2s, border-color .2s, transform .2s; }
+.social a:hover { background: rgba(45,212,191,.12); border-color: rgba(94,234,212,.4); transform: translateY(-2px); }
+.social svg { width: 18px; height: 18px; fill: rgba(230,244,242,.8); }
+.social a:hover svg { fill: var(--teal-300); }
 .footer { background: var(--navy-950); color: rgba(230,244,242,.6); padding: 80px 0 30px; }
 .footer__inner { display: flex; justify-content: space-between; gap: 60px; flex-wrap: wrap; }
 .footer__brand { max-width: 320px; }

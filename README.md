@@ -139,7 +139,7 @@ All text is in `index.html`, grouped by section with comments such as
   Play Store page or `https://wordgames.statstech.in`.
 - **Upcoming apps**: the three `pipeline__card` blocks under Word Games India.
 - **Colours**: the `:root { … }` block at the top of `styles.css`.
-- **LinkedIn link**: the `CONTACT` section of `index.html`.
+- **LinkedIn / YouTube links**: the `CONTACT` section and the footer `social` icons in `index.html`.
 
 The game preview, chart and statistics in the hero and product sections are illustrative visuals,
 not real client data.
