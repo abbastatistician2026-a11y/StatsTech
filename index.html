@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>StatsTech — Statistical Consultancy &amp; Data-Driven Products</title>
-  <meta name="description" content="StatsTech is a data-driven statistical consultancy making high-quality analytics accessible and affordable for students, researchers and institutions — and the studio behind Word Games India." />
+  <meta name="description" content="StatsTech is a data-driven statistical consultancy making high-quality analytics accessible and affordable for students, researchers and institutions — and the studio behind Word Games India, now live at wordgameindia.statstech.in." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJTdGF0c1RlY2giPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiYXIiIHgxPSIwIiB5MT0iMSIgeDI9IjAiIHkyPSIwIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMEU3Qzg2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJERDRCRiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYXJyb3ciIHgxPSIwIiB5MT0iMSIgeDI9IjEiIHkyPSIwIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMTRCOEE2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzVFRUFENCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwQjFGMkUiLz4KICA8cmVjdCB4PSIxMiIgeT0iMzgiIHdpZHRoPSI3IiBoZWlnaHQ9IjE0IiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIiBvcGFjaXR5PSIuNzUiLz4KICA8cmVjdCB4PSIyMyIgeT0iMzEiIHdpZHRoPSI3IiBoZWlnaHQ9IjIxIiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIiBvcGFjaXR5PSIuODUiLz4KICA8cmVjdCB4PSIzNCIgeT0iMjUiIHdpZHRoPSI3IiBoZWlnaHQ9IjI3IiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIiBvcGFjaXR5PSIuOTUiLz4KICA8cmVjdCB4PSI0NSIgeT0iMTgiIHdpZHRoPSI3IiBoZWlnaHQ9IjM0IiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIi8+CiAgPHBhdGggZD0iTTEwIDMxIEwyMiAyMSBMMzAgMjYgTDQ3IDExIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjYXJyb3cpIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTQwIDEwLjUgTDQ4LjUgOS41IEw0Ny41IDE4IiBmaWxsPSJub25lIiBzdHJva2U9IiM1RUVBRDQiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -145,6 +145,23 @@ p { margin: 0; }
 .panel__dots i:first-child { background: #F87171; } .panel__dots i:nth-child(2) { background: #FBBF24; } .panel__dots i:nth-child(3) { background: #34D399; }
 .panel__title { font: 500 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: rgba(230,244,242,.55); }
 .panel__body { padding: 22px; }
+.badge.badge--live { background: #34D399; color: #04231F; }
+.badge.badge--live .badge__pulse { background: #065F46; animation-name: pulse-live; }
+@keyframes pulse-live { 0% { box-shadow: 0 0 0 0 rgba(6,95,70,.6); } 100% { box-shadow: 0 0 0 10px rgba(6,95,70,0); } }
+.product__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+.product__url { color: var(--teal-300); font-weight: 600; font-size: 15px; border-bottom: 1px solid rgba(94,234,212,.35); }
+.product__url:hover { color: #fff; }
+a.product__visual { display: block; }
+.announce {
+  display: inline-flex; align-items: center; gap: 10px; margin-bottom: 14px; padding: 6px 14px 6px 6px; border-radius: 999px;
+  font-size: 14px; font-weight: 600; color: #fff; background: rgba(52,211,153,.1); border: 1px solid rgba(52,211,153,.35);
+  transition: background .2s, border-color .2s;
+}
+.announce:hover { background: rgba(52,211,153,.18); border-color: rgba(52,211,153,.6); }
+.announce__tag { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: #04231F; background: #34D399; padding: 4px 9px; border-radius: 999px; }
+.announce svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.announce:hover svg { transform: translateX(3px); }
+.hero__copy { display: flex; flex-direction: column; align-items: flex-start; }
 .chart { width: 100%; height: auto; }
 .chart__grid line { stroke: rgba(255,255,255,.07); }
 .chart__band { fill: url(#area); }
@@ -398,6 +415,7 @@ p { margin: 0; }
         <a href="#about">About</a>
         <a href="#services">Services</a>
         <a href="#products">Products</a>
+        <a href="https://wordgameindia.statstech.in" target="_blank" rel="noopener">Play Word Games ↗</a>
         <a href="#process">Process</a>
         <a href="#contact" class="btn btn--sm btn--primary">Get a Consultation</a>
       </nav>
@@ -416,6 +434,7 @@ p { margin: 0; }
     </div>
     <div class="container hero__inner">
       <div class="hero__copy reveal">
+        <a class="announce" href="https://wordgameindia.statstech.in" target="_blank" rel="noopener"><span class="announce__tag">New</span> Word Games India is live — play now <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" /></svg></a>
         <p class="eyebrow"><span class="dot"></span> Statistical Consultancy · Data Products</p>
         <h1>Rigorous statistics.<br /><em>Made accessible.</em></h1>
         <p class="lead">
@@ -427,7 +446,7 @@ p { margin: 0; }
           <a href="#contact" class="btn btn--primary">Start your analysis
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" /></svg>
           </a>
-          <a href="#products" class="btn btn--ghost">Meet Word Games India</a>
+          <a href="https://wordgameindia.statstech.in" target="_blank" rel="noopener" class="btn btn--ghost">Play Word Games India</a>
         </div>
         <ul class="hero__meta">
           <li><strong>2023</strong><span>Founded</span></li>
@@ -603,7 +622,7 @@ p { margin: 0; }
 
       <article class="product reveal">
         <div class="product__copy">
-          <span class="badge"><span class="badge__pulse"></span> Launching now</span>
+          <span class="badge badge--live"><span class="badge__pulse"></span> Now live</span>
           <h3>Word Games India</h3>
           <p class="product__tag">A StatsTech product</p>
           <p>
@@ -618,11 +637,13 @@ p { margin: 0; }
             <li>Built in India, for players everywhere</li>
           </ul>
           <div class="product__cta">
-            <a href="#contact" class="btn btn--primary">Get launch updates</a>
+            <a href="https://wordgameindia.statstech.in" target="_blank" rel="noopener" class="btn btn--primary">Play now — free
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" /></svg></a>
+            <a href="https://wordgameindia.statstech.in" target="_blank" rel="noopener" class="product__url">wordgameindia.statstech.in</a>
           </div>
         </div>
 
-        <div class="product__visual" aria-hidden="true">
+        <a class="product__visual" href="https://wordgameindia.statstech.in" target="_blank" rel="noopener" aria-label="Play Word Games India">
           <div class="game">
             <div class="game__top">
               <span class="game__logo">WG<b>I</b></span>
@@ -640,7 +661,7 @@ p { margin: 0; }
               <div><strong>Lv 7</strong><span>Adaptive</span></div>
             </div>
           </div>
-        </div>
+        </a>
       </article>
 
       <div class="pipeline">
@@ -708,7 +729,7 @@ p { margin: 0; }
       <div class="contact__copy reveal">
         <p class="kicker">Let's talk data</p>
         <h2>Ready to simplify your data challenge?</h2>
-        <p>Tell us a little about your project and we'll get back to you with next steps. Prefer to stay updated on Word Games India? Choose it from the list.</p>
+        <p>Tell us a little about your project and we'll get back to you with next steps. Played Word Games India? We'd love your feedback — choose it from the list.</p>
         <ul class="contact__list">
           <li>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11Z" /><circle cx="12" cy="10" r="2.5" /></svg>
@@ -749,7 +770,7 @@ p { margin: 0; }
               <option>Statistical analysis</option>
               <option>Clinical / medical data</option>
               <option>1-on-1 consultation</option>
-              <option>Word Games India updates</option>
+              <option>Word Games India feedback</option>
               <option>Partnership</option>
             </select>
           </label>
@@ -793,7 +814,7 @@ p { margin: 0; }
         </div>
         <div>
           <h5>Products</h5>
-          <a href="#products">Word Games India</a><a href="#products">Upcoming Apps</a>
+          <a href="https://wordgameindia.statstech.in" target="_blank" rel="noopener">Play Word Games India ↗</a><a href="#products">Upcoming Apps</a>
         </div>
       </div>
     </div>

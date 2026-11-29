@@ -207,9 +207,9 @@ fetch mail from that mailbox, so everything still arrives in statstech2023@gmail
 All text is in `index.html`, grouped by section with comments such as
 `<!-- ============ PRODUCTS ============ -->`.
 
-- **Word Games India**: the `PRODUCTS` section. When the game is live, change the
-  *"Get launch updates"* button's `href="#contact"` to the game's link, for example the
-  Play Store page or `https://wordgames.statstech.in`.
+- **Word Games India**: the `PRODUCTS` section. The game is live at
+  https://wordgameindia.statstech.in and linked from the menu, the "New" banner at the top,
+  the product card and the footer. To change the link, search `index.html` for `wordgameindia`.
 - **Upcoming apps**: the three `pipeline__card` blocks under Word Games India.
 - **Colours**: the `:root { … }` block at the start of the `<style>` section in `index.html`.
 - **LinkedIn / YouTube links**: the `CONTACT` section and the footer `social` icons in `index.html`.
