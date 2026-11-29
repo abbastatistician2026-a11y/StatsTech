@@ -41,70 +41,141 @@ addressed to this email. It needs no server, so it works on every hosting option
 
 ---
 
-## Step 2 — Put the site online
+## Step 2 — Put the site online (click-by-click)
 
-First check what you bought from GoDaddy. Sign in at **godaddy.com → My Products**:
+### Why you can't find "hosting" options in GoDaddy
 
-- If you see **Web Hosting** or **cPanel** (not only the domain) → use **Option A**.
-- If you see **only the domain `statstech.in`** → use **Option B** (free hosting). You don't need
-  to buy GoDaddy hosting.
+A **domain** (statstech.in) is only a name, like a phone number. A website also needs **hosting**:
+a computer that stores `index.html` and shows it to visitors. If you bought only the domain from
+GoDaddy, its account has no upload or File Manager option. That's normal.
 
-> Don't use GoDaddy's **Websites + Marketing** (website builder) product for this. It can't host
-> your own HTML files.
+You don't need to buy hosting. The plan below hosts the site **free on GitHub**, where the code
+already lives, and then points **statstech.in** at it from GoDaddy. It has two parts:
 
-### Option A — GoDaddy Web Hosting (cPanel)
+- **Part 1 (GitHub):** turn the code into a live website.
+- **Part 2 (GoDaddy):** connect statstech.in to that website.
 
-1. **My Products → Web Hosting → Manage → cPanel Admin**.
-2. Open **File Manager** and go into the **`public_html`** folder.
-3. Delete any placeholder files there, such as a default `index.html` or `default.html`.
-4. Click **Upload** and upload **`index.html`**. That single file is the whole website.
-   (Uploading `CNAME` too is harmless but not needed on GoDaddy.)
-5. When you bought hosting along with the domain, GoDaddy normally connects the domain
-   automatically. Open **https://statstech.in**. A new domain can take up to an hour to work.
-6. **HTTPS (padlock):** in cPanel, open **SSL/TLS Status**, select statstech.in and
-   www.statstech.in, then click **Run AutoSSL**. Most GoDaddy plans include this. If yours doesn't,
-   GoDaddy will offer to sell you an SSL certificate. Option B below includes HTTPS for free.
+Use a laptop or desktop browser. The phone apps hide some of these settings.
 
-Each later update works the same way: upload the changed file to `public_html` and replace the old one.
+---
 
-### Option B — Free hosting on GitHub Pages + your GoDaddy domain
+### Part 1 — Publish the site on GitHub Pages (about 5 minutes)
 
-This code already lives in the GitHub repository `abbastatistician2026-a11y/statstech`.
+**1.1 Open the repository**
 
-**B1. Turn on GitHub Pages**
+1. Go to **https://github.com** and sign in.
+2. Open **https://github.com/abbastatistician2026-a11y/StatsTech**.
 
-1. Merge this site into the repository's main branch.
-2. On a free GitHub plan, the repository must be **Public** for Pages to work:
-   **Settings → General → Danger Zone → Change visibility**. The site contains no secrets.
-3. Open **Settings → Pages**. Under **Build and deployment**, set *Source* to
-   **Deploy from a branch**, then choose branch **main** and folder **/ (root)**, and click **Save**.
-4. In **Custom domain**, enter `statstech.in` and click **Save**.
+**1.2 Make the repository public** (GitHub's free plan only hosts websites from public repositories)
 
-**B2. Point the domain at GitHub (in GoDaddy)**
+1. Click **Settings**, the ⚙️ tab in the row under the repository name (if you don't see it, click
+   **⋯** at the end of that row).
+2. Stay on the **General** page and scroll to the very bottom, to the red **Danger Zone** box.
+3. Click **Change visibility → Change to public**, then confirm with the buttons and typing that
+   GitHub asks for.
+   The site files contain nothing private, only what visitors will see anyway.
 
-1. **godaddy.com → My Products → statstech.in → DNS** (or **Manage DNS**).
-2. Delete any existing **A** record named `@`, such as GoDaddy's "Parked" record or a
-   website-builder record.
-3. Add these four **A** records:
+**1.3 Turn on Pages**
 
-   | Type | Name | Value            | TTL      |
-   |------|------|------------------|----------|
-   | A    | @    | 185.199.108.153  | 1 Hour   |
-   | A    | @    | 185.199.109.153  | 1 Hour   |
-   | A    | @    | 185.199.110.153  | 1 Hour   |
-   | A    | @    | 185.199.111.153  | 1 Hour   |
+1. Still in **Settings**, click **Pages** in the left menu, under *Code and automation*.
+2. Under **Build and deployment → Source**, choose **Deploy from a branch**.
+3. Under **Branch**, open the first drop-down and select the branch that contains the website:
+   **`claude/dreamy-turing-s5jrp2`**. If you've already merged the website into **`main`**,
+   choose `main` instead.
+4. In the second drop-down, keep **`/ (root)`**, then click **Save**.
+5. Wait 1–2 minutes and refresh the page. At the top it will say **"Your site is live at
+   https://abbastatistician2026-a11y.github.io/StatsTech/"**. Click **Visit site** to check it.
 
-4. Edit (or add) the **CNAME** record named `www` so that it points to
-   `abbastatistician2026-a11y.github.io`.
-5. Check **Forwarding** on the same page and remove any domain forwarding there. Forwarding
-   overrides these records.
-6. Wait from 15 minutes up to 24 hours. Then go back to GitHub **Settings → Pages**, wait for the
-   green "DNS check successful", and tick **Enforce HTTPS**.
+**1.4 Tell GitHub your domain name**
 
-After that, every change you push to `main` goes live automatically within about a minute.
+1. On the same **Pages** settings page, find **Custom domain**.
+2. Type `statstech.in` and click **Save**.
+3. GitHub will show a red or yellow warning such as "DNS check unsuccessful". **That's expected**,
+   because GoDaddy isn't connected yet. Leave this tab open and move on to Part 2.
 
-> Netlify and Cloudflare Pages work too: drag the project folder onto their dashboard and they
-> show you the DNS records to add in GoDaddy.
+---
+
+### Part 2 — Connect statstech.in in GoDaddy (about 10 minutes)
+
+**2.1 Open the DNS page of your domain**
+
+1. Go to **https://www.godaddy.com** and click **Sign In**, top right.
+2. Click your **name / profile icon** (top right) → **My Products**.
+3. In the **Domains** section, find **statstech.in** and click **DNS**, or **Manage DNS**.
+   If you only see the domain name, click it to open **Domain Settings**, then click the **DNS**
+   tab at the top.
+   (Shortcut: https://dcc.godaddy.com/control/portfolio → click **statstech.in** → **DNS** tab.)
+4. You're now on the **DNS Records** page: a table with *Type, Name, Data, TTL* columns.
+
+**2.2 Replace the "Parked" record**
+
+1. In the table, find the row with **Type `A`**, **Name `@`**. Its Data usually says **Parked** or
+   shows an IP number.
+2. Click the **pencil ✏️ (Edit)** icon at the end of that row.
+3. Replace the **Value / Data** with `185.199.108.153` and click **Save**.
+
+**2.3 Add three more A records**
+
+Click **Add New Record**, above the table on the right, and fill in:
+
+| Type | Name | Value           | TTL                |
+|------|------|-----------------|--------------------|
+| A    | @    | 185.199.109.153 | 1 Hour (default)   |
+
+Click **Save**. Then repeat **Add New Record** twice more with the values `185.199.110.153`
+and `185.199.111.153`.
+
+When you're done there should be **four** `A` records named `@`, ending in **108**, **109**,
+**110** and **111**.
+
+**2.4 Point "www" to GitHub**
+
+1. Find the row with **Type `CNAME`** and **Name `www`**. Its Data usually says `@`.
+2. Click **✏️ Edit**, change the **Value** to `abbastatistician2026-a11y.github.io`, and click **Save**.
+   If there is no `www` row, use **Add New Record** with Type **CNAME**, Name **www** and that value.
+
+**2.5 Remove anything that would override this**
+
+- Scroll down the same DNS page to **Forwarding**. If **Domain** forwarding is set, click
+  **Delete** or **Remove**.
+- If GoDaddy shows **"Your domain is connected to Websites + Marketing / Airo"** (its website
+  builder), disconnect that first. Otherwise GoDaddy keeps replacing your A record.
+- **Don't touch** any **MX**, **TXT** or **NS** records. They're for email and the domain itself.
+
+**2.6 Wait, then switch on the padlock 🔒**
+
+1. DNS changes take **15 minutes to a few hours** (rarely up to 48 hours).
+2. Go back to GitHub → **Settings → Pages**. When it says **"DNS check successful"**, tick
+   **Enforce HTTPS**. If the box is greyed out, wait up to an hour for GitHub to issue the
+   certificate, then refresh.
+3. Open **https://statstech.in**. 🎉
+
+---
+
+### Updating the site later
+
+Every change saved to the branch that Pages publishes, through GitHub's ✏️ edit button or an
+upload, goes live automatically within about a minute. You never need to touch GoDaddy again.
+
+### Troubleshooting
+
+| What you see | What to do |
+|---|---|
+| GoDaddy's "This domain is parked" page | The old `A @ Parked` record is still there. Edit it as in 2.2. |
+| GitHub 404 "There isn't a GitHub Pages site here" | Repeat 1.3, make sure the right branch is selected, and wait 2 minutes. |
+| Page shows plain text or code | You're looking at the file on github.com. Use the *Visit site* link instead. |
+| "Not secure" warning | Wait for "DNS check successful", then tick **Enforce HTTPS** (2.6). |
+| Works at statstech.in but not www | Check the `www` CNAME record (2.4). |
+
+### If you did buy GoDaddy Web Hosting (cPanel)
+
+Use this only if **My Products** lists a **Web Hosting** plan, not just the domain.
+
+1. **My Products → Web Hosting → Manage → cPanel Admin → File Manager**.
+2. Open the **`public_html`** folder and delete placeholder files like `default.html`.
+3. Click **Upload** and upload **`index.html`**. That one file is the whole website.
+4. In cPanel, open **SSL/TLS Status** and click **Run AutoSSL** for the padlock.
+In this case, skip Parts 1 and 2: GoDaddy connects the domain to its own hosting automatically.
 
 ---
 
