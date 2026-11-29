@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StatsTech — Statistical Consultancy &amp; Data-Driven Products</title>
+  <meta name="description" content="StatsTech is a data-driven statistical consultancy making high-quality analytics accessible and affordable for students, researchers and institutions — and the studio behind Word Games India." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="top">
+    <div class="container nav__inner">
+      <a href="#top" class="brand" aria-label="StatsTech home">
+        <img src="assets/logo-mark.svg" alt="" width="38" height="38" />
+        <span class="brand__word">Stats<span>Tech</span></span>
+      </a>
+      <nav class="nav__links" id="navLinks" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#products">Products</a>
+        <a href="#process">Process</a>
+        <a href="#contact" class="btn btn--sm btn--primary">Get a Consultation</a>
+      </nav>
+      <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero__bg" aria-hidden="true">
+      <div class="hero__grid"></div>
+      <div class="hero__glow hero__glow--a"></div>
+      <div class="hero__glow hero__glow--b"></div>
+    </div>
+    <div class="container hero__inner">
+      <div class="hero__copy reveal">
+        <p class="eyebrow"><span class="dot"></span> Statistical Consultancy · Data Products</p>
+        <h1>Rigorous statistics.<br /><em>Made accessible.</em></h1>
+        <p class="lead">
+          StatsTech turns raw clinical, medical and research data into accurate, publication-ready
+          insight — and now brings advanced statistical methods to everyday life through
+          games and apps built for real people.
+        </p>
+        <div class="hero__cta">
+          <a href="#contact" class="btn btn--primary">Start your analysis
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" /></svg>
+          </a>
+          <a href="#products" class="btn btn--ghost">Meet Word Games India</a>
+        </div>
+        <ul class="hero__meta">
+          <li><strong>2023</strong><span>Founded</span></li>
+          <li><strong>India</strong><span>Headquartered</span></li>
+          <li><strong>Worldwide</strong><span>Clients served</span></li>
+        </ul>
+      </div>
+
+      <div class="hero__visual reveal" aria-hidden="true">
+        <div class="panel">
+          <div class="panel__head">
+            <span class="panel__dots"><i></i><i></i><i></i></span>
+            <span class="panel__title">regression_summary.R</span>
+          </div>
+          <div class="panel__body">
+            <svg class="chart" viewBox="0 0 360 200">
+              <defs>
+                <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#2DD4BF" stop-opacity=".35" />
+                  <stop offset="1" stop-color="#2DD4BF" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <g class="chart__grid">
+                <line x1="0" y1="40" x2="360" y2="40" /><line x1="0" y1="90" x2="360" y2="90" />
+                <line x1="0" y1="140" x2="360" y2="140" /><line x1="0" y1="190" x2="360" y2="190" />
+              </g>
+              <path class="chart__band" d="M10 170 L360 40 L360 80 L10 196 Z" />
+              <g class="chart__pts">
+                <circle cx="22" cy="176" r="4" /><circle cx="48" cy="160" r="4" /><circle cx="70" cy="171" r="4" />
+                <circle cx="96" cy="144" r="4" /><circle cx="120" cy="150" r="4" /><circle cx="146" cy="128" r="4" />
+                <circle cx="170" cy="136" r="4" /><circle cx="196" cy="112" r="4" /><circle cx="220" cy="118" r="4" />
+                <circle cx="246" cy="94" r="4" /><circle cx="270" cy="101" r="4" /><circle cx="296" cy="76" r="4" />
+                <circle cx="320" cy="82" r="4" /><circle cx="344" cy="58" r="4" />
+              </g>
+              <path class="chart__line" d="M10 183 L360 60" />
+            </svg>
+            <div class="stats-row">
+              <div><span>R²</span><strong>0.912</strong></div>
+              <div><span>β₁</span><strong>0.347</strong></div>
+              <div><span>p-value</span><strong>&lt; 0.001</strong></div>
+              <div><span>95% CI</span><strong>[0.31, 0.38]</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="float-card float-card--a">
+          <span class="float-card__label">ANOVA · F(3, 116)</span>
+          <strong>24.81</strong>
+          <span class="tag tag--ok">significant</span>
+        </div>
+        <div class="float-card float-card--b">
+          <div class="bars"><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:52%"></i><i style="--h:88%"></i><i style="--h:74%"></i></div>
+          <span class="float-card__label">Descriptives ready</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="toolbelt reveal">
+        <span class="toolbelt__label">Analytics across</span>
+        <ul>
+          <li>SPSS</li><li>R</li><li>SAS</li><li>Python</li><li>Stata-ready outputs</li><li>Excel</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section" id="about">
+    <div class="container about">
+      <div class="about__intro reveal">
+        <p class="kicker">About StatsTech</p>
+        <h2>High-quality analytics shouldn't be a privilege.</h2>
+      </div>
+      <div class="about__body reveal">
+        <p>
+          StatsTech is a data-driven statistical consultancy dedicated to making high-quality analytics
+          accessible and affordable for students, researchers and institutions. We specialise in analysing
+          clinical, medical and diverse raw datasets using advanced statistical techniques, delivering
+          accurate and actionable insights for academic research, publications and project support.
+        </p>
+        <p>
+          Whether you're a graduate student preparing a thesis, a doctoral researcher running experiments,
+          or a healthcare team handling sensitive trial data — we're here to simplify your data challenges.
+        </p>
+        <div class="purpose">
+          <div class="purpose__icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3Zm-2.5 17h5" /></svg>
+          </div>
+          <div>
+            <h3>Our purpose</h3>
+            <p>To support aspiring minds and research communities by removing the financial and technical barriers in data analysis.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="audience">
+        <article class="audience__card reveal">
+          <span class="audience__num">01</span>
+          <h3>Students</h3>
+          <p>Master's and undergraduate dissertations, assignments and projects — explained so you can defend every number.</p>
+        </article>
+        <article class="audience__card reveal">
+          <span class="audience__num">02</span>
+          <h3>Researchers &amp; Scholars</h3>
+          <p>PhD theses, journal manuscripts and reviewer responses with methods that hold up to scrutiny.</p>
+        </article>
+        <article class="audience__card reveal">
+          <span class="audience__num">03</span>
+          <h3>Healthcare &amp; Institutions</h3>
+          <p>Clinical and medical datasets handled with care, confidentiality and reproducible workflows.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="section section--tint" id="services">
+    <div class="container">
+      <div class="section__head reveal">
+        <p class="kicker">What we offer</p>
+        <h2>End-to-end statistical support,<br />from raw data to final report.</h2>
+      </div>
+
+      <div class="services">
+        <article class="service reveal">
+          <div class="service__icon"><svg viewBox="0 0 24 24"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2" /></svg></div>
+          <h3>Descriptive &amp; Inferential Analysis</h3>
+          <p>Summaries, distributions, confidence intervals and estimation that tell the true story of your sample.</p>
+        </article>
+        <article class="service reveal">
+          <div class="service__icon"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6" /></svg></div>
+          <h3>Clinical &amp; Medical Data Interpretation</h3>
+          <p>Trial and patient data, survival and diagnostic accuracy analyses interpreted with clinical context.</p>
+        </article>
+        <article class="service reveal">
+          <div class="service__icon"><svg viewBox="0 0 24 24"><path d="M4 19 20 5M5 9h.01M9 13h.01M13 8h.01M15 15h.01M19 11h.01" /></svg></div>
+          <h3>Regression, ANOVA &amp; Hypothesis Testing</h3>
+          <p>Linear, logistic and mixed models, ANOVA/ANCOVA, parametric and non-parametric tests — chosen correctly.</p>
+        </article>
+        <article class="service reveal">
+          <div class="service__icon"><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4M14 5l-4 14" /></svg></div>
+          <h3>SPSS, R, SAS &amp; Python Support</h3>
+          <p>Analysis in the software you need, with clean syntax and scripts you can rerun and submit.</p>
+        </article>
+        <article class="service reveal">
+          <div class="service__icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 10h16M10 10v10" /></svg></div>
+          <h3>Graphical &amp; Tabular Reporting</h3>
+          <p>Journal-style tables and publication-quality figures formatted to APA and common style guides.</p>
+        </article>
+        <article class="service reveal">
+          <div class="service__icon"><svg viewBox="0 0 24 24"><path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2 20c0-3 2.7-5 6-5s6 2 6 5m0-5c.6-.2 1.3-.3 2-.3 3.3 0 6 2 6 5" /></svg></div>
+          <h3>1-on-1 Consultation</h3>
+          <p>Personal sessions for students and scholars — study design, method selection and result walkthroughs.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRODUCTS ============ -->
+  <section class="section section--dark" id="products">
+    <div class="hero__glow hero__glow--c" aria-hidden="true"></div>
+    <div class="container">
+      <div class="section__head section__head--light reveal">
+        <p class="kicker kicker--light">StatsTech Products</p>
+        <h2>Statistics you can <em>play</em> with.</h2>
+        <p class="section__sub">
+          Beyond consulting, we build games and apps powered by advanced statistical methods —
+          practical, delightful tools designed around how people actually use them.
+        </p>
+      </div>
+
+      <article class="product reveal">
+        <div class="product__copy">
+          <span class="badge"><span class="badge__pulse"></span> Launching now</span>
+          <h3>Word Games India</h3>
+          <p class="product__tag">A StatsTech product</p>
+          <p>
+            Word Games India is a collection of word games built for Indian players — engineered with
+            the same statistical thinking we bring to research. Puzzles are shaped by language data,
+            difficulty adapts to how you play, and your progress is measured meaningfully.
+          </p>
+          <ul class="checks">
+            <li>Puzzles generated from real letter- and word-frequency analysis</li>
+            <li>Adaptive difficulty that learns from your play</li>
+            <li>Personal stats &amp; streaks that show genuine improvement</li>
+            <li>Built in India, for players everywhere</li>
+          </ul>
+          <div class="product__cta">
+            <a href="#contact" class="btn btn--primary">Get launch updates</a>
+          </div>
+        </div>
+
+        <div class="product__visual" aria-hidden="true">
+          <div class="game">
+            <div class="game__top">
+              <span class="game__logo">WG<b>I</b></span>
+              <span class="game__streak">🔥 12-day streak</span>
+            </div>
+            <div class="board" id="board">
+              <div class="row"><i class="s-miss">D</i><i class="s-near">A</i><i class="s-miss">T</i><i class="s-hit">A</i><i class="s-miss">S</i></div>
+              <div class="row"><i class="s-hit">M</i><i class="s-hit">A</i><i class="s-near">N</i><i class="s-miss">G</i><i class="s-hit">O</i></div>
+              <div class="row row--win"><i class="s-hit">M</i><i class="s-hit">A</i><i class="s-hit">S</i><i class="s-hit">A</i><i class="s-hit">L</i></div>
+              <div class="row"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="game__stats">
+              <div><strong>94%</strong><span>Win rate</span></div>
+              <div><strong>3.4</strong><span>Avg guesses</span></div>
+              <div><strong>Lv 7</strong><span>Adaptive</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="pipeline">
+        <article class="pipeline__card reveal">
+          <span class="pill">In development</span>
+          <h4>Stat Learning Apps</h4>
+          <p>Bite-sized, interactive ways to understand probability, distributions and inference.</p>
+        </article>
+        <article class="pipeline__card reveal">
+          <span class="pill">In development</span>
+          <h4>Smart Analytics Tools</h4>
+          <p>Lightweight apps that apply robust statistical methods to everyday decisions.</p>
+        </article>
+        <article class="pipeline__card reveal">
+          <span class="pill">Exploring</span>
+          <h4>Research Utilities</h4>
+          <p>Sample-size, power and reporting helpers for students and scholars.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS ============ -->
+  <section class="section" id="process">
+    <div class="container">
+      <div class="section__head reveal">
+        <p class="kicker">How we work</p>
+        <h2>A clear, collaborative process.</h2>
+      </div>
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step__n">1</span>
+          <h3>Share your brief</h3>
+          <p>Tell us about your objectives, dataset and deadline. We'll respond with clarifying questions.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step__n">2</span>
+          <h3>Plan &amp; quote</h3>
+          <p>We propose the right methods and a transparent, student-friendly quote before any work begins.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step__n">3</span>
+          <h3>Analyse &amp; report</h3>
+          <p>Clean data, run the analysis and deliver tables, figures and written interpretation.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step__n">4</span>
+          <h3>Walkthrough &amp; revisions</h3>
+          <p>We explain the results 1-on-1 and support you through feedback and reviewer comments.</p>
+        </li>
+      </ol>
+
+      <div class="values">
+        <div class="value reveal"><h4>Affordable</h4><p>Pricing designed for students and early-career researchers.</p></div>
+        <div class="value reveal"><h4>Confidential</h4><p>Your data and research are handled privately and securely.</p></div>
+        <div class="value reveal"><h4>Accurate</h4><p>Methodologically sound analyses you can confidently defend.</p></div>
+        <div class="value reveal"><h4>Explained</h4><p>We don't just hand over numbers — we help you understand them.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section section--tint" id="contact">
+    <div class="container contact">
+      <div class="contact__copy reveal">
+        <p class="kicker">Let's talk data</p>
+        <h2>Ready to simplify your data challenge?</h2>
+        <p>Tell us a little about your project and we'll get back to you with next steps. Prefer to stay updated on Word Games India? Choose it from the list.</p>
+        <ul class="contact__list">
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11Z" /><circle cx="12" cy="10" r="2.5" /></svg>
+            Based in India · Serving clients worldwide
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6" /></svg>
+            <a href="#" class="js-email">info@statstech.in</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 10v6m0-9v.01M12 16v-4a2 2 0 0 1 4 0v4m-4-6v6" /></svg>
+            <a href="https://www.linkedin.com/company/107896567/" target="_blank" rel="noopener">StatsTech on LinkedIn</a>
+          </li>
+        </ul>
+      </div>
+
+      <form class="form reveal" id="contactForm" novalidate>
+        <div class="form__row">
+          <label>Full name<input type="text" name="name" required autocomplete="name" /></label>
+          <label>Email<input type="email" name="email" required autocomplete="email" /></label>
+        </div>
+        <div class="form__row">
+          <label>I am a
+            <select name="role">
+              <option>Student</option>
+              <option>PhD / Researcher</option>
+              <option>Healthcare professional</option>
+              <option>Institution / Organisation</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>Interested in
+            <select name="interest">
+              <option>Statistical analysis</option>
+              <option>Clinical / medical data</option>
+              <option>1-on-1 consultation</option>
+              <option>Word Games India updates</option>
+              <option>Partnership</option>
+            </select>
+          </label>
+        </div>
+        <label>Project details<textarea name="message" rows="5" placeholder="Objectives, dataset size, software preference, deadline…"></textarea></label>
+        <button type="submit" class="btn btn--primary btn--block">Send enquiry</button>
+        <p class="form__note" id="formNote" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#top" class="brand brand--light">
+          <img src="assets/logo-mark.svg" alt="" width="36" height="36" />
+          <span class="brand__word">Stats<span>Tech</span></span>
+        </a>
+        <p>Data-driven statistical consultancy and the studio behind Word Games India.</p>
+      </div>
+      <div class="footer__cols">
+        <div>
+          <h5>Company</h5>
+          <a href="#about">About</a><a href="#process">Process</a><a href="#contact">Contact</a>
+        </div>
+        <div>
+          <h5>Services</h5>
+          <a href="#services">Data Analysis</a><a href="#services">Clinical Data</a><a href="#services">Consultation</a>
+        </div>
+        <div>
+          <h5>Products</h5>
+          <a href="#products">Word Games India</a><a href="#products">Upcoming Apps</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© <span id="year">2026</span> StatsTech. All rights reserved.</span>
+      <span>Data Infrastructure &amp; Analytics · Est. 2023 · India</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
