@@ -1,6 +1,6 @@
 // ============ StatsTech site script ============
 // Change this to the mailbox you create for statstech.in (see README).
-const CONTACT_EMAIL = "info@statstech.in";
+const CONTACT_EMAIL = "statstech2023@gmail.com";
 
 document.addEventListener("DOMContentLoaded", () => {
   const nav = document.querySelector(".nav");

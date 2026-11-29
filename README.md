@@ -24,16 +24,15 @@ CNAME               ← tells GitHub Pages the domain is statstech.in (harmless 
 Download the project (on GitHub: **Code → Download ZIP**), unzip it, and double-click
 `index.html`. It opens in your browser exactly as it will look online.
 
-## Step 1 — Set your contact email
+## Step 1 — Contact email (already set)
 
-Open `script.js` and change the first line to the mailbox you want enquiries to reach:
+Enquiries go to **statstech2023@gmail.com**. This address is set on the first line of `script.js`:
 
 ```js
-const CONTACT_EMAIL = "info@statstech.in";
+const CONTACT_EMAIL = "statstech2023@gmail.com";
 ```
 
-> `info@statstech.in` only works once you create that mailbox (see **Step 4**). Until then you can
-> put any address you already use, such as a Gmail address.
+To use a different address later, change it there. The page picks it up everywhere it appears.
 
 The contact form opens the visitor's own email app with their enquiry already filled in and
 addressed to this email. It needs no server, so it works on every hosting option below.
@@ -113,9 +112,10 @@ After that, every change you push to `main` goes live automatically within about
 - Test on your phone. The menu turns into a ☰ button.
 - Send a test enquiry through the form.
 
-## Step 4 — Professional email (info@statstech.in)
+## Step 4 (optional) — Professional email (e.g. info@statstech.in)
 
-The domain doesn't include a mailbox. Choose one:
+The site already works with your Gmail address, so this step is optional. If you later want an
+address on your own domain, note that the domain doesn't include a mailbox. Choose one:
 
 - **GoDaddy Professional Email / Microsoft 365**: buy it under **My Products → Email**. GoDaddy
   adds the DNS records for you.
@@ -123,7 +123,9 @@ The domain doesn't include a mailbox. Choose one:
   Zoho gives you **MX** and **TXT** records. Add them in **GoDaddy → DNS**, the same page as above.
 
 Mail records (MX/TXT) and website records (A/CNAME) don't affect each other, so you can set up
-both. Afterwards, check that `CONTACT_EMAIL` in `script.js` uses this address.
+both. Afterwards, change `CONTACT_EMAIL` in `script.js` to the new address. Gmail can also
+fetch mail from that mailbox, so everything still arrives in statstech2023@gmail.com:
+**Gmail → Settings → Accounts and Import → Check mail from other accounts**.
 
 ---
 
