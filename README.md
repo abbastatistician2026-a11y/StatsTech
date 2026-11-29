@@ -5,11 +5,13 @@ launch of **Word Games India**.
 
 It is a plain static site, so there is no build step or database. Any web host can serve it.
 
+**The whole website is one file: `index.html`.** The design, animations, contact form and logo
+are all built into it, so it looks complete even if it is the only file you open or upload.
+The `assets` folder only holds logo files for your own use (LinkedIn, documents and so on).
+
 ```
-index.html          ← the page
-styles.css          ← all styling
-script.js           ← menu, animations, contact form (contact email is set here)
-assets/
+index.html          ← the complete website (styling and scripts are inside it)
+assets/             ← logo files for your own use; the website doesn't need them
   logo.svg          ← full logo (mark + "StatsTech"), vector
   logo.png          ← full logo, 1200×288 transparent PNG (for documents, email signatures)
   logo-mark.svg     ← icon only, vector (used as the browser-tab icon)
@@ -26,7 +28,7 @@ Download the project (on GitHub: **Code → Download ZIP**), unzip it, and doubl
 
 ## Step 1 — Contact email (already set)
 
-Enquiries go to **statstech2023@gmail.com**. This address is set on the first line of `script.js`:
+Enquiries go to **statstech2023@gmail.com**. This address is set near the bottom of `index.html`, at the start of the `<script>` section:
 
 ```js
 const CONTACT_EMAIL = "statstech2023@gmail.com";
@@ -55,11 +57,11 @@ First check what you bought from GoDaddy. Sign in at **godaddy.com → My Produc
 1. **My Products → Web Hosting → Manage → cPanel Admin**.
 2. Open **File Manager** and go into the **`public_html`** folder.
 3. Delete any placeholder files there, such as a default `index.html` or `default.html`.
-4. Click **Upload** and upload `index.html`, `styles.css`, `script.js` and `CNAME`.
-5. Click **+ Folder**, create a folder named **`assets`**, open it, and upload the four logo files.
-6. When you bought hosting along with the domain, GoDaddy normally connects the domain
+4. Click **Upload** and upload **`index.html`**. That single file is the whole website.
+   (Uploading `CNAME` too is harmless but not needed on GoDaddy.)
+5. When you bought hosting along with the domain, GoDaddy normally connects the domain
    automatically. Open **https://statstech.in**. A new domain can take up to an hour to work.
-7. **HTTPS (padlock):** in cPanel, open **SSL/TLS Status**, select statstech.in and
+6. **HTTPS (padlock):** in cPanel, open **SSL/TLS Status**, select statstech.in and
    www.statstech.in, then click **Run AutoSSL**. Most GoDaddy plans include this. If yours doesn't,
    GoDaddy will offer to sell you an SSL certificate. Option B below includes HTTPS for free.
 
@@ -123,7 +125,7 @@ address on your own domain, note that the domain doesn't include a mailbox. Choo
   Zoho gives you **MX** and **TXT** records. Add them in **GoDaddy → DNS**, the same page as above.
 
 Mail records (MX/TXT) and website records (A/CNAME) don't affect each other, so you can set up
-both. Afterwards, change `CONTACT_EMAIL` in `script.js` to the new address. Gmail can also
+both. Afterwards, change `CONTACT_EMAIL` in `index.html` to the new address. Gmail can also
 fetch mail from that mailbox, so everything still arrives in statstech2023@gmail.com:
 **Gmail → Settings → Accounts and Import → Check mail from other accounts**.
 
@@ -138,7 +140,7 @@ All text is in `index.html`, grouped by section with comments such as
   *"Get launch updates"* button's `href="#contact"` to the game's link, for example the
   Play Store page or `https://wordgames.statstech.in`.
 - **Upcoming apps**: the three `pipeline__card` blocks under Word Games India.
-- **Colours**: the `:root { … }` block at the top of `styles.css`.
+- **Colours**: the `:root { … }` block at the start of the `<style>` section in `index.html`.
 - **LinkedIn / YouTube links**: the `CONTACT` section and the footer `social` icons in `index.html`.
 
 The game preview, chart and statistics in the hero and product sections are illustrative visuals,
