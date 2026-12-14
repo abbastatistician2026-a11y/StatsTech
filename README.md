@@ -207,10 +207,17 @@ fetch mail from that mailbox, so everything still arrives in statstech2023@gmail
 All text is in `index.html`, grouped by section with comments such as
 `<!-- ============ PRODUCTS ============ -->`.
 
-- **Word Games India**: the `PRODUCTS` section. The game is live at
-  https://wordgameindia.statstech.in and linked from the menu, the "New" banner at the top,
-  the product card and the footer. To change the link, search `index.html` for `wordgameindia`.
-- **Upcoming apps**: the three `pipeline__card` blocks under Word Games India.
+- **Services**: statistical services are the six cards in the `SERVICES` section. Website, app,
+  dashboard and custom-tool services are in the dark **"Also from StatsTech"** box below them
+  (search for `class="digital`).
+- **Products**: each product is one `<article class="pcard …">` block in the `PRODUCTS` section.
+  - Word Games India is the first card, linked to https://wordgameindia.statstech.in. To change
+    the link, search `index.html` for `wordgameindia`.
+  - **To add a product:** copy the comment line `<!-- Product card: … -->` and the `<article>`
+    under it, paste the copy just before the "More products on the way" card, then change the
+    name, text, badge and link.
+  - For a product that has no preview picture, delete the `<a class="pcard__visual">…</a>` part
+    of the copy, and change `pcard pcard--wide` to just `pcard` so it becomes a normal-width card.
 - **Colours**: the `:root { … }` block at the start of the `<style>` section in `index.html`.
 - **LinkedIn / YouTube links**: the `CONTACT` section and the footer `social` icons in `index.html`.
 
