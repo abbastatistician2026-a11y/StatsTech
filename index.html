@@ -729,7 +729,7 @@ a.product__visual { display: block; }
               <span class="pcard__cat">Word game · Web</span>
             </div>
             <h3>Word Games India</h3>
-            <p>Word games built for Indian players, with puzzles shaped by letter- and word-frequency analysis, difficulty that adapts to how you play, and stats and streaks that track your progress.</p>
+            <p>Calm word games in Indian languages and English, with Easy, Medium and Hard levels, and streaks that track your progress. No timers, and no ads during play.</p>
             <div class="pcard__cta">
               <a href="https://wordgameindia.statstech.in" target="_blank" rel="noopener" class="btn btn--primary btn--sm">Play now — free
                 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" /></svg></a>
@@ -984,7 +984,7 @@ document.addEventListener("DOMContentLoaded", () => {
       data.get("message") || "",
     ].join("\n");
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    note.textContent = "Opening your email app… Thank you! We'll be in touch shortly.";
+    note.textContent = `Now press Send in your email app. If nothing opened, write to us at ${CONTACT_EMAIL}.`;
   });
 });
 </script>
