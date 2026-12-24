@@ -433,6 +433,7 @@ a.product__visual { display: block; }
   }
   .nav__links a:not(.btn) { padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.06); font-size: 17px; }
   .nav__links .btn { margin-top: 16px; }
+  .nav:not(.is-open) .nav__links { visibility: hidden; }  /* closed menu links are not reachable by keyboard or screen reader */
   .nav.is-open .nav__links { opacity: 1; transform: none; pointer-events: auto; }
   .nav.is-open { background: rgba(6,21,33,.97); }
   .hero { padding-top: 120px; }
@@ -447,6 +448,15 @@ a.product__visual { display: block; }
   .footer__cols { gap: 40px; }
 }
 </style>
+  <link rel="canonical" href="https://statstech.in/" />
+  <meta name="theme-color" content="#061521" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://statstech.in/" />
+  <meta property="og:title" content="StatsTech — Statistical Consultancy &amp; Data-Driven Products" />
+  <meta property="og:description" content="Statistical analysis, websites and apps, and data-driven products such as Word Games India." />
+  <meta property="og:image" content="https://statstech.in/assets/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body>
 
@@ -908,6 +918,14 @@ document.addEventListener("DOMContentLoaded", () => {
       toggle.setAttribute("aria-expanded", "false");
     })
   );
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav.classList.contains("is-open")) {
+      nav.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.focus();
+    }
+  });
 
   // Stagger the hero chart points
   document.querySelectorAll(".chart__pts circle").forEach((c, i) => c.style.setProperty("--i", i));
