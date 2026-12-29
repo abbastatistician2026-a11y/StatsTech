@@ -447,6 +447,11 @@ a.product__visual { display: block; }
   .form { padding: 24px; }
   .footer__cols { gap: 40px; }
 }
+@media (max-width: 1024px) {
+  /* links are easy to tap on phones and tablets */
+  .footer__cols a { padding: 10px 0; margin-bottom: 0; }
+  .contact__list a, .product__url { display: inline-block; padding: 10px 0; }
+}
 </style>
   <link rel="canonical" href="https://statstech.in/" />
   <meta name="theme-color" content="#061521" />
