@@ -1,0 +1,104 @@
+<!doctype html><html lang="ta"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;font-family:'Noto Sans Tamil','Plus Jakarta Sans',sans-serif;color:#fff;background:#07061A}
+.bg{position:absolute;inset:-200px;background:radial-gradient(45% 30% at 80% 20%,#6D28D9 0,transparent 70%),radial-gradient(40% 30% at 15% 85%,#0D9488 0,transparent 70%),linear-gradient(160deg,#07061A,#140B33 55%,#071A2A);animation:drift var(--T) linear both}
+@keyframes drift{to{transform:rotate(8deg) scale(1.08);filter:hue-rotate(35deg)}}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:90px 90px;animation:gridmove var(--T) linear both}
+@keyframes gridmove{to{background-position:0 900px}}
+.dot{position:absolute;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.35;animation:rise var(--T) linear both}
+@keyframes rise{to{transform:translateY(-1900px)}}
+.brand{position:absolute;top:100px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:20px;font-family:'Plus Jakarta Sans';z-index:5}
+.brand b{font-size:46px;font-weight:800;letter-spacing:-.03em}.brand b span{color:#5EEAD4}.brand small{display:block;font-size:18px;letter-spacing:.45em;color:#DDD6FE;font-weight:800;margin-top:6px}
+.scene{position:absolute;left:0;right:0;top:260px;bottom:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 70px;opacity:0;animation:scene var(--d) ease both;animation-delay:var(--s)}
+@keyframes scene{0%{opacity:0;transform:translateX(120px)}6%{opacity:1;transform:none}94%{opacity:1;transform:none}100%{opacity:0;transform:translateX(-120px) scale(.96)}}
+.scene.last{animation-name:scenelast}@keyframes scenelast{0%{opacity:0;transform:scale(.85)}8%{opacity:1;transform:none}100%{opacity:1}}
+.w{display:inline-block;opacity:0;animation:word .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes word{from{opacity:0;transform:translateY(50px) scale(.7)}to{opacity:1;transform:none}}
+.big{font-size:104px;font-weight:900;line-height:1.3}.mid{font-size:80px;font-weight:900;line-height:1.35}
+em{font-style:normal;background:linear-gradient(90deg,#FBBF24,#F59E0B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.teal{color:#5EEAD4}
+.pop{opacity:0;animation:pop .55s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(0) rotate(-12deg)}to{opacity:1;transform:none}}
+.up{opacity:0;animation:up .6s ease both}@keyframes up{from{opacity:0;transform:translateY(90px)}to{opacity:1;transform:none}}
+.card{background:#fff;border-radius:30px;box-shadow:0 60px 120px -40px rgba(0,0,0,.8);overflow:hidden;color:#14112B}
+.bar{display:flex;gap:12px;padding:20px 26px;background:#F1EEFB;align-items:center}.bar i{width:16px;height:16px;border-radius:50%;background:#CFC6EE}.bar span{margin-left:14px;font:700 22px 'Plus Jakarta Sans';color:#7D7998}
+.wipe{transform-origin:left;animation:wipe .7s ease both}@keyframes wipe{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.ln{height:22px;border-radius:11px;background:#E7E3F3;margin-top:22px}
+.phone{position:absolute;width:250px;height:500px;border-radius:46px;border:12px solid #14112B;background:#fff;padding:20px;box-shadow:0 50px 100px -30px rgba(0,0,0,.8)}
+.ico{width:170px;height:170px;border-radius:44px;display:grid;place-items:center;font:800 80px 'Plus Jakarta Sans';color:#fff;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.heart{position:absolute;font-size:70px;opacity:0;animation:hearts 2.4s ease-out both}
+@keyframes hearts{0%{opacity:0;transform:translateY(0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translateY(-420px) scale(1.2)}}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:26px;width:860px;margin-top:60px}
+.plans div{background:#fff;color:#14112B;border-radius:28px;padding:36px 16px;font-size:46px;font-weight:800;opacity:0;animation:flip .6s ease both}
+@keyframes flip{from{opacity:0;transform:perspective(800px) rotateY(90deg)}to{opacity:1;transform:none}}
+.wa{display:flex;align-items:center;gap:24px;background:#25D366;color:#04210F;font:800 56px 'Plus Jakarta Sans';padding:34px 56px;border-radius:999px;box-shadow:0 0 0 0 rgba(37,211,102,.6);animation:pulse 1.2s ease-out infinite}
+@keyframes pulse{to{box-shadow:0 0 0 60px rgba(37,211,102,0)}}
+.url{margin-top:50px;font:800 56px 'Plus Jakarta Sans';color:#fff}
+.sub{position:absolute;left:60px;right:60px;bottom:170px;min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:44px;font-weight:700;line-height:1.5;padding:26px 36px;border-radius:30px;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);opacity:0;animation:subt var(--d) ease both;animation-delay:var(--s)}
+@keyframes subt{0%{opacity:0}5%{opacity:1}95%{opacity:1}100%{opacity:0}}
+.foot{position:absolute;bottom:70px;left:0;right:0;text-align:center;font:700 30px 'Plus Jakarta Sans';color:rgba(255,255,255,.7)}
+.prog{position:absolute;top:0;left:0;height:8px;background:linear-gradient(90deg,#FBBF24,#5EEAD4);transform-origin:left;animation:wipe var(--T) linear both}
+</style></head><body>
+<div class="bg"></div><div class="grid"></div><div id="dots"></div><div class="prog"></div>
+<div class="brand">ICON<div><b>Stats<span>Tech</span></b><small>SOLUTIONS</small></div></div>
+
+<!-- 1: hook -->
+<div class="scene" data-i="0">
+  <div class="big"><span class="w" data-t=".2">உங்க</span> <span class="w" data-t=".5">பிசினஸ்</span><br><em class="w" data-t=".9">ஆன்லைன்ல</em><br><span class="w" data-t="1.6">வளரணுமா?</span></div>
+  <div class="mid teal pop" data-t="3.3" style="margin-top:60px">கவலையே வேண்டாம்! 🚀</div>
+</div>
+<!-- 2: website + app -->
+<div class="scene" data-i="1">
+  <div style="position:relative;width:900px;height:620px">
+    <div class="card up" data-t=".1" style="position:absolute;left:0;top:40px;width:700px">
+      <div class="bar"><i></i><i></i><i></i><span>yourbusiness.in</span></div>
+      <div style="padding:30px"><div class="wipe" data-t=".5" style="height:190px;border-radius:20px;background:linear-gradient(135deg,#7C3AED,#2DD4BF)"></div>
+      <div class="ln wipe" data-t=".8" style="width:80%"></div><div class="ln wipe" data-t="1" style="width:55%"></div>
+      <div style="display:flex;gap:16px;margin-top:26px"><div class="pop" data-t="1.2" style="flex:1;height:80px;border-radius:16px;background:#F1EEFB"></div><div class="pop" data-t="1.35" style="flex:1;height:80px;border-radius:16px;background:#F1EEFB"></div><div class="pop" data-t="1.5" style="flex:1;height:80px;border-radius:16px;background:#F1EEFB"></div></div></div>
+    </div>
+    <div class="phone up" data-t="1.6" style="right:0;top:130px"><div class="wipe" data-t="1.9" style="height:150px;border-radius:24px;background:linear-gradient(135deg,#F59E0B,#EC4899)"></div><div class="ln wipe" data-t="2.1"></div><div class="ln wipe" data-t="2.2" style="width:60%"></div><div class="pop" data-t="2.4" style="height:90px;border-radius:18px;background:#F1EEFB;margin-top:24px"></div></div>
+  </div>
+  <div class="mid" style="margin-top:40px"><span class="w" data-t=".3">வெப்சைட்</span> <span class="w" data-t="1.5">&</span> <em class="w" data-t="1.8">மொபைல் ஆப்</em></div>
+</div>
+<!-- 3: social + ads -->
+<div class="scene" data-i="2">
+  <div style="position:relative;display:flex;gap:40px;justify-content:center">
+    <div class="ico pop" data-t=".2" style="background:linear-gradient(135deg,#F59E0B,#EC4899,#8B5CF6)">IG</div>
+    <div class="ico pop" data-t=".9" style="background:#1877F2">f</div>
+    <div class="ico pop" data-t="1.5" style="background:#FF0000">▶</div>
+    <span class="heart" data-t="1.2" style="left:60px;top:-40px">❤️</span><span class="heart" data-t="1.8" style="left:330px;top:-20px">👍</span><span class="heart" data-t="2.4" style="left:560px;top:-40px">🔥</span><span class="heart" data-t="3.2" style="left:200px;top:-10px">❤️</span>
+  </div>
+  <div class="mid" style="margin-top:70px"><span class="w" data-t=".4">சோஷியல் மீடியா</span><br><em class="w" data-t="2.2">& விளம்பரம்</em></div>
+  <div class="up" data-t="3.6" style="font-size:52px;font-weight:800;margin-top:40px">📢 எல்லாமே <span class="teal">நாங்க</span> பார்த்துக்கிறோம்!</div>
+</div>
+<!-- 4: one team, low price, packages -->
+<div class="scene" data-i="3">
+  <div class="mid"><span class="w" data-t=".1">ஒரே டீம்</span> · <em class="w" data-t=".9">கம்மி விலை</em></div>
+  <div class="plans"><div data-t="2.3">மாசம்</div><div data-t="3">3 மாசம்</div><div data-t="3.8">6 மாசம்</div><div data-t="4.6" style="outline:8px solid #FBBF24">வருஷம்</div></div>
+  <div class="up" data-t="5.6" style="font-size:50px;font-weight:800;margin-top:50px">உங்களுக்கு ஏத்த <span class="teal">பேக்கேஜ்</span> ✨</div>
+</div>
+<!-- 5: CTA -->
+<div class="scene last" data-i="4">
+  <div class="mid"><span class="w" data-t=".1">இன்னைக்கே</span><br><em class="w" data-t=".6">WhatsApp பண்ணுங்க!</em></div>
+  <div class="wa pop" data-t="1.2" style="margin-top:60px">💬 +91 96292 41132</div>
+  <div class="up" data-t="2" style="font-size:52px;font-weight:800;margin-top:50px">🎁 <span class="teal">ஃப்ரீ</span> கொட்டேஷன்</div>
+  <div class="url up" data-t="3">🌐 solutions.statstech.in</div>
+</div>
+
+<div id="subs"></div>
+<div class="foot">StatsTech Solutions · Websites · Apps · Social Media · Marketing</div>
+<script>
+const D = DURS, GAP = .3, END = 1.8; let s = .4; const starts = D.map(d => { const x = s; s += d + GAP; return x; });
+const T = s + END; document.body.style.setProperty('--T', T + 's');
+const LINES = LINES_JSON;
+document.querySelectorAll('.scene').forEach(el => { const i = +el.dataset.i; const dur = (i === D.length - 1) ? T - starts[i] : D[i] + GAP + .15;
+  el.style.setProperty('--s', starts[i] + 's'); el.style.setProperty('--d', dur + 's');
+  el.querySelectorAll('[data-t]').forEach(c => c.style.animationDelay = (starts[i] + +c.dataset.t) + 's'); });
+LINES.forEach((l, i) => { const d = document.createElement('div'); d.className = 'sub'; d.textContent = l;
+  d.style.setProperty('--s', starts[i] + 's'); d.style.setProperty('--d', (i === D.length - 1 ? T - starts[i] : D[i] + GAP) + 's'); document.getElementById('subs').appendChild(d); });
+for (let k = 0; k < 40; k++) { const d = document.createElement('div'); d.className = 'dot'; const r = Math.sin(k * 12.9898) * 43758.5453; const f = r - Math.floor(r);
+  d.style.left = (f * 1080) + 'px'; d.style.top = (1920 + ((k * 137) % 1900)) + 'px'; d.style.width = d.style.height = (4 + (k % 4) * 3) + 'px'; document.getElementById('dots').appendChild(d); }
+window.REEL = { T, starts };
+</script></body></html>
