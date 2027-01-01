@@ -1,0 +1,81 @@
+<!doctype html><html lang="ta"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@500;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;font-family:'Noto Sans Tamil','Plus Jakarta Sans',sans-serif;color:#fff;background:#0B0A1F}
+.bg{position:absolute;inset:0;background:radial-gradient(70% 45% at 85% 10%,#6D28D9,transparent 70%),radial-gradient(60% 40% at 0% 95%,#0D9488,transparent 70%),linear-gradient(160deg,#0B0A1F,#160C33 60%,#0A1C2E);animation:hue 18s linear both}
+@keyframes hue{to{filter:hue-rotate(40deg)}}
+.orb{position:absolute;border-radius:50%;filter:blur(2px);opacity:.5;animation:float 18s ease-in-out both}
+@keyframes float{50%{transform:translateY(-120px) scale(1.1)}}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 80px;opacity:0}
+.brand{position:absolute;top:110px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:20px;font-family:'Plus Jakarta Sans'}
+.brand b{font-size:46px;font-weight:800;letter-spacing:-.03em}.brand b span{color:#5EEAD4}.brand small{display:block;font-size:18px;letter-spacing:.45em;color:#DDD6FE;font-weight:800;margin-top:6px}
+h1{font-size:96px;line-height:1.35;font-weight:800}
+h2{font-size:78px;line-height:1.4;font-weight:800}
+p{font-size:46px;line-height:1.6;color:rgba(255,255,255,.86);margin-top:36px;font-weight:500}
+em{font-style:normal;color:#FBBF24}
+.tag{display:inline-block;padding:16px 34px;border-radius:999px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.28);font-size:38px;font-weight:700;margin-bottom:50px}
+.card{background:#fff;border-radius:34px;box-shadow:0 60px 120px -40px rgba(0,0,0,.7);overflow:hidden;color:#14112B}
+.bar{display:flex;gap:12px;padding:22px 28px;background:#F1EEFB}.bar i{width:18px;height:18px;border-radius:50%;background:#CFC6EE}
+.ln{height:22px;border-radius:11px;background:#E7E3F3;margin-top:24px}
+.mock{margin-bottom:70px}
+/* scene timing: each 3s; fade in .4s, hold, fade out .4s */
+@keyframes show{0%{opacity:0;transform:translateY(60px) scale(.96)}12%{opacity:1;transform:none}88%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-40px)}}
+@keyframes showlast{0%{opacity:0;transform:scale(.9)}15%{opacity:1;transform:none}100%{opacity:1}}
+.s1{animation:show 3.2s ease both 0s}.s2{animation:show 3.2s ease both 3s}.s3{animation:show 3.2s ease both 6s}
+.s4{animation:show 3.2s ease both 9s}.s5{animation:show 3.2s ease both 12s}.s6{animation:showlast 3s ease both 15s}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.bars{display:flex;align-items:flex-end;gap:22px;height:300px;padding:40px}
+.bars div{width:70px;border-radius:14px;background:linear-gradient(#2DD4BF,#7C3AED);transform-origin:bottom;animation:grow 1s ease both}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.pl{display:grid;grid-template-columns:1fr 1fr;gap:26px;width:820px;margin-top:50px}
+.pl div{background:#fff;color:#14112B;border-radius:26px;padding:34px 20px;font-size:44px;font-weight:800;animation:pop .6s ease both}
+.cta{margin-top:60px;background:#FBBF24;color:#1A1300;font-size:54px;font-weight:800;padding:34px 60px;border-radius:28px;animation:pulse 1s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.06)}}
+.ct{margin-top:60px;font-family:'Plus Jakarta Sans';font-size:50px;font-weight:800;line-height:1.7}
+.phone{width:230px;height:460px;border-radius:44px;border:10px solid #14112B;background:#fff;padding:18px;display:inline-block;margin:0 14px;animation:pop .7s ease both}
+.heart{font-size:90px;animation:pop .6s ease both}
+</style></head><body>
+<div class="bg"></div>
+<div class="orb" style="width:420px;height:420px;left:-120px;top:520px;background:#7C3AED"></div>
+<div class="orb" style="width:300px;height:300px;right:-80px;top:1300px;background:#0D9488;animation-delay:-4s"></div>
+<div class="brand"><svg width="96" height="96" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="StatsTech">
+  <defs>
+    <linearGradient id="bar" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#0E7C86"/>
+      <stop offset="1" stop-color="#2DD4BF"/>
+    </linearGradient>
+    <linearGradient id="arrow" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#14B8A6"/>
+      <stop offset="1" stop-color="#5EEAD4"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#0B1F2E"/>
+  <rect x="12" y="38" width="7" height="14" rx="2" fill="url(#bar)" opacity=".75"/>
+  <rect x="23" y="31" width="7" height="21" rx="2" fill="url(#bar)" opacity=".85"/>
+  <rect x="34" y="25" width="7" height="27" rx="2" fill="url(#bar)" opacity=".95"/>
+  <rect x="45" y="18" width="7" height="34" rx="2" fill="url(#bar)"/>
+  <path d="M10 31 L22 21 L30 26 L47 11" fill="none" stroke="url(#arrow)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 10.5 L48.5 9.5 L47.5 18" fill="none" stroke="#5EEAD4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div><b>Stats<span>Tech</span></b><small>SOLUTIONS</small></div></div>
+
+<div class="scene s1"><h1>உங்கள் வணிகம்<br><em>ஆன்லைனில்</em><br>வளர வேண்டுமா?</h1></div>
+
+<div class="scene s2"><div class="card mock" style="width:760px"><div class="bar"><i></i><i></i><i></i></div><div style="padding:34px"><div style="height:200px;border-radius:20px;background:linear-gradient(135deg,#7C3AED,#2DD4BF)"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:55%"></div></div></div>
+<div class="tag">Website</div><h2>இணையதள வடிவமைப்பு<br>& <em>உருவாக்கம்</em></h2></div>
+
+<div class="scene s3"><div class="mock"><div class="phone" style="animation-delay:6.2s"><div style="height:140px;border-radius:22px;background:linear-gradient(135deg,#7C3AED,#EC4899)"></div><div class="ln"></div><div class="ln" style="width:60%"></div></div><div class="phone" style="animation-delay:6.5s"><div style="height:140px;border-radius:22px;background:linear-gradient(135deg,#2DD4BF,#2563EB)"></div><div class="ln"></div><div class="ln" style="width:60%"></div></div></div>
+<div class="tag">Android · iOS · Web</div><h2>செயலி வடிவமைப்பு<br>& <em>உருவாக்கம்</em></h2></div>
+
+<div class="scene s4"><div class="mock" style="display:flex;gap:40px"><span class="heart" style="animation-delay:9.2s">❤️</span><span class="heart" style="animation-delay:9.4s">📢</span><span class="heart" style="animation-delay:9.6s">🎬</span><span class="heart" style="animation-delay:9.8s">📈</span></div>
+<h2>சமூக ஊடகப் பக்க<br><em>நிர்வாகம்</em></h2><p>சந்தைப்படுத்தல், விளம்பரம்<br>& உள்ளடக்கம்</p></div>
+
+<div class="scene s5"><div class="tag">Business Packages</div><h2>வணிகத் <em>தொகுப்புகள்</em></h2>
+<div class="pl"><div style="animation-delay:12.3s">மாதாந்திரம்</div><div style="animation-delay:12.5s">காலாண்டு</div><div style="animation-delay:12.7s">அரையாண்டு</div><div style="animation-delay:12.9s;outline:6px solid #FBBF24">ஆண்டு</div></div>
+<p>அனைத்தும், <em>ஒரே குழு</em></p></div>
+
+<div class="scene s6"><h2>குறைந்த விலையில்<br>அனைத்தும், <em>ஒரே இடத்தில்</em></h2>
+<div class="cta">இலவச விலைப்புள்ளி →</div>
+<div class="ct">💬 WhatsApp +91 96292 41132<br>🌐 solutions.statstech.in</div></div>
+</body></html>
