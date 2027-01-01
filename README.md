@@ -36,18 +36,21 @@ Each website's contact settings are near the bottom of its `index.html`, at the 
 
 ```js
 const CONTACT_EMAIL = "statstech2023@gmail.com";
-const WHATSAPP_NUMBER = "";
+const WHATSAPP_NUMBER = "918098247523";   // solutions/index.html has "919629241132"
 ```
 
-- **Email** is already set to statstech2023@gmail.com.
-- **WhatsApp**: put your WhatsApp number between the quotes as **country code + number, digits
-  only**. For an Indian number 98765 43210, that's `"919876543210"`. While it's empty, every
-  WhatsApp button stays hidden. Once it's filled in, these appear:
-  - a green floating WhatsApp button at the bottom right of every page;
-  - a "Chat with us on WhatsApp" link in the contact section;
-  - a **Send on WhatsApp** button next to **Send by email** on the enquiry form.
+| | statstech.in | solutions.statstech.in |
+|---|---|---|
+| Email | statstech2023@gmail.com | statstech2023@gmail.com |
+| WhatsApp | +91 80982 47523 | +91 96292 41132 |
+| Instagram · LinkedIn · YouTube | same accounts | same accounts |
 
-  Change it in **both** files: `index.html` and `solutions/index.html`.
+WhatsApp numbers are written as **country code + number, digits only**. If a number is ever
+left empty (`""`), every WhatsApp button on that site hides itself. With a number set, each site
+shows:
+- a green floating WhatsApp button at the bottom right;
+- a "Chat with us on WhatsApp" link in the contact section;
+- a **Send on WhatsApp** button next to **Send by email** on the enquiry form.
 
 How enquiries reach you: the visitor fills in the form, then taps **Send on WhatsApp** or **Send
 by email**. Their own WhatsApp or email app opens with the message already written and addressed
@@ -285,22 +288,25 @@ Text is in each `index.html`, grouped by section with comments such as
 `<!-- ============ SERVICES ============ -->`. After changing English text, update its
 Tamil line too (see **English / தமிழ்** above).
 
-**statstech.in** (`index.html`)
-- **Statistical services**: the six cards in the `SERVICES` section.
+**statstech.in** (`index.html`), statistics only
+- **Running slide**: the two scrolling rows under the top section (search for `RUNNING SLIDE`).
+  Each row lists its items twice. Change both copies the same way.
+- **Statistical services**: the seven cards in the `SERVICES` section, with 1-on-1 Consultation
+  as the wide card.
 - **StatsTech Solutions advert**: the card at the end of the `SERVICES` section (search for
   `class="sol-ad`).
-- **LinkedIn / YouTube links**: the `CONTACT` section and the footer icons.
+- **Instagram / LinkedIn / YouTube links**: the `CONTACT` section and the footer icons.
 
 **solutions.statstech.in** (`solutions/index.html`)
-- **Services**: the seven cards in the `SERVICES` section. Advertising & Content Creation is the
-  wide one.
-- **Our work**: each project is one `<article class="project">` block in the `WORK` section:
-  Unicorn Travel & Tourism, Unigo Pilot & Share Taxi, statstech.in and Word Games India.
-  To add a project, copy one block, change its name, text and link, then add its Tamil lines.
-  The Unigo card has no link yet. Replace `<span class="project__link project__link--muted">Mobile apps</span>`
-  with a link once the apps are on the Play Store or App Store.
-- **Why choose us**: the five short points in the `PRICING` section. No prices are listed; every
-  button asks for a free quote.
+- **Running slide**: the two scrolling rows under the top section (search for `RUNNING SLIDE`).
+- **Services**: the ten cards in the `SERVICES` section.
+- **Business packages**: the `PLANS` section: an "Every plan includes" list and four plans
+  (Monthly, Quarterly, Half-yearly, Annual). **To show prices**, replace each
+  `<strong>Ask for price</strong>` with the price, for example `<strong>₹4,999 / month</strong>`.
+  Clicking a plan's button preselects that plan in the enquiry form.
+- **Our work**: each project is one `<article class="project">` block in the `WORK` section.
+  The Unigo card has no link yet.
+- **StatsTech advert**: the card just above the contact section (search for `class="st-ad`).
 
 **Both:** colours are in the `:root { … }` block at the top of the `<style>` section.
 

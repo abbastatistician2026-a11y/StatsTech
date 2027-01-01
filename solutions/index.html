@@ -195,6 +195,73 @@ em.serif { font-family: var(--serif); font-style: italic; font-weight: 500; lett
 .promise h4 { font-size: 16px; margin-bottom: 6px; }
 .promise p { font-size: 14px; color: var(--ink-3); }
 
+
+/* ---------- running slide (marquee) ---------- */
+.marquee { position: relative; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.marquee + .marquee { margin-top: 14px; }
+.marquee__track { display: flex; width: max-content; animation: marquee 45s linear infinite; }
+.marquee--reverse .marquee__track { animation-direction: reverse; animation-duration: 55s; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+.marquee__item { display: inline-flex; align-items: center; gap: 10px; margin-right: 14px; padding: 13px 22px; border-radius: 999px; white-space: nowrap; font-weight: 600; font-size: 15px; }
+.marquee__item::before { content: ""; width: 8px; height: 8px; border-radius: 50%; flex: none; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { mask-image: none; -webkit-mask-image: none; }
+  .marquee__track { width: auto; flex-wrap: wrap; justify-content: center; row-gap: 12px; }
+  .marquee__track > [aria-hidden] { display: none; }
+}
+.mq-band { padding: 40px 0; background: var(--bg); border-top: 1px solid var(--line); }
+.mq-band .marquee__item { color: var(--ink); background: var(--card); border: 1px solid var(--line); }
+.mq-band .marquee__item::before { background: var(--teal); box-shadow: 0 0 0 4px rgba(45,212,191,.15); }
+.mq-band .marquee--reverse .marquee__item { background: linear-gradient(135deg, rgba(124,58,237,.35), rgba(20,184,166,.2)); border-color: rgba(167,139,250,.3); }
+.mq-band .marquee--reverse .marquee__item::before { background: var(--violet-3); }
+
+/* plans */
+.package { max-width: 900px; margin: 0 auto 36px; padding: 30px 34px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); }
+.package h3 { font-size: 18px; margin-bottom: 16px; }
+.package ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 28px; }
+.package li { position: relative; padding-left: 28px; color: var(--ink-2); font-size: 15px; }
+.package li::before { content: ""; position: absolute; left: 0; top: 4px; width: 18px; height: 18px; border-radius: 50%; background: rgba(45,212,191,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m6 10 3 3 5-6' fill='none' stroke='%235EEAD4' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat; }
+.plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.plan { position: relative; padding: 32px 26px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; transition: transform .3s, border-color .3s; }
+.plan:hover { transform: translateY(-4px); border-color: rgba(167,139,250,.35); }
+.plan--featured { background: linear-gradient(160deg, rgba(139,92,246,.24), rgba(13,148,136,.14)); border-color: rgba(167,139,250,.45); box-shadow: 0 40px 80px -30px rgba(109,40,217,.6); }
+.plan__flag { position: absolute; top: -12px; left: 26px; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #1B0B3A; background: var(--gold); padding: 5px 12px; border-radius: 999px; }
+.plan h3 { font-size: 22px; }
+.plan__term { color: var(--violet-3); font-weight: 600; font-size: 14px; margin-top: 4px; }
+.plan__price { margin: 22px 0 10px; }
+.plan__price strong { font-size: 26px; letter-spacing: -.02em; }
+.plan__good { color: var(--ink-2); font-size: 15px; }
+.plan__pay { color: var(--ink-3); font-size: 14px; margin: 6px 0 26px; }
+.plan .btn { margin-top: auto; }
+.plans__note { text-align: center; color: var(--ink-3); font-size: 14px; margin: 26px 0 56px; }
+
+/* statstech advert */
+.section--ad { padding: 0 0 120px; }
+.st-ad { position: relative; display: grid; grid-template-columns: 1.5fr auto; gap: 40px; align-items: center; padding: 44px 48px; border-radius: 28px; overflow: hidden; background: radial-gradient(70% 140% at 100% 0%, rgba(20,184,166,.4), transparent 60%), linear-gradient(135deg, #0B1F2E, #061521); border: 1px solid rgba(94,234,212,.25); box-shadow: 0 40px 90px -30px rgba(0,0,0,.7); transition: transform .3s; }
+.st-ad:hover { transform: translateY(-4px); }
+.st-ad__tag { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--teal-2); }
+.st-ad h3 { font-size: clamp(26px, 2.8vw, 36px); font-weight: 800; letter-spacing: -.03em; margin: 14px 0 12px; }
+.st-ad h3 span { color: var(--teal-2); }
+.st-ad p { color: rgba(230,244,242,.75); max-width: 560px; }
+.st-ad__chips { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.st-ad__chips li { font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); }
+.st-ad__cta { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.st-ad__note { font-size: 13px; color: rgba(230,244,242,.55); }
+.st-ad:hover .btn svg { transform: translateX(3px); }
+.btn--teal { color: #04231F; background: linear-gradient(135deg, #5EEAD4, #14B8A6); box-shadow: 0 10px 30px -10px rgba(20,184,166,.7); }
+@media (max-width: 1080px) {
+  .plans { grid-template-columns: repeat(2, 1fr); }
+  .st-ad { grid-template-columns: 1fr; padding: 36px; }
+  .st-ad__cta { align-items: flex-start; }
+}
+@media (max-width: 760px) {
+  .plans, .package ul { grid-template-columns: 1fr; }
+  .package { padding: 24px; }
+  .section--ad { padding-bottom: 84px; }
+  .st-ad { padding: 28px 22px; }
+}
+
 /* process */
 .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
 .step { padding: 26px 22px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
@@ -318,7 +385,7 @@ html[lang="ta"] em, html[lang="ta"] .kicker, html[lang="ta"] .eyebrow { font-fam
       <nav class="nav__links" id="navLinks" aria-label="Primary">
         <a href="#services">Services</a>
         <a href="#work">Our Work</a>
-        <a href="#why">Why us</a>
+        <a href="#plans">Plans</a>
         <a href="#process">Process</a>
         <a href="#contact" class="btn btn--sm btn--primary">Get a free quote</a>
       </nav>
@@ -335,8 +402,8 @@ html[lang="ta"] em, html[lang="ta"] .kicker, html[lang="ta"] .eyebrow { font-fam
         <span class="eyebrow"><b>StatsTech</b> Digital solutions for every organisation</span>
         <h1>Websites &amp; apps that <em class="serif grad">grow</em> your business.</h1>
         <p class="lead">
-          We design, build, launch and look after websites and apps, then help people find them
-          with advertising and content. Premium quality for businesses, institutions and
+          We design, build, launch and look after websites and apps, handle your social media pages,
+          and market your business. Premium quality for businesses, institutions and
           organisations, at prices that make sense.
         </p>
         <div class="hero__cta">
@@ -381,6 +448,12 @@ html[lang="ta"] em, html[lang="ta"] .kicker, html[lang="ta"] .eyebrow { font-fam
     </div>
   </section>
 
+  <!-- ============ RUNNING SLIDE ============ -->
+  <section class="mq-band" aria-label="Our services">
+    <div class="marquee "><div class="marquee__track"><div style="display:flex"><span class="marquee__item">Website Development</span><span class="marquee__item">Website Design</span><span class="marquee__item">Website Maintenance</span><span class="marquee__item">App Design</span><span class="marquee__item">App Development</span><span class="marquee__item">App Maintenance</span><span class="marquee__item">Deployment &amp; Hosting</span></div><div style="display:flex" aria-hidden="true"><span class="marquee__item">Website Development</span><span class="marquee__item">Website Design</span><span class="marquee__item">Website Maintenance</span><span class="marquee__item">App Design</span><span class="marquee__item">App Development</span><span class="marquee__item">App Maintenance</span><span class="marquee__item">Deployment &amp; Hosting</span></div></div></div>
+    <div class="marquee marquee--reverse"><div class="marquee__track"><div style="display:flex"><span class="marquee__item">Business Analysis</span><span class="marquee__item">Social Media Page Handling</span><span class="marquee__item">Digital Marketing</span><span class="marquee__item">Advertising</span><span class="marquee__item">Content Creation</span><span class="marquee__item">Promo Videos &amp; Reels</span><span class="marquee__item">Monthly to Annual Plans</span></div><div style="display:flex" aria-hidden="true"><span class="marquee__item">Business Analysis</span><span class="marquee__item">Social Media Page Handling</span><span class="marquee__item">Digital Marketing</span><span class="marquee__item">Advertising</span><span class="marquee__item">Content Creation</span><span class="marquee__item">Promo Videos &amp; Reels</span><span class="marquee__item">Monthly to Annual Plans</span></div></div></div>
+  </section>
+
   <!-- ============ SERVICES ============ -->
   <section class="section section--alt" id="services">
     <div class="container">
@@ -401,6 +474,16 @@ html[lang="ta"] em, html[lang="ta"] .kicker, html[lang="ta"] .eyebrow { font-fam
           <p>Fast, mobile-friendly, search-ready websites, from one-page sites to full portals.</p>
         </article>
         <article class="service reveal">
+          <div class="service__icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5z" /></svg></div>
+          <h3>Website Maintenance</h3>
+          <p>Updates, backups, security fixes and content changes that keep your website fast and safe.</p>
+        </article>
+        <article class="service reveal">
+          <div class="service__icon"><svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-4zM9 12l2 2 4-4" /></svg></div>
+          <h3>Deployment &amp; Hosting</h3>
+          <p>Domain, hosting, SSL and app-store publishing set up correctly, so you go live without the headache.</p>
+        </article>
+        <article class="service reveal">
           <div class="service__icon"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z" /></svg></div>
           <h3>App Design (UI/UX)</h3>
           <p>Screens and flows that feel simple and natural, designed and tested before we build.</p>
@@ -411,20 +494,26 @@ html[lang="ta"] em, html[lang="ta"] .kicker, html[lang="ta"] .eyebrow { font-fam
           <p>Android, iOS and web apps, from booking and ride-sharing apps to internal tools.</p>
         </article>
         <article class="service reveal">
-          <div class="service__icon"><svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-4zM9 12l2 2 4-4" /></svg></div>
-          <h3>Deployment &amp; Hosting</h3>
-          <p>Domain, hosting, SSL and app-store publishing set up correctly, so you go live without the headache.</p>
+          <div class="service__icon"><svg viewBox="0 0 24 24"><path d="M7 2h10v20H7zM9.5 12a2.5 2.5 0 1 0 2.5-2.5h-1.5M11 8l1 1.5-1 1.5" /></svg></div>
+          <h3>App Maintenance</h3>
+          <p>Bug fixes, operating-system and store updates, and new features as your users' needs grow.</p>
         </article>
         <article class="service reveal">
-          <div class="service__icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5z" /></svg></div>
-          <h3>Maintenance &amp; Support</h3>
-          <p>Updates, backups, security fixes and content changes, handled quickly so you can focus on your work.</p>
+          <div class="service__icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-4 3 3 5-6" /></svg></div>
+          <h3>Business Analysis</h3>
+          <p>Understand your sales, customers and market with data, backed by StatsTech's statistics expertise.</p>
+        </article>
+        <article class="service service--wide reveal">
+          <div class="service__icon"><svg viewBox="0 0 24 24"><path d="M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4" /></svg></div>
+          <h3>Social Media Page Handling</h3>
+          <p>We set up and run your business pages: regular posts, a consistent brand look and steady audience growth.</p>
+          <ul><li>Facebook</li><li>Instagram</li><li>YouTube</li><li>LinkedIn</li><li>WhatsApp Business</li></ul>
         </article>
         <article class="service service--wide reveal">
           <div class="service__icon"><svg viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 9a3 3 0 0 1 0 6M18 6a7 7 0 0 1 0 12" /></svg></div>
-          <h3>Advertising &amp; Content Creation</h3>
-          <p>We don't stop at launch. We create the content that promotes your business and run the campaigns that bring people to your website or app.</p>
-          <ul><li>Social media posts</li><li>Promo videos &amp; reels</li><li>Ad campaigns</li><li>Graphics &amp; banners</li><li>Launch promotion</li></ul>
+          <h3>Marketing, Advertising &amp; Content</h3>
+          <p>Campaigns and content that bring customers to your business, your website and your app.</p>
+          <ul><li>Ad campaigns</li><li>Promo videos &amp; reels</li><li>Graphics &amp; banners</li><li>Launch promotion</li></ul>
         </article>
       </div>
     </div>
@@ -516,15 +605,54 @@ html[lang="ta"] em, html[lang="ta"] .kicker, html[lang="ta"] .eyebrow { font-fam
     </div>
   </section>
 
-  <!-- ============ PRICING ============ -->
-  <section class="section section--alt" id="why">
+  <!-- ============ PLANS ============ -->
+  <section class="section section--alt" id="plans">
     <div class="container">
       <div class="section__head section__head--center reveal">
-        <p class="kicker">Why choose us</p>
-        <h2>Premium work. <em class="serif grad">Honest</em> prices.</h2>
-        <p class="sub">Every project is different, so we quote for what you actually need, with no hidden costs and nothing you don't use.</p>
+        <p class="kicker">Business packages</p>
+        <h2>The whole package, <em class="serif grad">one</em> simple plan.</h2>
+        <p class="sub">Your website, app care, social media, marketing and business analysis, handled together by one team. Choose how long you'd like to sign up for.</p>
       </div>
-      <div class="promise promise--top reveal">
+      <div class="package reveal">
+        <h3>Every plan includes</h3>
+        <ul><li>Website design &amp; development, or a refresh of your current site</li><li>Hosting, domain &amp; SSL management</li><li>Website &amp; app maintenance</li><li>Social media page handling</li><li>Content creation: posts, graphics &amp; reels</li><li>Marketing &amp; ad campaign management</li><li>Business analysis &amp; performance reports</li><li>Priority support on WhatsApp &amp; email</li></ul>
+      </div>
+      <div class="plans">
+        <article class="plan reveal">
+          <h3>Monthly</h3>
+          <p class="plan__term">1 month</p>
+          <p class="plan__price"><strong>Ask for price</strong></p>
+          <p class="plan__good">Good for trying us out</p>
+          <p class="plan__pay">Pay every month</p>
+          <a href="#contact" class="btn btn--ghost btn--block" data-plan="Business package — Monthly">Choose Monthly</a>
+        </article>
+        <article class="plan reveal">
+          <h3>Quarterly</h3>
+          <p class="plan__term">3 months</p>
+          <p class="plan__price"><strong>Ask for price</strong></p>
+          <p class="plan__good">Good for a season or campaign</p>
+          <p class="plan__pay">Pay every 3 months</p>
+          <a href="#contact" class="btn btn--ghost btn--block" data-plan="Business package — Quarterly">Choose Quarterly</a>
+        </article>
+        <article class="plan reveal">
+          <h3>Half-yearly</h3>
+          <p class="plan__term">6 months</p>
+          <p class="plan__price"><strong>Ask for price</strong></p>
+          <p class="plan__good">Good for steady growth</p>
+          <p class="plan__pay">Pay every 6 months</p>
+          <a href="#contact" class="btn btn--ghost btn--block" data-plan="Business package — Half-yearly">Choose Half-yearly</a>
+        </article>
+        <article class="plan plan--featured reveal"><span class="plan__flag">Recommended</span>
+          <h3>Annual</h3>
+          <p class="plan__term">12 months</p>
+          <p class="plan__price"><strong>Ask for price</strong></p>
+          <p class="plan__good">Good for long-term growth</p>
+          <p class="plan__pay">Pay once a year</p>
+          <a href="#contact" class="btn btn--primary btn--block" data-plan="Business package — Annual">Choose Annual</a>
+        </article>
+      </div>
+      <p class="plans__note reveal">Prices depend on the size and needs of your business. Ask us for a free, no-obligation quote.</p>
+      <div class="promise reveal">
         <div><h4>Low prices</h4><p>Premium quality at rates small businesses and institutions can afford.</p></div>
         <div><h4>Free consultation</h4><p>Tell us your idea and get advice and a quote at no cost.</p></div>
         <div><h4>Transparent quotes</h4><p>Clear pricing before work starts. No surprises.</p></div>
@@ -551,6 +679,25 @@ html[lang="ta"] em, html[lang="ta"] .kicker, html[lang="ta"] .eyebrow { font-fam
     </div>
   </section>
 
+  <!-- ============ STATSTECH ADVERT ============ -->
+  <section class="section section--ad">
+    <div class="container">
+      <a class="st-ad reveal" href="https://statstech.in" target="_blank" rel="noopener">
+        <div class="st-ad__copy">
+          <span class="st-ad__tag">From the StatsTech family</span>
+          <h3>Need statistical analysis? Meet <span>StatsTech</span>.</h3>
+          <p>Statistical analysis, sample size calculation and 1-on-1 consultation for students, researchers and healthcare teams, at student-friendly prices.</p>
+          <ul class="st-ad__chips"><li>Statistical analysis</li><li>Sample size calculation</li><li>Clinical data</li><li>Consultation</li></ul>
+        </div>
+        <div class="st-ad__cta">
+          <span class="btn btn--teal">Visit statstech.in
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" /></svg></span>
+          <span class="st-ad__note">SPSS · R · SAS · Python</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
   <!-- ============ CONTACT ============ -->
   <section class="section section--alt" id="contact">
     <div class="container contact">
@@ -563,6 +710,9 @@ html[lang="ta"] em, html[lang="ta"] .kicker, html[lang="ta"] .eyebrow { font-fam
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6" /></svg><a href="#" class="js-email">statstech2023@gmail.com</a></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11Z" /><circle cx="12" cy="10" r="2.5" /></svg>Based in India · Working with clients worldwide</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 20 5M5 9h.01M9 13h.01M13 8h.01M15 15h.01" /></svg><span>Need statistical analysis? Visit <a href="https://statstech.in" target="_blank" rel="noopener">statstech.in</a></span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h.01" /></svg><a href="https://www.instagram.com/statstech_official/" target="_blank" rel="noopener">StatsTech on Instagram</a></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 10v6m0-9v.01M12 16v-4a2 2 0 0 1 4 0v4m-4-6v6" /></svg><a href="https://www.linkedin.com/company/stats-tech/" target="_blank" rel="noopener">StatsTech on LinkedIn</a></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" /><path d="m10 9.5 5 2.5-5 2.5z" /></svg><a href="https://www.youtube.com/@statstech-y2x" target="_blank" rel="noopener">StatsTech on YouTube</a></li>
         </ul>
       </div>
       <form class="form reveal" id="contactForm" novalidate>
@@ -576,10 +726,14 @@ html[lang="ta"] em, html[lang="ta"] .kicker, html[lang="ta"] .eyebrow { font-fam
             <select name="interest">
               <option value="A new website">A new website</option>
               <option value="A mobile or web app">A mobile or web app</option>
-              <option value="Website / app redesign">Website / app redesign</option>
-              <option value="Deployment &amp; hosting">Deployment &amp; hosting</option>
-              <option value="Maintenance &amp; support">Maintenance &amp; support</option>
-              <option value="Advertising &amp; content creation">Advertising &amp; content creation</option>
+              <option value="Website / app maintenance">Website / app maintenance</option>
+              <option value="Business analysis">Business analysis</option>
+              <option value="Social media page handling">Social media page handling</option>
+              <option value="Marketing &amp; advertising">Marketing &amp; advertising</option>
+              <option value="Business package — Monthly">Business package — Monthly</option>
+              <option value="Business package — Quarterly">Business package — Quarterly</option>
+              <option value="Business package — Half-yearly">Business package — Half-yearly</option>
+              <option value="Business package — Annual">Business package — Annual</option>
               <option value="Something else">Something else</option>
             </select>
           </label>
@@ -602,16 +756,17 @@ html[lang="ta"] em, html[lang="ta"] .kicker, html[lang="ta"] .eyebrow { font-fam
           <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJTdGF0c1RlY2giPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiYXIiIHgxPSIwIiB5MT0iMSIgeDI9IjAiIHkyPSIwIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMEU3Qzg2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJERDRCRiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYXJyb3ciIHgxPSIwIiB5MT0iMSIgeDI9IjEiIHkyPSIwIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMTRCOEE2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzVFRUFENCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwQjFGMkUiLz4KICA8cmVjdCB4PSIxMiIgeT0iMzgiIHdpZHRoPSI3IiBoZWlnaHQ9IjE0IiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIiBvcGFjaXR5PSIuNzUiLz4KICA8cmVjdCB4PSIyMyIgeT0iMzEiIHdpZHRoPSI3IiBoZWlnaHQ9IjIxIiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIiBvcGFjaXR5PSIuODUiLz4KICA8cmVjdCB4PSIzNCIgeT0iMjUiIHdpZHRoPSI3IiBoZWlnaHQ9IjI3IiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIiBvcGFjaXR5PSIuOTUiLz4KICA8cmVjdCB4PSI0NSIgeT0iMTgiIHdpZHRoPSI3IiBoZWlnaHQ9IjM0IiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIi8+CiAgPHBhdGggZD0iTTEwIDMxIEwyMiAyMSBMMzAgMjYgTDQ3IDExIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjYXJyb3cpIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTQwIDEwLjUgTDQ4LjUgOS41IEw0Ny41IDE4IiBmaWxsPSJub25lIiBzdHJva2U9IiM1RUVBRDQiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==" alt="" width="38" height="38" />
           <span class="brand__word"><b>Stats<span>Tech</span></b><small>Solutions</small></span>
         </a>
-        <p>Website and app design, development, deployment, maintenance and advertising, at low prices. A StatsTech company.</p>
+        <p>Websites, apps, social media, marketing and business analysis, at low prices. A StatsTech company.</p>
         <div class="social">
           <a href="https://www.linkedin.com/company/stats-tech/" target="_blank" rel="noopener" aria-label="StatsTech on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002ZM7 8.48H3V21h4V8.48Zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68Z" /></svg></a>
+          <a href="https://www.instagram.com/statstech_official/" target="_blank" rel="noopener" aria-label="StatsTech on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h.01" /></svg></a>
           <a href="https://www.youtube.com/@statstech-y2x" target="_blank" rel="noopener" aria-label="StatsTech on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.75 15.02V8.98L15.5 12l-5.75 3.02Z" /></svg></a>
           <a href="#" class="js-email" data-icon aria-label="Email StatsTech Solutions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2V5Zm2 2v.4l8 5.2 8-5.2V7H4Z" /></svg></a>
         </div>
       </div>
       <div class="footer__cols">
-        <div><h5>Services</h5><a href="#services">Website Design &amp; Development</a><a href="#services">App Design &amp; Development</a><a href="#services">Deployment &amp; Maintenance</a><a href="#services">Advertising &amp; Content</a></div>
-        <div><h5>Company</h5><a href="#work">Our Work</a><a href="#why">Why us</a><a href="#contact">Contact</a></div>
+        <div><h5>Services</h5><a href="#services">Website Design &amp; Development</a><a href="#services">App Design &amp; Development</a><a href="#services">Business Analysis</a><a href="#services">Social Media &amp; Marketing</a><a href="#plans">Business Packages</a></div>
+        <div><h5>Company</h5><a href="#work">Our Work</a><a href="#plans">Plans</a><a href="#contact">Contact</a></div>
         <div><h5>StatsTech family</h5><a href="https://statstech.in" target="_blank" rel="noopener">StatsTech (statistics) ↗</a><a href="https://wordgameindia.statstech.in" target="_blank" rel="noopener">Word Games India ↗</a></div>
       </div>
     </div>
@@ -630,129 +785,21 @@ html[lang="ta"] em, html[lang="ta"] .kicker, html[lang="ta"] .eyebrow { font-fam
 //  Leave it "" and every WhatsApp button stays hidden.
 // ================================================================
 const CONTACT_EMAIL = "statstech2023@gmail.com";
-const WHATSAPP_NUMBER = "";
+const WHATSAPP_NUMBER = "919629241132";
 const SITE_NAME = "StatsTech Solutions";
 
 // Tamil translations: "English text" → "தமிழ் text".
 const TA = {
 "Services": "சேவைகள்",
-"Process": "செயல்முறை",
-"Company": "நிறுவனம்",
-"Contact": "தொடர்பு",
-"How we work": "நாங்கள் செயல்படும் விதம்",
-"Chat with us on WhatsApp": "WhatsApp-இல் எங்களுடன் பேசுங்கள்",
-"Full name": "முழுப் பெயர்",
-"Email": "மின்னஞ்சல்",
-"Project details": "திட்ட விவரங்கள்",
-"Send on WhatsApp": "WhatsApp-இல் அனுப்பு",
-"Send by email": "மின்னஞ்சலில் அனுப்பு",
-"StatsTech family": "StatsTech குடும்பம்",
-"Word Games India ↗": "Word Games India ↗",
-"India": "இந்தியா",
-"Please enter your name and a valid email.": "உங்கள் பெயரையும் சரியான மின்னஞ்சலையும் உள்ளிடவும்.",
-"Opening WhatsApp… Thank you! We'll reply shortly.": "WhatsApp திறக்கப்படுகிறது… நன்றி! விரைவில் பதிலளிப்போம்.",
-"Opening your email app… Thank you! We'll reply shortly.": "மின்னஞ்சல் செயலி திறக்கப்படுகிறது… நன்றி! விரைவில் பதிலளிப்போம்.",
-"StatsTech — Statistical Analysis & Consultancy": "StatsTech — புள்ளியியல் பகுப்பாய்வு & ஆலோசனை",
-"About": "எங்களைப் பற்றி",
-"Get a Consultation": "ஆலோசனை பெறுங்கள்",
-"Statistical Consultancy · Est. 2023": "புள்ளியியல் ஆலோசனை நிறுவனம் · 2023 முதல்",
-"Rigorous statistics.": "துல்லியமான புள்ளியியல்.",
-"Made accessible.": "அனைவருக்கும் எளிதாக.",
-"StatsTech turns raw clinical, medical and research data into accurate, publication-ready insight, with analysis you can understand, defend and publish.": "StatsTech மருத்துவ, சிகிச்சை மற்றும் ஆய்வுத் தரவுகளைத் துல்லியமான, வெளியீட்டிற்குத் தயாரான முடிவுகளாக மாற்றுகிறது. நீங்கள் புரிந்துகொண்டு, விளக்கி, வெளியிடக்கூடிய பகுப்பாய்வு.",
-"Start your analysis": "பகுப்பாய்வைத் தொடங்குங்கள்",
-"Explore our services": "எங்கள் சேவைகளைப் பாருங்கள்",
-"Founded": "தொடக்கம்",
-"Headquartered": "தலைமையகம்",
-"Worldwide": "உலகளாவிய",
-"Clients served": "வாடிக்கையாளர்கள்",
-"significant": "முக்கியமானது",
-"Descriptives ready": "விவரப் புள்ளிவிவரம் தயார்",
-"Analytics across": "பயன்படுத்தும் மென்பொருட்கள்",
-"Stata-ready outputs": "Stata-க்கு ஏற்ற வெளியீடுகள்",
-"About StatsTech": "StatsTech பற்றி",
-"High-quality analytics shouldn't be a privilege.": "தரமான தரவுப் பகுப்பாய்வு அனைவருக்கும் கிடைக்க வேண்டும்.",
-"StatsTech is a data-driven statistical consultancy dedicated to making high-quality analytics accessible and affordable for students, researchers and institutions. We specialise in analysing clinical, medical and diverse raw datasets using advanced statistical techniques, delivering accurate and actionable insights for academic research, publications and project support.": "StatsTech என்பது மாணவர்கள், ஆய்வாளர்கள் மற்றும் நிறுவனங்களுக்குத் தரமான தரவுப் பகுப்பாய்வைக் குறைந்த செலவில் வழங்கும் புள்ளியியல் ஆலோசனை நிறுவனம். மருத்துவ, சிகிச்சை மற்றும் பல்வேறு மூலத் தரவுகளை மேம்பட்ட புள்ளியியல் முறைகளால் பகுப்பாய்வு செய்து, கல்வி ஆய்வு, வெளியீடுகள் மற்றும் திட்டப் பணிகளுக்குத் துல்லியமான, பயனுள்ள முடிவுகளை வழங்குகிறோம்.",
-"Whether you're a graduate student preparing a thesis, a doctoral researcher running experiments, or a healthcare team handling sensitive trial data — we're here to simplify your data challenges.": "ஆய்வேடு தயாரிக்கும் பட்டதாரி மாணவராக இருந்தாலும், சோதனைகள் நடத்தும் முனைவர் பட்ட ஆய்வாளராக இருந்தாலும், முக்கியமான சிகிச்சைச் சோதனைத் தரவைக் கையாளும் மருத்துவக் குழுவாக இருந்தாலும் — உங்கள் தரவுச் சவால்களை எளிதாக்க நாங்கள் இருக்கிறோம்.",
-"Our purpose": "எங்கள் நோக்கம்",
-"To support aspiring minds and research communities by removing the financial and technical barriers in data analysis.": "தரவுப் பகுப்பாய்வில் உள்ள பொருளாதார மற்றும் தொழில்நுட்பத் தடைகளை நீக்கி, வளர்ந்து வரும் திறமையாளர்களுக்கும் ஆய்வுச் சமூகத்திற்கும் துணை நிற்பது.",
-"Students": "மாணவர்கள்",
-"Master's and undergraduate dissertations, assignments and projects — explained so you can defend every number.": "இளநிலை மற்றும் முதுநிலை ஆய்வேடுகள், ஒப்படைப்புகள், திட்டங்கள் — ஒவ்வொரு எண்ணையும் நீங்கள் விளக்கும் அளவுக்குத் தெளிவாக.",
-"Researchers & Scholars": "ஆய்வாளர்கள் & அறிஞர்கள்",
-"PhD theses, journal manuscripts and reviewer responses with methods that hold up to scrutiny.": "முனைவர் பட்ட ஆய்வேடுகள், இதழ்க் கட்டுரைகள் மற்றும் மதிப்பாய்வாளர் பதில்கள் — ஆய்வுக்கு நிற்கும் முறைகளுடன்.",
-"Healthcare & Institutions": "மருத்துவம் & நிறுவனங்கள்",
-"Clinical and medical datasets handled with care, confidentiality and reproducible workflows.": "மருத்துவ மற்றும் சிகிச்சைத் தரவுகள் கவனத்துடனும், ரகசியத்துடனும், மீண்டும் சரிபார்க்கக்கூடிய முறையிலும் கையாளப்படுகின்றன.",
-"What we offer": "நாங்கள் வழங்குவது",
-"End-to-end statistical support,": "மூலத் தரவிலிருந்து இறுதி அறிக்கை வரை,",
-"from raw data to final report.": "முழுமையான புள்ளியியல் ஆதரவு.",
-"Descriptive & Inferential Analysis": "விவரண & அனுமானப் பகுப்பாய்வு",
-"Summaries, distributions, confidence intervals and estimation that tell the true story of your sample.": "சுருக்கங்கள், பரவல்கள், நம்பக இடைவெளிகள் மற்றும் மதிப்பீடுகள் — உங்கள் மாதிரியின் உண்மையான நிலையைக் காட்டும்.",
-"Clinical & Medical Data Interpretation": "சிகிச்சை & மருத்துவத் தரவு விளக்கம்",
-"Trial and patient data, survival and diagnostic accuracy analyses interpreted with clinical context.": "சோதனை மற்றும் நோயாளர் தரவு, உயிர்வாழ்வு மற்றும் நோயறிதல் துல்லியப் பகுப்பாய்வுகள் — மருத்துவப் பின்னணியுடன் விளக்கப்படும்.",
-"Regression, ANOVA & Hypothesis Testing": "பின்னடைவு, ANOVA & கருதுகோள் சோதனை",
-"Linear, logistic and mixed models, ANOVA/ANCOVA, parametric and non-parametric tests — chosen correctly.": "நேரியல், லாஜிஸ்டிக் மற்றும் கலப்பு மாதிரிகள், ANOVA/ANCOVA, அளவுரு மற்றும் அளவுருவற்ற சோதனைகள் — சரியாகத் தேர்ந்தெடுக்கப்பட்டவை.",
-"SPSS, R, SAS & Python Support": "SPSS, R, SAS & Python உதவி",
-"Analysis in the software you need, with clean syntax and scripts you can rerun and submit.": "நீங்கள் விரும்பும் மென்பொருளில் பகுப்பாய்வு — மீண்டும் இயக்கவும் சமர்ப்பிக்கவும் கூடிய தெளிவான நிரல்களுடன்.",
-"Graphical & Tabular Reporting": "வரைபட & அட்டவணை அறிக்கைகள்",
-"Journal-style tables and publication-quality figures formatted to APA and common style guides.": "APA மற்றும் பிற வழிகாட்டிகளுக்கு ஏற்ப இதழ்த் தர அட்டவணைகளும் வரைபடங்களும்.",
-"1-on-1 Consultation": "நேரடி ஆலோசனை",
-"Personal sessions for students and scholars — study design, method selection and result walkthroughs.": "மாணவர்களுக்கும் ஆய்வாளர்களுக்கும் தனிப்பட்ட அமர்வுகள் — ஆய்வு வடிவமைப்பு, முறைத் தேர்வு மற்றும் முடிவு விளக்கம்.",
-"From the StatsTech family": "StatsTech குடும்பத்திலிருந்து",
-"Need a website or app? Meet": "இணையதளம் அல்லது செயலி தேவையா? அறிமுகம்:",
-"Website and app design, development, deployment and maintenance, plus advertising and content creation, for businesses, institutions and organisations at low prices.": "வணிகங்கள், கல்வி நிறுவனங்கள் மற்றும் அமைப்புகளுக்கு இணையதள & செயலி வடிவமைப்பு, உருவாக்கம், வெளியீடு, பராமரிப்பு, விளம்பரம் மற்றும் உள்ளடக்க உருவாக்கம் — குறைந்த விலையில்.",
-"Unigo apps": "Unigo செயலிகள்",
-"Visit solutions.statstech.in": "solutions.statstech.in பார்வையிடுங்கள்",
-"Websites · Apps · Hosting · Advertising": "இணையதளம் · செயலி · ஹோஸ்டிங் · விளம்பரம்",
-"A clear, collaborative process.": "தெளிவான, இணைந்து செயல்படும் முறை.",
-"Share your brief": "தேவையைப் பகிருங்கள்",
-"Tell us about your objectives, dataset and deadline. We'll respond with clarifying questions.": "உங்கள் நோக்கம், தரவு மற்றும் காலக்கெடுவைச் சொல்லுங்கள். தேவையான கேள்விகளுடன் பதிலளிப்போம்.",
-"Plan & quote": "திட்டம் & கட்டணம்",
-"We propose the right methods and a transparent, student-friendly quote before any work begins.": "பணி தொடங்கும் முன் சரியான முறைகளையும் மாணவர்களுக்கு ஏற்ற வெளிப்படையான கட்டணத்தையும் தெரிவிப்போம்.",
-"Analyse & report": "பகுப்பாய்வு & அறிக்கை",
-"Clean data, run the analysis and deliver tables, figures and written interpretation.": "தரவைச் சுத்தம் செய்து, பகுப்பாய்வு செய்து, அட்டவணைகள், வரைபடங்கள் மற்றும் எழுத்து விளக்கத்தை வழங்குவோம்.",
-"Walkthrough & revisions": "விளக்கம் & திருத்தங்கள்",
-"We explain the results 1-on-1 and support you through feedback and reviewer comments.": "முடிவுகளை நேரடியாக விளக்கி, கருத்துகள் மற்றும் மதிப்பாய்வாளர் குறிப்புகளுக்கும் உதவுவோம்.",
-"Affordable": "குறைந்த கட்டணம்",
-"Pricing designed for students and early-career researchers.": "மாணவர்களுக்கும் தொடக்க நிலை ஆய்வாளர்களுக்கும் ஏற்ற கட்டணம்.",
-"Confidential": "ரகசியம்",
-"Your data and research are handled privately and securely.": "உங்கள் தரவும் ஆய்வும் பாதுகாப்பாகவும் ரகசியமாகவும் கையாளப்படும்.",
-"Accurate": "துல்லியம்",
-"Methodologically sound analyses you can confidently defend.": "நம்பிக்கையுடன் விளக்கக்கூடிய, முறைப்படி சரியான பகுப்பாய்வுகள்.",
-"Explained": "தெளிவான விளக்கம்",
-"We don't just hand over numbers — we help you understand them.": "எண்களை மட்டும் கொடுப்பதில்லை — அவற்றைப் புரிந்துகொள்ளவும் உதவுகிறோம்.",
-"Let's talk data": "தரவைப் பற்றிப் பேசுவோம்",
-"Ready to simplify your data challenge?": "உங்கள் தரவுச் சவாலை எளிதாக்கத் தயாரா?",
-"Tell us a little about your project and we'll get back to you with next steps. For websites and apps, visit": "உங்கள் திட்டத்தைப் பற்றிச் சிறிது சொல்லுங்கள்; அடுத்த படிகளுடன் உங்களைத் தொடர்புகொள்வோம். இணையதளம் மற்றும் செயலிகளுக்கு, பார்வையிடுங்கள்:",
-"Based in India · Serving clients worldwide": "இந்தியாவில் இருந்து · உலகெங்கும் உள்ள வாடிக்கையாளர்களுக்கு",
-"StatsTech on LinkedIn": "LinkedIn-இல் StatsTech",
-"StatsTech on YouTube": "YouTube-இல் StatsTech",
-"I am a": "நான்",
-"Student": "மாணவர்",
-"PhD / Researcher": "முனைவர் பட்ட / ஆய்வாளர்",
-"Healthcare professional": "மருத்துவத் துறை நிபுணர்",
-"Institution / Organisation": "கல்வி நிறுவனம் / அமைப்பு",
-"Other": "மற்றவை",
-"Interested in": "தேவை",
-"Statistical analysis": "புள்ளியியல் பகுப்பாய்வு",
-"Clinical / medical data": "சிகிச்சை / மருத்துவத் தரவு",
-"1-on-1 consultation": "நேரடி ஆலோசனை",
-"Partnership": "கூட்டாண்மை",
-"Objectives, dataset size, software preference, deadline…": "நோக்கம், தரவின் அளவு, விரும்பும் மென்பொருள், காலக்கெடு…",
-"Data-driven statistical consultancy for students, researchers and institutions.": "மாணவர்கள், ஆய்வாளர்கள் மற்றும் நிறுவனங்களுக்கான தரவு சார்ந்த புள்ளியியல் ஆலோசனை.",
-"Statistical Analysis": "புள்ளியியல் பகுப்பாய்வு",
-"Clinical Data": "மருத்துவத் தரவு",
-"Consultation": "ஆலோசனை",
-"StatsTech Solutions ↗": "StatsTech Solutions ↗",
-"StatsTech. All rights reserved.": "StatsTech. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.",
-"Data Infrastructure & Analytics · Est. 2023 · India": "தரவு உள்கட்டமைப்பு & பகுப்பாய்வு · 2023 முதல் · இந்தியா",
-"StatsTech Solutions — Websites, Apps & Digital Marketing at Honest Prices": "StatsTech Solutions — இணையதளம், செயலி & டிஜிட்டல் விளம்பரம், நியாயமான விலையில்",
 "Our Work": "எங்கள் பணிகள்",
-"Why us": "ஏன் நாங்கள்",
+"Plans": "திட்டங்கள்",
+"Process": "செயல்முறை",
 "Get a free quote": "இலவச விலைப்புள்ளி",
 "Digital solutions for every organisation": "ஒவ்வொரு நிறுவனத்திற்கும் டிஜிட்டல் தீர்வுகள்",
 "Websites & apps that": "உங்கள் வணிகத்தை",
 "grow": "வளர்க்கும்",
 "your business.": "இணையதளங்களும் செயலிகளும்.",
-"We design, build, launch and look after websites and apps, then help people find them with advertising and content. Premium quality for businesses, institutions and organisations, at prices that make sense.": "இணையதளங்களையும் செயலிகளையும் வடிவமைத்து, உருவாக்கி, வெளியிட்டு, பராமரிக்கிறோம். விளம்பரம் மற்றும் உள்ளடக்கம் மூலம் மக்கள் அவற்றைக் கண்டறியவும் உதவுகிறோம். வணிகங்கள், கல்வி நிறுவனங்கள் மற்றும் அமைப்புகளுக்குப் பிரீமியம் தரம், நியாயமான விலையில்.",
+"We design, build, launch and look after websites and apps, handle your social media pages, and market your business. Premium quality for businesses, institutions and organisations, at prices that make sense.": "இணையதளங்களையும் செயலிகளையும் வடிவமைத்து, உருவாக்கி, வெளியிட்டு, பராமரிக்கிறோம்; உங்கள் சமூக ஊடகப் பக்கங்களை நிர்வகித்து, உங்கள் வணிகத்தைச் சந்தைப்படுத்துகிறோம். வணிகங்கள், கல்வி நிறுவனங்கள் மற்றும் அமைப்புகளுக்குப் பிரீமியம் தரம், நியாயமான விலையில்.",
 "See our work": "எங்கள் பணிகளைப் பாருங்கள்",
 "Low, transparent pricing": "குறைந்த, வெளிப்படையான விலை",
 "Design to deployment": "வடிவமைப்பு முதல் வெளியீடு வரை",
@@ -765,32 +812,44 @@ const TA = {
 "Institutions": "கல்வி நிறுவனங்கள்",
 "Organisations": "அமைப்புகள்",
 "Researchers": "ஆய்வாளர்கள்",
+"Website Development": "இணையதள உருவாக்கம்",
+"Website Design": "இணையதள வடிவமைப்பு",
+"Website Maintenance": "இணையதளப் பராமரிப்பு",
+"App Design": "செயலி வடிவமைப்பு",
+"App Development": "செயலி உருவாக்கம்",
+"App Maintenance": "செயலிப் பராமரிப்பு",
+"Deployment & Hosting": "வெளியீடு & ஹோஸ்டிங்",
+"Business Analysis": "வணிகப் பகுப்பாய்வு",
+"Social Media Page Handling": "சமூக ஊடகப் பக்க நிர்வாகம்",
+"Digital Marketing": "டிஜிட்டல் சந்தைப்படுத்தல்",
+"Advertising": "விளம்பரம்",
+"Content Creation": "உள்ளடக்க உருவாக்கம்",
+"Promo Videos & Reels": "விளம்பர வீடியோக்கள் & ரீல்ஸ்",
+"Monthly to Annual Plans": "மாதம் முதல் ஆண்டு வரை திட்டங்கள்",
 "What we do": "எங்கள் சேவைகள்",
 "Everything your digital presence needs, under one roof.": "உங்கள் டிஜிட்டல் இருப்புக்குத் தேவையான அனைத்தும், ஒரே இடத்தில்.",
 "From the first sketch to everyday updates and promotion, one team handles it all, so you never have to chase different vendors.": "முதல் வரைவு முதல் தினசரி மாற்றங்கள், விளம்பரம் வரை அனைத்தையும் ஒரே குழு கவனிக்கிறது — பல நிறுவனங்களைத் தேடி அலைய வேண்டியதில்லை.",
-"Website Design": "இணையதள வடிவமைப்பு",
 "Modern, premium layouts that reflect your brand and turn visitors into customers.": "உங்கள் பிராண்டைப் பிரதிபலித்து, பார்வையாளர்களை வாடிக்கையாளர்களாக மாற்றும் நவீன, பிரீமியம் வடிவமைப்புகள்.",
-"Website Development": "இணையதள உருவாக்கம்",
 "Fast, mobile-friendly, search-ready websites, from one-page sites to full portals.": "வேகமான, மொபைலுக்கு ஏற்ற, தேடுபொறிகளில் தெரியும் இணையதளங்கள் — ஒரு பக்கத் தளம் முதல் முழு போர்ட்டல் வரை.",
+"Updates, backups, security fixes and content changes that keep your website fast and safe.": "உங்கள் இணையதளத்தை வேகமாகவும் பாதுகாப்பாகவும் வைத்திருக்கும் புதுப்பிப்புகள், காப்புப் பிரதிகள், பாதுகாப்புத் திருத்தங்கள் மற்றும் உள்ளடக்க மாற்றங்கள்.",
+"Domain, hosting, SSL and app-store publishing set up correctly, so you go live without the headache.": "டொமைன், ஹோஸ்டிங், SSL மற்றும் ஆப் ஸ்டோர் வெளியீடு — சிரமமின்றி நேரலைக்குச் செல்ல அனைத்தும் சரியாக அமைக்கப்படும்.",
 "App Design (UI/UX)": "செயலி வடிவமைப்பு (UI/UX)",
 "Screens and flows that feel simple and natural, designed and tested before we build.": "எளிமையான, இயல்பான திரைகளும் பயன்பாட்டு முறைகளும் — உருவாக்கும் முன்பே வடிவமைத்துச் சோதிக்கப்படும்.",
-"App Development": "செயலி உருவாக்கம்",
 "Android, iOS and web apps, from booking and ride-sharing apps to internal tools.": "Android, iOS மற்றும் வலைச் செயலிகள் — முன்பதிவு, பகிர்வுப் பயணச் செயலிகள் முதல் நிறுவனக் கருவிகள் வரை.",
-"Deployment & Hosting": "வெளியீடு & ஹோஸ்டிங்",
-"Domain, hosting, SSL and app-store publishing set up correctly, so you go live without the headache.": "டொமைன், ஹோஸ்டிங், SSL மற்றும் ஆப் ஸ்டோர் வெளியீடு — சிரமமின்றி நேரலைக்குச் செல்ல அனைத்தும் சரியாக அமைக்கப்படும்.",
-"Maintenance & Support": "பராமரிப்பு & உதவி",
-"Updates, backups, security fixes and content changes, handled quickly so you can focus on your work.": "புதுப்பிப்புகள், காப்புப் பிரதிகள், பாதுகாப்புத் திருத்தங்கள், உள்ளடக்க மாற்றங்கள் — விரைவாகக் கவனிக்கப்படும்; நீங்கள் உங்கள் பணியில் கவனம் செலுத்தலாம்.",
-"Advertising & Content Creation": "விளம்பரம் & உள்ளடக்க உருவாக்கம்",
-"We don't stop at launch. We create the content that promotes your business and run the campaigns that bring people to your website or app.": "வெளியீட்டுடன் நிற்பதில்லை. உங்கள் வணிகத்தை விளம்பரப்படுத்தும் உள்ளடக்கத்தை உருவாக்கி, உங்கள் இணையதளம் அல்லது செயலிக்கு மக்களைக் கொண்டுவரும் விளம்பரப் பிரச்சாரங்களை நடத்துகிறோம்.",
-"Social media posts": "சமூக ஊடகப் பதிவுகள்",
-"Promo videos & reels": "விளம்பர வீடியோக்கள் & ரீல்ஸ்",
+"Bug fixes, operating-system and store updates, and new features as your users' needs grow.": "பிழைத் திருத்தங்கள், இயங்குதள மற்றும் ஆப் ஸ்டோர் புதுப்பிப்புகள், பயனர்களின் தேவைக்கேற்ப புதிய வசதிகள்.",
+"Understand your sales, customers and market with data, backed by StatsTech's statistics expertise.": "StatsTech-இன் புள்ளியியல் நிபுணத்துவத்துடன், உங்கள் விற்பனை, வாடிக்கையாளர்கள் மற்றும் சந்தையைத் தரவின் மூலம் புரிந்துகொள்ளுங்கள்.",
+"We set up and run your business pages: regular posts, a consistent brand look and steady audience growth.": "உங்கள் வணிகப் பக்கங்களை அமைத்து நிர்வகிக்கிறோம்: தொடர்ச்சியான பதிவுகள், ஒரே மாதிரியான பிராண்ட் தோற்றம், நிலையான பார்வையாளர் வளர்ச்சி.",
+"Marketing, Advertising & Content": "சந்தைப்படுத்தல், விளம்பரம் & உள்ளடக்கம்",
+"Campaigns and content that bring customers to your business, your website and your app.": "உங்கள் வணிகம், இணையதளம் மற்றும் செயலிக்கு வாடிக்கையாளர்களைக் கொண்டுவரும் பிரச்சாரங்களும் உள்ளடக்கமும்.",
 "Ad campaigns": "விளம்பரப் பிரச்சாரங்கள்",
+"Promo videos & reels": "விளம்பர வீடியோக்கள் & ரீல்ஸ்",
 "Graphics & banners": "கிராஃபிக்ஸ் & பேனர்கள்",
 "Launch promotion": "அறிமுக விளம்பரம்",
 "Our work": "எங்கள் பணிகள்",
 "Some of our": "நாங்கள் உருவாக்கிய சில",
 "developments": "படைப்புகள்",
 "Websites, games and mobile apps we've designed, built and launched.": "நாங்கள் வடிவமைத்து, உருவாக்கி, வெளியிட்ட இணையதளங்கள், விளையாட்டுகள் மற்றும் மொபைல் செயலிகள்.",
+"TRAVEL & TOURISM": "பயணம் & சுற்றுலா",
 "Website": "இணையதளம்",
 "Design · Development · Deployment": "வடிவமைப்பு · உருவாக்கம் · வெளியீடு",
 "A website for a travel and tourism company, built to showcase its tours and services and bring in enquiries.": "ஒரு பயண மற்றும் சுற்றுலா நிறுவனத்திற்கான இணையதளம் — அதன் சுற்றுலாக்களையும் சேவைகளையும் காட்சிப்படுத்தி, விசாரணைகளைப் பெற உருவாக்கப்பட்டது.",
@@ -799,6 +858,8 @@ const TA = {
 "App design · Development": "செயலி வடிவமைப்பு · உருவாக்கம்",
 "Unigo apps: Pilot & Share Taxi": "Unigo செயலிகள்: Pilot & Share Taxi",
 "Two connected mobile apps for a shared-taxi service: Unigo Pilot for drivers and Unigo Share Taxi for passengers.": "பகிர்வு டாக்ஸி சேவைக்கான இரண்டு இணைந்த மொபைல் செயலிகள்: ஓட்டுநர்களுக்கு Unigo Pilot, பயணிகளுக்கு Unigo Share Taxi.",
+"STATISTICAL CONSULTANCY": "புள்ளியியல் ஆலோசனை",
+"Rigorous statistics. Made accessible.": "துல்லியமான புள்ளியியல். அனைவருக்கும் எளிதாக.",
 "Branding · Design · Hosting": "பிராண்டிங் · வடிவமைப்பு · ஹோஸ்டிங்",
 "The website for our statistical consultancy, with a refreshed logo, premium design and a custom domain with free hosting.": "எங்கள் புள்ளியியல் ஆலோசனை நிறுவனத்தின் இணையதளம் — புதுப்பிக்கப்பட்ட லோகோ, பிரீமியம் வடிவமைப்பு, சொந்த டொமைன் மற்றும் இலவச ஹோஸ்டிங்குடன்.",
 "Visit statstech.in ↗": "statstech.in பார்வையிடுங்கள் ↗",
@@ -806,11 +867,43 @@ const TA = {
 "Game design · Development": "விளையாட்டு வடிவமைப்பு · உருவாக்கம்",
 "A word game for Indian players, with puzzles shaped by language data and difficulty that adapts to each player.": "இந்திய வீரர்களுக்கான சொல் விளையாட்டு — மொழித் தரவின் அடிப்படையிலான புதிர்கள், ஒவ்வொரு வீரருக்கும் ஏற்ப மாறும் கடினத்தன்மையுடன்.",
 "Play at wordgameindia.statstech.in ↗": "wordgameindia.statstech.in-இல் விளையாடுங்கள் ↗",
-"Why choose us": "ஏன் எங்களைத் தேர்ந்தெடுக்க வேண்டும்",
-"Premium work.": "பிரீமியம் தரம்.",
-"Honest": "நேர்மையான",
-"prices.": "விலை.",
-"Every project is different, so we quote for what you actually need, with no hidden costs and nothing you don't use.": "ஒவ்வொரு திட்டமும் வேறுபட்டது. உங்களுக்கு உண்மையில் தேவையானதற்கு மட்டுமே விலை — மறைமுகக் கட்டணங்கள் இல்லை.",
+"Business packages": "வணிகத் தொகுப்புகள்",
+"The whole package,": "முழுத் தொகுப்பும்,",
+"one": "ஒரே",
+"simple plan.": "எளிய திட்டத்தில்.",
+"Your website, app care, social media, marketing and business analysis, handled together by one team. Choose how long you'd like to sign up for.": "உங்கள் இணையதளம், செயலிப் பராமரிப்பு, சமூக ஊடகம், சந்தைப்படுத்தல் மற்றும் வணிகப் பகுப்பாய்வு — அனைத்தையும் ஒரே குழு கவனிக்கும். எவ்வளவு காலத்திற்குச் சேர விரும்புகிறீர்கள் என்பதைத் தேர்ந்தெடுங்கள்.",
+"Every plan includes": "ஒவ்வொரு திட்டத்திலும் அடங்கியவை",
+"Website design & development, or a refresh of your current site": "இணையதள வடிவமைப்பு & உருவாக்கம், அல்லது தற்போதைய தளத்தைப் புதுப்பித்தல்",
+"Hosting, domain & SSL management": "ஹோஸ்டிங், டொமைன் & SSL நிர்வாகம்",
+"Website & app maintenance": "இணையதளம் & செயலிப் பராமரிப்பு",
+"Social media page handling": "சமூக ஊடகப் பக்க நிர்வாகம்",
+"Content creation: posts, graphics & reels": "உள்ளடக்க உருவாக்கம்: பதிவுகள், கிராஃபிக்ஸ் & ரீல்ஸ்",
+"Marketing & ad campaign management": "சந்தைப்படுத்தல் & விளம்பரப் பிரச்சார நிர்வாகம்",
+"Business analysis & performance reports": "வணிகப் பகுப்பாய்வு & செயல்திறன் அறிக்கைகள்",
+"Priority support on WhatsApp & email": "WhatsApp & மின்னஞ்சலில் முன்னுரிமை உதவி",
+"Monthly": "மாதாந்திரம்",
+"1 month": "1 மாதம்",
+"Ask for price": "விலையைக் கேளுங்கள்",
+"Good for trying us out": "எங்களை முயற்சித்துப் பார்க்க ஏற்றது",
+"Pay every month": "ஒவ்வொரு மாதமும் கட்டணம்",
+"Choose Monthly": "மாதாந்திரத் திட்டம்",
+"Quarterly": "காலாண்டு",
+"3 months": "3 மாதங்கள்",
+"Good for a season or campaign": "ஒரு பருவம் அல்லது பிரச்சாரத்திற்கு ஏற்றது",
+"Pay every 3 months": "3 மாதங்களுக்கு ஒருமுறை கட்டணம்",
+"Choose Quarterly": "காலாண்டுத் திட்டம்",
+"Half-yearly": "அரையாண்டு",
+"6 months": "6 மாதங்கள்",
+"Good for steady growth": "நிலையான வளர்ச்சிக்கு ஏற்றது",
+"Pay every 6 months": "6 மாதங்களுக்கு ஒருமுறை கட்டணம்",
+"Choose Half-yearly": "அரையாண்டுத் திட்டம்",
+"Recommended": "பரிந்துரைக்கப்படுவது",
+"Annual": "ஆண்டு",
+"12 months": "12 மாதங்கள்",
+"Good for long-term growth": "நீண்டகால வளர்ச்சிக்கு ஏற்றது",
+"Pay once a year": "ஆண்டுக்கு ஒருமுறை கட்டணம்",
+"Choose Annual": "ஆண்டுத் திட்டம்",
+"Prices depend on the size and needs of your business. Ask us for a free, no-obligation quote.": "விலை உங்கள் வணிகத்தின் அளவு மற்றும் தேவையைப் பொறுத்தது. கட்டாயமில்லாத இலவச விலைப்புள்ளியைக் கேளுங்கள்.",
 "Low prices": "குறைந்த விலை",
 "Premium quality at rates small businesses and institutions can afford.": "சிறு வணிகங்களும் கல்வி நிறுவனங்களும் செலுத்தக்கூடிய கட்டணத்தில் பிரீமியம் தரம்.",
 "Free consultation": "இலவச ஆலோசனை",
@@ -821,6 +914,7 @@ const TA = {
 "Your domain, your content and your code.": "உங்கள் டொமைன், உங்கள் உள்ளடக்கம், உங்கள் நிரல்.",
 "Long-term support": "நீண்டகால உதவி",
 "We stay with you after launch.": "வெளியீட்டுக்குப் பிறகும் உங்களுடன் இருப்போம்.",
+"How we work": "நாங்கள் செயல்படும் விதம்",
 "From idea to launch, and beyond.": "யோசனை முதல் வெளியீடு வரை, அதற்குப் பிறகும்.",
 "Discover": "புரிந்துகொள்ளுதல்",
 "We learn about your goals, audience and budget, then send a clear quote.": "உங்கள் இலக்குகள், வாடிக்கையாளர்கள் மற்றும் பட்ஜெட்டைப் புரிந்துகொண்டு, தெளிவான விலைப்புள்ளி அனுப்புவோம்.",
@@ -832,35 +926,60 @@ const TA = {
 "Domain, hosting, SSL and app stores, all set up and live.": "டொமைன், ஹோஸ்டிங், SSL, ஆப் ஸ்டோர்கள் — அனைத்தும் அமைக்கப்பட்டு நேரலையில்.",
 "Maintain & promote": "பராமரிப்பு & விளம்பரம்",
 "Ongoing care, updates and content to keep it growing.": "தொடர் பராமரிப்பு, புதுப்பிப்புகள் மற்றும் உள்ளடக்கம் — தொடர்ந்து வளர.",
+"From the StatsTech family": "StatsTech குடும்பத்திலிருந்து",
+"Need statistical analysis? Meet": "புள்ளியியல் பகுப்பாய்வு தேவையா? அறிமுகம்:",
+"Statistical analysis, sample size calculation and 1-on-1 consultation for students, researchers and healthcare teams, at student-friendly prices.": "மாணவர்கள், ஆய்வாளர்கள் மற்றும் மருத்துவக் குழுக்களுக்குப் புள்ளியியல் பகுப்பாய்வு, மாதிரி அளவு கணக்கீடு மற்றும் நேரடி ஆலோசனை — மாணவர்களுக்கு ஏற்ற கட்டணத்தில்.",
+"Statistical analysis": "புள்ளியியல் பகுப்பாய்வு",
+"Sample size calculation": "மாதிரி அளவு கணக்கீடு",
+"Clinical data": "மருத்துவத் தரவு",
+"Consultation": "ஆலோசனை",
+"Visit statstech.in": "statstech.in பார்வையிடுங்கள்",
 "Start a project": "திட்டத்தைத் தொடங்குங்கள்",
 "Let's build something": "ஒன்றாக",
 "great": "சிறப்பான ஒன்றை",
 "together.": "உருவாக்குவோம்.",
 "Tell us what you need, whether that's a website, an app, maintenance or promotion, and we'll reply with ideas and a free quote.": "இணையதளம், செயலி, பராமரிப்பு அல்லது விளம்பரம் — உங்களுக்கு என்ன தேவை என்று சொல்லுங்கள்; யோசனைகளுடனும் இலவச விலைப்புள்ளியுடனும் பதிலளிப்போம்.",
+"Chat with us on WhatsApp": "WhatsApp-இல் எங்களுடன் பேசுங்கள்",
 "Based in India · Working with clients worldwide": "இந்தியாவில் இருந்து · உலகெங்கும் உள்ள வாடிக்கையாளர்களுடன்",
 "Need statistical analysis? Visit": "புள்ளியியல் பகுப்பாய்வு தேவையா? பார்வையிடுங்கள்:",
+"StatsTech on Instagram": "Instagram-இல் StatsTech",
+"StatsTech on LinkedIn": "LinkedIn-இல் StatsTech",
+"StatsTech on YouTube": "YouTube-இல் StatsTech",
+"Full name": "முழுப் பெயர்",
+"Email": "மின்னஞ்சல்",
 "Organisation": "நிறுவனம்",
 "I need": "எனக்குத் தேவை",
 "A new website": "புதிய இணையதளம்",
 "A mobile or web app": "மொபைல் அல்லது வலைச் செயலி",
-"Website / app redesign": "இணையதளம் / செயலி மறுவடிவமைப்பு",
-"Deployment & hosting": "வெளியீடு & ஹோஸ்டிங்",
-"Maintenance & support": "பராமரிப்பு & உதவி",
-"Advertising & content creation": "விளம்பரம் & உள்ளடக்க உருவாக்கம்",
+"Website / app maintenance": "இணையதளம் / செயலிப் பராமரிப்பு",
+"Business analysis": "வணிகப் பகுப்பாய்வு",
+"Marketing & advertising": "சந்தைப்படுத்தல் & விளம்பரம்",
+"Business package — Monthly": "வணிகத் தொகுப்பு — மாதாந்திரம்",
+"Business package — Quarterly": "வணிகத் தொகுப்பு — காலாண்டு",
+"Business package — Half-yearly": "வணிகத் தொகுப்பு — அரையாண்டு",
+"Business package — Annual": "வணிகத் தொகுப்பு — ஆண்டு",
 "Something else": "வேறு ஏதாவது",
-"Business, institution…": "வணிகம், கல்வி நிறுவனம்…",
-"What you'd like to build, your timeline and budget range…": "நீங்கள் உருவாக்க விரும்புவது, காலக்கெடு, பட்ஜெட்…",
-"Website and app design, development, deployment, maintenance and advertising, at low prices. A StatsTech company.": "இணையதள & செயலி வடிவமைப்பு, உருவாக்கம், வெளியீடு, பராமரிப்பு மற்றும் விளம்பரம் — குறைந்த விலையில். ஒரு StatsTech நிறுவனம்.",
+"Project details": "திட்ட விவரங்கள்",
+"Send on WhatsApp": "WhatsApp-இல் அனுப்பு",
+"Send by email": "மின்னஞ்சலில் அனுப்பு",
+"Websites, apps, social media, marketing and business analysis, at low prices. A StatsTech company.": "இணையதளம், செயலி, சமூக ஊடகம், சந்தைப்படுத்தல் மற்றும் வணிகப் பகுப்பாய்வு — குறைந்த விலையில். ஒரு StatsTech நிறுவனம்.",
 "Website Design & Development": "இணையதள வடிவமைப்பு & உருவாக்கம்",
 "App Design & Development": "செயலி வடிவமைப்பு & உருவாக்கம்",
-"Deployment & Maintenance": "வெளியீடு & பராமரிப்பு",
-"Advertising & Content": "விளம்பரம் & உள்ளடக்கம்",
+"Social Media & Marketing": "சமூக ஊடகம் & சந்தைப்படுத்தல்",
+"Business Packages": "வணிகத் தொகுப்புகள்",
+"Company": "நிறுவனம்",
+"Contact": "தொடர்பு",
+"StatsTech family": "StatsTech குடும்பம்",
 "StatsTech (statistics) ↗": "StatsTech (புள்ளியியல்) ↗",
+"Word Games India ↗": "Word Games India ↗",
 "StatsTech Solutions. All rights reserved.": "StatsTech Solutions. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.",
 "solutions.statstech.in · India": "solutions.statstech.in · இந்தியா",
-"TRAVEL & TOURISM": "பயணம் & சுற்றுலா",
-"STATISTICAL CONSULTANCY": "புள்ளியியல் ஆலோசனை",
-"Rigorous statistics. Made accessible.": "துல்லியமான புள்ளியியல். அனைவருக்கும் எளிதாக."
+"Business, institution…": "வணிகம், கல்வி நிறுவனம்…",
+"What you'd like to build, your timeline and budget range…": "நீங்கள் உருவாக்க விரும்புவது, காலக்கெடு, பட்ஜெட்…",
+"StatsTech Solutions — Websites, Apps & Digital Marketing at Honest Prices": "StatsTech Solutions — இணையதளம், செயலி & டிஜிட்டல் விளம்பரம், நியாயமான விலையில்",
+"Please enter your name and a valid email.": "உங்கள் பெயரையும் சரியான மின்னஞ்சலையும் உள்ளிடவும்.",
+"Opening WhatsApp… Thank you! We'll reply shortly.": "WhatsApp திறக்கப்படுகிறது… நன்றி! விரைவில் பதிலளிப்போம்.",
+"Opening your email app… Thank you! We'll reply shortly.": "மின்னஞ்சல் செயலி திறக்கப்படுகிறது… நன்றி! விரைவில் பதிலளிப்போம்."
 };
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -926,6 +1045,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // ---- enquiry form: WhatsApp or email ----
   const form = document.getElementById("contactForm");
   const note = document.getElementById("formNote");
+  $$("[data-plan]").forEach((b) => b.addEventListener("click", () => { form.elements.interest.value = b.dataset.plan; }));
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     let ok = true;
