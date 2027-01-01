@@ -91,6 +91,7 @@ and software names such as SPSS and Python intentionally stay in English.
 The forms on both sites can send enquiries **straight from the website**. The visitor does not
 have to open Gmail or WhatsApp. Each enquiry is then:
 
+- checked: it needs a mobile number or an email address (or both), so empty enquiries are refused;
 - **saved** as a new row in a Google Sheet (your enquiry database), and
 - **emailed** to statstech2023@gmail.com with all the details: name, mobile number, email,
   service, requirement, which website and form, time spent on the site this visit, total time

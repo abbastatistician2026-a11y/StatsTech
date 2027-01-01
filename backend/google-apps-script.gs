@@ -33,7 +33,10 @@ function doPost(e) {
 // Saves one enquiry and emails it. Returns { ok: true } or throws an error.
 function saveEnquiry(d) {
     if (d.website_hp) return { ok: true };                              // filled by spam bots only
-    if (!d.name && !d.email && !d.mobile) return { ok: false, error: "empty" };
+    // every enquiry must have a mobile number or an email address (or both)
+    const mobileOk = /^[+\d][\d\s-]{7,16}$/.test(String(d.mobile || "").trim());
+    const emailOk0 = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(d.email || "").trim());
+    if (!mobileOk && !emailOk0) return { ok: false, error: "A mobile number or an email address is needed." };
 
     // keep each value short and stop it being read as a spreadsheet formula
     const clean = (v) => String(v == null ? "" : v).slice(0, 3000).replace(/^[=+\-@]/, "'$&");
