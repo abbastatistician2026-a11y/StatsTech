@@ -6,10 +6,10 @@ CSS, JS, the logo and the Tamil dictionary all inline. There is no build step.
 | Site | File here | Live address | Published from |
 |---|---|---|---|
 | StatsTech: statistics only | `index.html` | https://statstech.in | this repo, via GitHub Pages |
-| StatsTech Solutions: web, apps, marketing | `solutions/index.html` | https://solutions.statstech.in | repo `abbastatistician2026-a11y/statstech-solutions`, via GitHub Pages |
+| StatsTech Solutions: web, apps, marketing | `solutions/index.html` | https://solutions.statstech.in | repo `abbastatistician2026-a11y/solutions-statstech`, via GitHub Pages |
 
 `solutions/index.html` in this repo is the master copy. After changing it, copy it unchanged to
-`index.html` in the `statstech-solutions` repo (and `solutions/CNAME` to its `CNAME`) so the live
+`index.html` in the `solutions-statstech` repo (and `solutions/CNAME` to its `CNAME`) so the live
 site updates. If that repo isn't attached to the session, say so and ask the owner to attach it.
 
 ## Contact details (the same on both sites unless noted)
@@ -40,8 +40,8 @@ When the owner changes any of these, update **both** sites in the same change.
   Word Games India), and one advert card for statstech.in.
 - Plan prices currently read "Ask for price". Don't invent prices, client names, testimonials
   or statistics. Use only what the owner provides.
-- Both sites open with a hero slideshow (`.slider`): one slide per service, with tabs, arrows,
-  swipe, and autoplay every 7 seconds. statstech.in has 4 slides; solutions has 5. To add a
+- Both sites open with a hero carousel (`.slider`) that slides by itself every 5 seconds, one slide per service, with tabs, arrows
+  and swipe. It must keep moving on its own, also on phones and with reduced motion. statstech.in has 4 slides; solutions has 5. To add a
   slide, add a `.slide` and a matching `.slider__tab`. Only the first slide uses `<h1>`.
 - Below it, both sites have a scrolling ticker (`.marquee`). Each row lists its items twice, and the second
   copy is `aria-hidden`. Keep both copies identical when editing.

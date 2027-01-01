@@ -205,11 +205,6 @@ em.serif { font-family: var(--serif); font-style: italic; font-weight: 500; lett
 .marquee__item { display: inline-flex; align-items: center; gap: 10px; margin-right: 14px; padding: 13px 22px; border-radius: 999px; white-space: nowrap; font-weight: 600; font-size: 15px; }
 .marquee__item::before { content: ""; width: 8px; height: 8px; border-radius: 50%; flex: none; }
 @keyframes marquee { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) {
-  .marquee { mask-image: none; -webkit-mask-image: none; }
-  .marquee__track { width: auto; flex-wrap: wrap; justify-content: center; row-gap: 12px; }
-  .marquee__track > [aria-hidden] { display: none; }
-}
 .mq-band { padding: 40px 0; background: var(--bg); border-top: 1px solid var(--line); }
 .mq-band .marquee__item { color: var(--ink); background: var(--card); border: 1px solid var(--line); }
 .mq-band .marquee__item::before { background: var(--teal); box-shadow: 0 0 0 4px rgba(45,212,191,.15); }
@@ -307,7 +302,7 @@ em.serif { font-family: var(--serif); font-style: italic; font-weight: 500; lett
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  *, *::before, *::after { animation: none !important; }
+  *:not(.marquee__track), *::before, *:not(.slider__tab)::after { animation: none !important; }
 }
 
 @media (max-width: 1080px) {
@@ -373,7 +368,7 @@ html[lang="ta"] em, html[lang="ta"] .kicker, html[lang="ta"] .eyebrow { font-fam
 }
 
 /* ---------- hero slideshow ---------- */
-.slider { position: relative; --slide-ms: 7000ms; --accent: #2DD4BF; }
+.slider { position: relative; --slide-ms: 5000ms; --accent: #2DD4BF; }
 .slider__tabs { display: flex; gap: 6px; margin-bottom: 44px; padding: 6px; border-radius: 18px; width: max-content; max-width: 100%; overflow-x: auto; scrollbar-width: none; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(8px); }
 .slider__tabs::-webkit-scrollbar { display: none; }
 .slider__tab { position: relative; overflow: hidden; flex: none; display: inline-flex; align-items: center; gap: 9px; padding: 11px 18px; border: 0; border-radius: 13px; background: transparent; color: rgba(255,255,255,.66); font: 600 14px var(--font); cursor: pointer; transition: background .25s, color .25s; }
@@ -384,10 +379,11 @@ html[lang="ta"] em, html[lang="ta"] .kicker, html[lang="ta"] .eyebrow { font-fam
 .slider__tab.is-active::after { animation: slide-progress var(--slide-ms) linear forwards; }
 .slider.is-paused .slider__tab.is-active::after { animation-play-state: paused; }
 @keyframes slide-progress { to { width: 100%; } }
-.slider__stage { display: grid; grid-template-columns: minmax(0, 1fr); }
-.slide, .slide .hero__inner > * { min-width: 0; }
-.slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateX(48px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1), visibility 0s .7s; }
-.slide.is-active { opacity: 1; visibility: visible; transform: none; transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.slider__stage { overflow: hidden; padding: 34px 30px; margin: -34px -30px; --slide-gap: 60px; }
+.slider__track { display: flex; gap: var(--slide-gap); transition: transform .9s cubic-bezier(.65, 0, .35, 1); will-change: transform; }
+.slide { flex: 0 0 100%; min-width: 0; transition: opacity .9s ease; opacity: .25; }
+.slide.is-active { opacity: 1; }
+.slide .hero__inner > * { min-width: 0; }
 .slider__nav { display: flex; align-items: center; gap: 10px; margin-top: 40px; }
 .slider__arrow { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: #fff; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.2); transition: background .2s, border-color .2s; }
 .slider__arrow:hover { background: rgba(255,255,255,.12); border-color: var(--accent); }
@@ -456,9 +452,6 @@ html[lang="ta"] em, html[lang="ta"] .kicker, html[lang="ta"] .eyebrow { font-fam
   .post { width: 250px; } .post__img { height: 190px; }
   .post--back { display: none; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .slide { transform: none; }
-}
 html[lang="ta"] .hero .hero-title { font-size: clamp(30px, 3.9vw, 50px) !important; font-weight: 700; letter-spacing: 0; line-height: 1.35; overflow-wrap: anywhere; }
 @media (max-width: 760px) { html[lang="ta"] .hero .hero-title { font-size: 27px !important; } }
 </style>
@@ -497,6 +490,7 @@ html[lang="ta"] .hero .hero-title { font-size: clamp(30px, 3.9vw, 50px) !importa
           <button class="slider__tab" type="button" role="tab" id="tab-5" aria-controls="slide-5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8" /></svg><span>Packages</span></button>
       </div>
       <div class="slider__stage">
+       <div class="slider__track">
         <div class="slide" role="tabpanel" id="slide-1" aria-labelledby="tab-1">
           <div class="hero__inner">
     
@@ -602,6 +596,7 @@ html[lang="ta"] .hero .hero-title { font-size: clamp(30px, 3.9vw, 50px) !importa
             <div class="vis" aria-hidden="true"><div class="vis-plans"><div class="vis-plan">Monthly <span>1 month</span></div><div class="vis-plan">Quarterly <span>3 months</span></div><div class="vis-plan">Half-yearly <span>6 months</span></div><div class="vis-plan vis-plan--hot">Annual <span>12 months</span></div></div></div>
           </div>
         </div>
+       </div>
       </div>
       <div class="slider__nav">
         <button class="slider__arrow" type="button" data-prev aria-label="Previous slide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5m4-5-5 5 5 5" /></svg></button>
@@ -1205,29 +1200,33 @@ document.addEventListener("DOMContentLoaded", () => {
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
   $$(".reveal").forEach((el, i) => { el.style.transitionDelay = `${(i % 3) * 80}ms`; io.observe(el); });
 
-  // ---- hero slideshow ----
+  // ---- hero carousel: slides move on their own every few seconds ----
   $$(".slider").forEach((sl) => {
+    const track = sl.querySelector(".slider__track");
     const slides = $$(".slide", sl), tabs = $$(".slider__tab", sl), count = sl.querySelector(".slider__count");
-    let cur = 0;
+    const DELAY = 5000;
+    let cur = 0, timer = null, hovering = false;
+    const schedule = () => { clearTimeout(timer); if (!hovering && !document.hidden) timer = setTimeout(() => go(cur + 1), DELAY); };
     const go = (n) => {
       cur = (n + slides.length) % slides.length;
+      track.style.transform = `translateX(calc(${-cur} * (100% + var(--slide-gap))))`;
       slides.forEach((s, k) => { const on = k === cur; s.classList.toggle("is-active", on); s.setAttribute("aria-hidden", String(!on)); s.inert = !on; });
-      tabs.forEach((t) => t.classList.remove("is-active"));
+      tabs.forEach((t, k) => { t.classList.remove("is-active"); t.setAttribute("aria-selected", String(k === cur)); });
       void sl.offsetWidth;   // restart the progress bar
-      tabs.forEach((t, k) => t.setAttribute("aria-selected", String(k === cur)));
       tabs[cur].classList.add("is-active");
       if (count) count.textContent = `${cur + 1} / ${slides.length}`;
+      schedule();
     };
     tabs.forEach((t, k) => t.addEventListener("click", () => go(k)));
-    sl.querySelector(".slider__tabs").addEventListener("animationend", (e) => { if (e.animationName === "slide-progress") go(cur + 1); });
     const prev = sl.querySelector("[data-prev]"), next = sl.querySelector("[data-next]");
     if (prev) prev.addEventListener("click", () => go(cur - 1));
     if (next) next.addEventListener("click", () => go(cur + 1));
-    const pause = (on) => sl.classList.toggle("is-paused", on);
-    sl.addEventListener("mouseenter", () => pause(true));
-    sl.addEventListener("mouseleave", () => pause(false));
-    sl.addEventListener("focusin", () => pause(true));
-    sl.addEventListener("focusout", () => pause(false));
+    // pause only while a mouse pointer rests on it (not on phones, where a tap would pause it for good)
+    if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      sl.addEventListener("mouseenter", () => { hovering = true; sl.classList.add("is-paused"); clearTimeout(timer); });
+      sl.addEventListener("mouseleave", () => { hovering = false; sl.classList.remove("is-paused"); go(cur); });
+    }
+    document.addEventListener("visibilitychange", () => (document.hidden ? clearTimeout(timer) : schedule()));
     let x0 = null;
     sl.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
     sl.addEventListener("touchend", (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); x0 = null; });

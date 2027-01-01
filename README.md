@@ -229,7 +229,7 @@ statstech.in. So the Solutions site needs **its own repository**. It's a one-tim
 **3.1 Create the repository**
 
 1. On github.com, click **+** (top right) → **New repository**.
-2. Name it `statstech-solutions`, choose **Public**, and click **Create repository**.
+2. Name it `solutions-statstech`, choose **Public**, and click **Create repository**.
 3. On the new repository's page, click **uploading an existing file**.
 4. Drag in **`index.html` and `CNAME` from this project's `solutions/` folder**, not the ones
    from the top folder. Then click **Commit changes**.
@@ -250,10 +250,10 @@ statstech.in. So the Solutions site needs **its own repository**. It's a one-tim
 3. After 15 minutes to a few hours, tick **Enforce HTTPS** in the new repository's
    **Settings → Pages**. As before, it can take up to an hour before the box becomes clickable.
 
-**Updating the Solutions site later:** edit `index.html` in the `statstech-solutions`
+**Updating the Solutions site later:** edit `index.html` in the `solutions-statstech`
 repository. Editing the copy in this repository's `solutions/` folder doesn't change
 solutions.statstech.in, so keep the two copies in sync, or edit only the one in
-`statstech-solutions`.
+`solutions-statstech`.
 
 ---
 
@@ -289,8 +289,8 @@ Text is in each `index.html`, grouped by section with comments such as
 Tamil line too (see **English / தமிழ்** above).
 
 **statstech.in** (`index.html`), statistics only
-- **Hero slideshow**: the top of the page is a slideshow (Statistical Analysis, Data Analysis,
-  Sample Size, Consultation) that changes every 7 seconds. Visitors can also use the tabs or
+- **Hero carousel**: the top of the page slides by itself every 5 seconds (Statistical Analysis, Data Analysis,
+  Sample Size, Consultation). Visitors can also use the tabs or
   arrows, or swipe on a phone. Search for `HERO SLIDESHOW`.
 - **Running slide**: the two scrolling rows under the top section (search for `RUNNING SLIDE`).
   Each row lists its items twice. Change both copies the same way.
