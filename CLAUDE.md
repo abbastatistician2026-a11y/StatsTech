@@ -117,3 +117,6 @@ Read `social/README.md` before making posts. In short:
   It lives only in the `solutions-statstech` repo (folder `imayampromoters/`, with an `img/` folder).
   It has `noindex`, and nothing on either site may link to it. All its content comes from the
   client's current site; don't add facts.
+  Its enquiry form posts to the StatsTech receiver for now (`FORM_ENDPOINT`, site "Imayam Promoters (preview)").
+  Its own receiver, `imayampromoters/backend/google-apps-script.gs`, emails admin@imayampromoters.com and
+  sends the visitor an automatic thank-you; switch `FORM_ENDPOINT` to it once the client deploys it.
