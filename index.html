@@ -120,7 +120,7 @@ p { margin: 0; }
 }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal-400); box-shadow: 0 0 0 4px rgba(45,212,191,.2); }
 .hero h1 { font-size: clamp(40px, 5.6vw, 72px); font-weight: 800; color: #fff; margin: 24px 0 22px; letter-spacing: -.035em; }
-.hero h1 em, .section h2 em {
+.hero h1 em, .hero .hero-title em, .section h2 em {
   font-family: var(--serif); font-style: italic; font-weight: 500; letter-spacing: -.01em;
   background: linear-gradient(90deg, var(--teal-300), #A7F3D0); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
@@ -409,6 +409,96 @@ html[lang="ta"] em, html[lang="ta"] .kicker, html[lang="ta"] .eyebrow { font-fam
   html[lang="ta"] h1 { font-size: 27px !important; }
   html[lang="ta"] h2 { font-size: 23px !important; }
 }
+
+/* ---------- hero slideshow ---------- */
+.slider { position: relative; --slide-ms: 7000ms; --accent: #2DD4BF; }
+.slider__tabs { display: flex; gap: 6px; margin-bottom: 44px; padding: 6px; border-radius: 18px; width: max-content; max-width: 100%; overflow-x: auto; scrollbar-width: none; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(8px); }
+.slider__tabs::-webkit-scrollbar { display: none; }
+.slider__tab { position: relative; overflow: hidden; flex: none; display: inline-flex; align-items: center; gap: 9px; padding: 11px 18px; border: 0; border-radius: 13px; background: transparent; color: rgba(255,255,255,.66); font: 600 14px var(--font); cursor: pointer; transition: background .25s, color .25s; }
+.slider__tab:hover { color: #fff; }
+.slider__tab svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.slider__tab.is-active { background: rgba(255,255,255,.13); color: #fff; }
+.slider__tab::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 0; border-radius: 3px; background: var(--accent); }
+.slider__tab.is-active::after { animation: slide-progress var(--slide-ms) linear forwards; }
+.slider.is-paused .slider__tab.is-active::after { animation-play-state: paused; }
+@keyframes slide-progress { to { width: 100%; } }
+.slider__stage { display: grid; grid-template-columns: minmax(0, 1fr); }
+.slide, .slide .hero__inner > * { min-width: 0; }
+.slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateX(48px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1), visibility 0s .7s; }
+.slide.is-active { opacity: 1; visibility: visible; transform: none; transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.slider__nav { display: flex; align-items: center; gap: 10px; margin-top: 40px; }
+.slider__arrow { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: #fff; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.2); transition: background .2s, border-color .2s; }
+.slider__arrow:hover { background: rgba(255,255,255,.12); border-color: var(--accent); }
+.slider__arrow svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.slider__count { margin-left: 8px; font: 600 14px var(--font); color: rgba(255,255,255,.55); letter-spacing: .06em; }
+.hero .hero-title { font-size: clamp(40px, 5.4vw, 70px); font-weight: 800; color: #fff; margin: 24px 0 22px; letter-spacing: -.035em; line-height: 1.1; }
+
+/* slide visuals */
+.vis { position: relative; min-height: 430px; display: grid; place-items: center; }
+.vis-panel { position: relative; width: 100%; max-width: 520px; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03)); border: 1px solid rgba(255,255,255,.1); box-shadow: 0 50px 100px -30px rgba(0,0,0,.7); }
+.vis-head { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-bottom: 1px solid rgba(255,255,255,.07); }
+.vis-head i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.2); }
+.vis-head span { font: 500 13px ui-monospace, Menlo, monospace; color: rgba(255,255,255,.55); }
+.vis-body { padding: 24px; }
+.vis-body svg { width: 100%; height: auto; }
+.vis-row { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px dashed rgba(255,255,255,.1); color: rgba(255,255,255,.7); font-size: 15px; }
+.vis-row b { font: 600 15px ui-monospace, Menlo, monospace; color: #fff; }
+.vis-result { margin-top: 20px; padding: 18px 20px; border-radius: 14px; background: rgba(255,255,255,.06); display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.vis-result span { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+.vis-result strong { font-size: 32px; color: var(--accent); letter-spacing: -.02em; }
+.vis-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; }
+.vis-stats div { padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.06); }
+.vis-stats span { display: block; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+.vis-stats b { font: 600 15px ui-monospace, Menlo, monospace; color: #fff; }
+.vis-float { position: absolute; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 14px; background: rgba(255,255,255,.96); color: #10172A; box-shadow: 0 30px 60px -20px rgba(0,0,0,.7); animation: vis-float 7s ease-in-out infinite; }
+.vis-float i { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-style: normal; font-size: 17px; background: #ECFDF5; }
+.vis-float strong { display: block; font-size: 14px; }
+.vis-float small { font-size: 12px; font-weight: 600; color: #5B6478; }
+.vis-float--tr { right: -20px; top: -22px; }
+.vis-float--tl { left: -24px; top: 6px; } .vis-float--br { right: -20px; bottom: 6px; animation-delay: -3.5s; }
+@keyframes vis-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.bubble { max-width: 82%; padding: 12px 16px; border-radius: 16px 16px 16px 4px; margin-bottom: 12px; font-size: 14.5px; line-height: 1.5; color: #fff; background: rgba(255,255,255,.09); }
+.bubble--me { margin-left: auto; border-radius: 16px 16px 4px 16px; color: #06231F; background: var(--accent); }
+.bubble small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .65; margin-bottom: 3px; }
+.vis-phones { display: flex; gap: 22px; }
+.vis-phone { width: 170px; height: 340px; border-radius: 30px; padding: 9px; background: #0B0B12; border: 1px solid rgba(255,255,255,.16); box-shadow: 0 40px 80px -20px rgba(0,0,0,.8); }
+.vis-phone:nth-child(2) { transform: translateY(36px); }
+.vis-phone__screen { height: 100%; border-radius: 22px; overflow: hidden; padding: 16px 12px; display: flex; flex-direction: column; gap: 10px; }
+.vis-phone__screen b { font-size: 15px; color: #111; }
+.vis-phone__screen small { font-size: 10px; font-weight: 800; letter-spacing: .1em; color: rgba(0,0,0,.5); }
+.vis-map { flex: 1; border-radius: 14px; background: #E5E7EB; position: relative; overflow: hidden; }
+.vis-map::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(#fff 3px, transparent 3px), linear-gradient(90deg, #fff 3px, transparent 3px); background-size: 30px 30px; transform: rotate(-14deg) scale(1.5); }
+.vis-btn { height: 34px; border-radius: 10px; }
+.post { position: relative; z-index: 1; width: 290px; border-radius: 20px; overflow: hidden; background: #fff; color: #111; box-shadow: 0 40px 80px -20px rgba(0,0,0,.7); }
+.post__top { display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: 13px; font-weight: 700; }
+.post__top i { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, #F59E0B, #EC4899, #8B5CF6); }
+.post__img { height: 230px; display: grid; place-items: center; background: linear-gradient(135deg, #7C3AED, #0EA5E9 55%, #14B8A6); color: #fff; font-size: 24px; font-weight: 800; text-align: center; padding: 20px; letter-spacing: -.02em; }
+.post__bar { display: flex; gap: 14px; padding: 12px 14px; font-size: 20px; }
+.post--back { position: absolute; z-index: 0; transform: rotate(-8deg) translate(-90px, 10px); opacity: .55; }
+.post--back .post__img { background: linear-gradient(135deg, #F59E0B, #EF4444); }
+.vis-plans { display: grid; gap: 12px; width: 100%; max-width: 440px; }
+.vis-plan { display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; border-radius: 16px; font-weight: 700; color: #fff; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); }
+.vis-plan span { font-size: 13px; font-weight: 600; color: rgba(255,255,255,.55); }
+.vis-plan--hot { background: linear-gradient(135deg, rgba(124,58,237,.55), rgba(20,184,166,.35)); border-color: rgba(196,181,253,.5); transform: scale(1.04); }
+@media (max-width: 1080px) {
+  .vis { min-height: 0; padding: 24px 0 10px; }
+}
+@media (max-width: 760px) {
+  .slider__tabs { margin-bottom: 30px; }
+  .slider__tab { padding: 10px 14px; font-size: 13px; }
+  .vis-float--tl { left: -4px; } .vis-float--br { right: -4px; }
+  .vis-stats { grid-template-columns: repeat(2, 1fr); }
+  .vis-result strong { font-size: 24px; overflow-wrap: anywhere; }
+  .hero__meta { flex-wrap: wrap; gap: 18px 28px; }
+  .vis-phone { width: 140px; height: 280px; }
+  .post { width: 250px; } .post__img { height: 190px; }
+  .post--back { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide { transform: none; }
+}
+html[lang="ta"] .hero .hero-title { font-size: clamp(30px, 3.9vw, 50px) !important; font-weight: 700; letter-spacing: 0; line-height: 1.35; overflow-wrap: anywhere; }
+@media (max-width: 760px) { html[lang="ta"] .hero .hero-title { font-size: 27px !important; } }
 </style>
 </head>
 <body>
@@ -440,10 +530,21 @@ html[lang="ta"] em, html[lang="ta"] .kicker, html[lang="ta"] .eyebrow { font-fam
       <div class="hero__glow hero__glow--a"></div>
       <div class="hero__glow hero__glow--b"></div>
     </div>
-    <div class="container hero__inner">
-      <div class="hero__copy reveal">
+    <!-- HERO SLIDESHOW: one slide per service. Add a slide by copying a <div class="slide"> and a matching tab button. -->
+    <div class="container slider">
+      <div class="slider__tabs" role="tablist" aria-label="Our services">
+          <button class="slider__tab" type="button" role="tab" id="tab-1" aria-controls="slide-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3" /></svg><span>Statistical Analysis</span></button>
+          <button class="slider__tab" type="button" role="tab" id="tab-2" aria-controls="slide-2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 10h18M9 10v10" /></svg><span>Data Analysis</span></button>
+          <button class="slider__tab" type="button" role="tab" id="tab-3" aria-controls="slide-3"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01" /></svg><span>Sample Size</span></button>
+          <button class="slider__tab" type="button" role="tab" id="tab-4" aria-controls="slide-4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" /></svg><span>Consultation</span></button>
+      </div>
+      <div class="slider__stage">
+        <div class="slide" role="tabpanel" id="slide-1" aria-labelledby="tab-1">
+          <div class="hero__inner">
+    
+      <div class="hero__copy">
         <p class="eyebrow"><span class="dot"></span> Statistical Consultancy · Est. 2023</p>
-        <h1>Rigorous statistics.<br /><em>Made accessible.</em></h1>
+        <h1 class="hero-title">Rigorous statistics.<br /><em>Made accessible.</em></h1>
         <p class="lead">
           StatsTech turns raw clinical, medical and research data into accurate, publication-ready
           insight, with analysis you can understand, defend and publish.
@@ -461,7 +562,7 @@ html[lang="ta"] em, html[lang="ta"] .kicker, html[lang="ta"] .eyebrow { font-fam
         </ul>
       </div>
 
-      <div class="hero__visual reveal" aria-hidden="true">
+      <div class="hero__visual" aria-hidden="true">
         <div class="panel">
           <div class="panel__head">
             <span class="panel__dots"><i></i><i></i><i></i></span>
@@ -507,8 +608,63 @@ html[lang="ta"] em, html[lang="ta"] .kicker, html[lang="ta"] .eyebrow { font-fam
           <span class="float-card__label">Descriptives ready</span>
         </div>
       </div>
+          </div>
+        </div>
+        <div class="slide" role="tabpanel" id="slide-2" aria-labelledby="tab-2">
+          <div class="hero__inner">
+            <div class="hero__copy">
+              <p class="eyebrow"><span class="dot"></span> Data Analysis</p>
+              <h2 class="hero-title">Messy data in.<br /><em>Clear answers out.</em></h2>
+              <p class="lead">We clean, code and analyse your survey, clinical and research data, then explain every result in plain language.</p>
+              <div class="hero__cta">
+                <a href="#contact" class="btn btn--primary">Send us your data
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" /></svg>
+                </a>
+                <a href="#services" class="btn btn--ghost">Explore our services</a>
+              </div>
+            </div>
+            <div class="hero__visual vis" aria-hidden="true"><div class="vis-panel"><div class="vis-head"><i></i><span>dataset_clean.csv</span></div><div class="vis-body"><svg viewBox="0 0 300 120" aria-hidden="true"><g fill="rgba(255,255,255,.14)"><rect x="6" y="70" width="34" height="50" rx="6" /><rect x="54" y="52" width="34" height="68" rx="6" /><rect x="102" y="60" width="34" height="60" rx="6" /><rect x="150" y="36" width="34" height="84" rx="6" /><rect x="198" y="26" width="34" height="94" rx="6" /></g><rect x="246" y="8" width="34" height="112" rx="6" fill="#2DD4BF" /><path d="M23 64 71 46l48 8 48-24 48-10 48-18" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 6" /></svg><div class="vis-row"><span>Missing values</span><b>Handled</b></div><div class="vis-row"><span>Outliers</span><b>Flagged</b></div><div class="vis-row"><span>Variables coded</span><b>Done</b></div><div class="vis-result"><span>Status</span><strong>Ready for analysis</strong></div></div></div><div class="vis-float vis-float--tl"><i>🧹</i><div><strong>Data cleaned</strong><small>Checked &amp; coded</small></div></div></div>
+          </div>
+        </div>
+        <div class="slide" role="tabpanel" id="slide-3" aria-labelledby="tab-3">
+          <div class="hero__inner">
+            <div class="hero__copy">
+              <p class="eyebrow"><span class="dot"></span> Sample Size &amp; Power Calculation</p>
+              <h2 class="hero-title">The right sample size,<br /><em>justified.</em></h2>
+              <p class="lead">Know exactly how many participants you need, with a power analysis your guide, ethics committee or funder will accept.</p>
+              <div class="hero__cta">
+                <a href="#contact" class="btn btn--primary">Calculate my sample size
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" /></svg>
+                </a>
+                <a href="#services" class="btn btn--ghost">Explore our services</a>
+              </div>
+            </div>
+            <div class="hero__visual vis" aria-hidden="true"><div class="vis-panel"><div class="vis-head"><i></i><span>sample_size.R</span></div><div class="vis-body"><div class="vis-row"><span>Test</span><b>Two-sample t-test</b></div><div class="vis-row"><span>Significance level (α)</span><b>0.05</b></div><div class="vis-row"><span>Power (1 − β)</span><b>80%</b></div><div class="vis-row"><span>Effect size (d)</span><b>0.5</b></div><div class="vis-result"><span>Required sample</span><strong>64 per group</strong></div></div></div><div class="vis-float vis-float--tr"><i>✅</i><div><strong>Ethics-ready</strong><small>With full justification</small></div></div></div>
+          </div>
+        </div>
+        <div class="slide" role="tabpanel" id="slide-4" aria-labelledby="tab-4">
+          <div class="hero__inner">
+            <div class="hero__copy">
+              <p class="eyebrow"><span class="dot"></span> 1-on-1 Consultation</p>
+              <h2 class="hero-title">Talk to a statistician,<br /><em>one on one.</em></h2>
+              <p class="lead">Personal sessions for students, scholars and healthcare teams: study design, choosing the right test and walking through your results.</p>
+              <div class="hero__cta">
+                <a href="#contact" class="btn btn--primary">Book a consultation
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" /></svg>
+                </a>
+                <a href="#services" class="btn btn--ghost">Explore our services</a>
+              </div>
+            </div>
+            <div class="hero__visual vis" aria-hidden="true"><div class="vis-panel"><div class="vis-head"><i></i><span>consultation</span></div><div class="vis-body"><div class="bubble bubble--me"><small>You</small>Which test should I use for my three groups?</div><div class="bubble"><small>StatsTech</small>One-way ANOVA if the data are roughly normal, otherwise Kruskal–Wallis. Let's check together.</div><div class="bubble bubble--me"><small>You</small>Can you explain my results too?</div><div class="bubble"><small>StatsTech</small>Of course. We'll go through them line by line.</div></div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="slider__nav">
+        <button class="slider__arrow" type="button" data-prev aria-label="Previous slide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5m4-5-5 5 5 5" /></svg></button>
+        <button class="slider__arrow" type="button" data-next aria-label="Next slide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" /></svg></button>
+        <span class="slider__count">1 / 4</span>
+      </div>
     </div>
-
     <div class="container">
       <div class="toolbelt reveal">
         <span class="toolbelt__label">Analytics across</span>
@@ -808,6 +964,10 @@ const TA = {
 "Services": "சேவைகள்",
 "Process": "செயல்முறை",
 "Get a Consultation": "ஆலோசனை பெறுங்கள்",
+"Statistical Analysis": "புள்ளியியல் பகுப்பாய்வு",
+"Data Analysis": "தரவுப் பகுப்பாய்வு",
+"Sample Size": "மாதிரி அளவு",
+"Consultation": "ஆலோசனை",
 "Statistical Consultancy · Est. 2023": "புள்ளியியல் ஆலோசனை நிறுவனம் · 2023 முதல்",
 "Rigorous statistics.": "துல்லியமான புள்ளியியல்.",
 "Made accessible.": "அனைவருக்கும் எளிதாக.",
@@ -821,10 +981,47 @@ const TA = {
 "Clients served": "வாடிக்கையாளர்கள்",
 "significant": "முக்கியமானது",
 "Descriptives ready": "விவரப் புள்ளிவிவரம் தயார்",
+"Messy data in.": "குழப்பமான தரவு உள்ளே.",
+"Clear answers out.": "தெளிவான பதில்கள் வெளியே.",
+"We clean, code and analyse your survey, clinical and research data, then explain every result in plain language.": "உங்கள் கணக்கெடுப்பு, மருத்துவ மற்றும் ஆய்வுத் தரவைச் சுத்தம் செய்து, குறியிட்டு, பகுப்பாய்வு செய்து, ஒவ்வொரு முடிவையும் எளிய மொழியில் விளக்குகிறோம்.",
+"Send us your data": "உங்கள் தரவை அனுப்புங்கள்",
+"Missing values": "விடுபட்ட மதிப்புகள்",
+"Handled": "சரிசெய்யப்பட்டது",
+"Outliers": "விலகல் மதிப்புகள்",
+"Flagged": "குறிக்கப்பட்டது",
+"Variables coded": "மாறிகள் குறியீடு",
+"Done": "முடிந்தது",
+"Status": "நிலை",
+"Ready for analysis": "பகுப்பாய்வுக்குத் தயார்",
+"Data cleaned": "தரவு சுத்தம் செய்யப்பட்டது",
+"Checked & coded": "சரிபார்த்து குறியிடப்பட்டது",
+"Sample Size & Power Calculation": "மாதிரி அளவு & திறன் கணக்கீடு",
+"The right sample size,": "சரியான மாதிரி அளவு,",
+"justified.": "முறையான நியாயத்துடன்.",
+"Know exactly how many participants you need, with a power analysis your guide, ethics committee or funder will accept.": "உங்களுக்கு எத்தனை பங்கேற்பாளர்கள் தேவை என்பதைத் துல்லியமாக அறியுங்கள் — உங்கள் வழிகாட்டி, நெறிமுறைக் குழு அல்லது நிதியளிப்பவர் ஏற்கும் திறன் பகுப்பாய்வுடன்.",
+"Calculate my sample size": "என் மாதிரி அளவைக் கணக்கிடுங்கள்",
+"Test": "சோதனை",
+"Two-sample t-test": "இரு-மாதிரி t-சோதனை",
+"Significance level (α)": "முக்கியத்துவ நிலை (α)",
+"Power (1 − β)": "திறன் (1 − β)",
+"Effect size (d)": "விளைவு அளவு (d)",
+"Required sample": "தேவையான மாதிரி",
+"64 per group": "ஒரு குழுவுக்கு 64",
+"Ethics-ready": "நெறிமுறைக் குழுவுக்குத் தயார்",
+"With full justification": "முழு நியாயப்படுத்தலுடன்",
+"1-on-1 Consultation": "நேரடி ஆலோசனை",
+"Talk to a statistician,": "புள்ளியியலாளருடன் பேசுங்கள்,",
+"one on one.": "நேருக்கு நேர்.",
+"Personal sessions for students, scholars and healthcare teams: study design, choosing the right test and walking through your results.": "மாணவர்கள், ஆய்வாளர்கள் மற்றும் மருத்துவக் குழுக்களுக்கான தனிப்பட்ட அமர்வுகள்: ஆய்வு வடிவமைப்பு, சரியான சோதனையைத் தேர்வு செய்தல், உங்கள் முடிவுகளை விளக்குதல்.",
+"Book a consultation": "ஆலோசனைக்கு முன்பதிவு செய்யுங்கள்",
+"consultation": "ஆலோசனை",
+"You": "நீங்கள்",
+"Which test should I use for my three groups?": "என் மூன்று குழுக்களுக்கு எந்தச் சோதனையைப் பயன்படுத்துவது?",
+"One-way ANOVA if the data are roughly normal, otherwise Kruskal–Wallis. Let's check together.": "தரவு ஏறக்குறைய இயல்நிலைப் பரவலில் இருந்தால் One-way ANOVA, இல்லையெனில் Kruskal–Wallis. சேர்ந்து சரிபார்ப்போம்.",
+"Can you explain my results too?": "என் முடிவுகளையும் விளக்க முடியுமா?",
+"Of course. We'll go through them line by line.": "நிச்சயமாக. ஒவ்வொரு வரியாகப் பார்ப்போம்.",
 "Analytics across": "பயன்படுத்தும் மென்பொருட்கள்",
 "Stata-ready outputs": "Stata-க்கு ஏற்ற வெளியீடுகள்",
-"Statistical Analysis": "புள்ளியியல் பகுப்பாய்வு",
-"Data Analysis": "தரவுப் பகுப்பாய்வு",
 "Sample Size Calculation": "மாதிரி அளவு கணக்கீடு",
 "Power Analysis": "புள்ளியியல் திறன் பகுப்பாய்வு",
 "Statistical Consultation": "புள்ளியியல் ஆலோசனை",
@@ -835,7 +1032,6 @@ const TA = {
 "Thesis & Dissertation Support": "ஆய்வேடு உதவி",
 "Sample Size Justification": "மாதிரி அளவு நியாயப்படுத்தல்",
 "Publication-ready Tables & Figures": "வெளியீட்டுக்குத் தயாரான அட்டவணைகள் & வரைபடங்கள்",
-"1-on-1 Consultation": "நேரடி ஆலோசனை",
 "Research Data Interpretation": "ஆய்வுத் தரவு விளக்கம்",
 "Descriptive & Inferential Statistics": "விவரண & அனுமானப் புள்ளியியல்",
 "About StatsTech": "StatsTech பற்றி",
@@ -863,10 +1059,8 @@ const TA = {
 "Analysis in the software you need, with clean syntax and scripts you can rerun and submit.": "நீங்கள் விரும்பும் மென்பொருளில் பகுப்பாய்வு — மீண்டும் இயக்கவும் சமர்ப்பிக்கவும் கூடிய தெளிவான நிரல்களுடன்.",
 "Graphical & Tabular Reporting": "வரைபட & அட்டவணை அறிக்கைகள்",
 "Journal-style tables and publication-quality figures formatted to APA and common style guides.": "APA மற்றும் பிற வழிகாட்டிகளுக்கு ஏற்ப இதழ்த் தர அட்டவணைகளும் வரைபடங்களும்.",
-"Sample Size & Power Calculation": "மாதிரி அளவு & திறன் கணக்கீடு",
 "Justified sample sizes and power analyses for theses, grant proposals, ethics committees and clinical trials.": "ஆய்வேடுகள், நிதியுதவி விண்ணப்பங்கள், நெறிமுறைக் குழுக்கள் மற்றும் சிகிச்சைச் சோதனைகளுக்கு முறையாக நியாயப்படுத்தப்பட்ட மாதிரி அளவும் திறன் பகுப்பாய்வும்.",
 "Personal sessions for students and scholars — study design, method selection and result walkthroughs.": "மாணவர்களுக்கும் ஆய்வாளர்களுக்கும் தனிப்பட்ட அமர்வுகள் — ஆய்வு வடிவமைப்பு, முறைத் தேர்வு மற்றும் முடிவு விளக்கம்.",
-"Book a consultation": "ஆலோசனைக்கு முன்பதிவு செய்யுங்கள்",
 "From the StatsTech family": "StatsTech குடும்பத்திலிருந்து",
 "Need a website or app? Meet": "இணையதளம் அல்லது செயலி தேவையா? அறிமுகம்:",
 "Websites, apps, social media page handling, marketing and business analysis for businesses, institutions and organisations, with affordable monthly to annual plans.": "வணிகங்கள், கல்வி நிறுவனங்கள் மற்றும் அமைப்புகளுக்கு இணையதளம், செயலி, சமூக ஊடகப் பக்க நிர்வாகம், சந்தைப்படுத்தல் மற்றும் வணிகப் பகுப்பாய்வு — மாதம் முதல் ஆண்டு வரையிலான குறைந்த கட்டணத் திட்டங்களுடன்.",
@@ -923,7 +1117,6 @@ const TA = {
 "Company": "நிறுவனம்",
 "Contact": "தொடர்பு",
 "Clinical Data": "மருத்துவத் தரவு",
-"Consultation": "ஆலோசனை",
 "StatsTech family": "StatsTech குடும்பம்",
 "StatsTech Solutions ↗": "StatsTech Solutions ↗",
 "StatsTech. All rights reserved.": "StatsTech. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.",
@@ -954,6 +1147,36 @@ document.addEventListener("DOMContentLoaded", () => {
   $$(".chart__pts circle").forEach((c, i) => c.style.setProperty("--i", i));
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
   $$(".reveal").forEach((el, i) => { el.style.transitionDelay = `${(i % 3) * 80}ms`; io.observe(el); });
+
+  // ---- hero slideshow ----
+  $$(".slider").forEach((sl) => {
+    const slides = $$(".slide", sl), tabs = $$(".slider__tab", sl), count = sl.querySelector(".slider__count");
+    let cur = 0;
+    const go = (n) => {
+      cur = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => { const on = k === cur; s.classList.toggle("is-active", on); s.setAttribute("aria-hidden", String(!on)); s.inert = !on; });
+      tabs.forEach((t) => t.classList.remove("is-active"));
+      void sl.offsetWidth;   // restart the progress bar
+      tabs.forEach((t, k) => t.setAttribute("aria-selected", String(k === cur)));
+      tabs[cur].classList.add("is-active");
+      if (count) count.textContent = `${cur + 1} / ${slides.length}`;
+    };
+    tabs.forEach((t, k) => t.addEventListener("click", () => go(k)));
+    sl.querySelector(".slider__tabs").addEventListener("animationend", (e) => { if (e.animationName === "slide-progress") go(cur + 1); });
+    const prev = sl.querySelector("[data-prev]"), next = sl.querySelector("[data-next]");
+    if (prev) prev.addEventListener("click", () => go(cur - 1));
+    if (next) next.addEventListener("click", () => go(cur + 1));
+    const pause = (on) => sl.classList.toggle("is-paused", on);
+    sl.addEventListener("mouseenter", () => pause(true));
+    sl.addEventListener("mouseleave", () => pause(false));
+    sl.addEventListener("focusin", () => pause(true));
+    sl.addEventListener("focusout", () => pause(false));
+    let x0 = null;
+    sl.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    sl.addEventListener("touchend", (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); x0 = null; });
+    go(0);
+  });
+
   const year = document.getElementById("year"); if (year) year.textContent = new Date().getFullYear();
 
   // ---- email + WhatsApp links ----

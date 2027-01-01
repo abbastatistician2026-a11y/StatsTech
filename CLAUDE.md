@@ -40,7 +40,10 @@ When the owner changes any of these, update **both** sites in the same change.
   Word Games India), and one advert card for statstech.in.
 - Plan prices currently read "Ask for price". Don't invent prices, client names, testimonials
   or statistics. Use only what the owner provides.
-- Both sites have a running slide (`.marquee`). Each row lists its items twice, and the second
+- Both sites open with a hero slideshow (`.slider`): one slide per service, with tabs, arrows,
+  swipe, and autoplay every 7 seconds. statstech.in has 4 slides; solutions has 5. To add a
+  slide, add a `.slide` and a matching `.slider__tab`. Only the first slide uses `<h1>`.
+- Below it, both sites have a scrolling ticker (`.marquee`). Each row lists its items twice, and the second
   copy is `aria-hidden`. Keep both copies identical when editing.
 
 ## English / Tamil

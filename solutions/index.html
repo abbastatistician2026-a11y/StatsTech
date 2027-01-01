@@ -371,6 +371,96 @@ html[lang="ta"] em, html[lang="ta"] .kicker, html[lang="ta"] .eyebrow { font-fam
   html[lang="ta"] h1 { font-size: 27px !important; }
   html[lang="ta"] h2 { font-size: 23px !important; }
 }
+
+/* ---------- hero slideshow ---------- */
+.slider { position: relative; --slide-ms: 7000ms; --accent: #2DD4BF; }
+.slider__tabs { display: flex; gap: 6px; margin-bottom: 44px; padding: 6px; border-radius: 18px; width: max-content; max-width: 100%; overflow-x: auto; scrollbar-width: none; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(8px); }
+.slider__tabs::-webkit-scrollbar { display: none; }
+.slider__tab { position: relative; overflow: hidden; flex: none; display: inline-flex; align-items: center; gap: 9px; padding: 11px 18px; border: 0; border-radius: 13px; background: transparent; color: rgba(255,255,255,.66); font: 600 14px var(--font); cursor: pointer; transition: background .25s, color .25s; }
+.slider__tab:hover { color: #fff; }
+.slider__tab svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.slider__tab.is-active { background: rgba(255,255,255,.13); color: #fff; }
+.slider__tab::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 0; border-radius: 3px; background: var(--accent); }
+.slider__tab.is-active::after { animation: slide-progress var(--slide-ms) linear forwards; }
+.slider.is-paused .slider__tab.is-active::after { animation-play-state: paused; }
+@keyframes slide-progress { to { width: 100%; } }
+.slider__stage { display: grid; grid-template-columns: minmax(0, 1fr); }
+.slide, .slide .hero__inner > * { min-width: 0; }
+.slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateX(48px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1), visibility 0s .7s; }
+.slide.is-active { opacity: 1; visibility: visible; transform: none; transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.slider__nav { display: flex; align-items: center; gap: 10px; margin-top: 40px; }
+.slider__arrow { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: #fff; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.2); transition: background .2s, border-color .2s; }
+.slider__arrow:hover { background: rgba(255,255,255,.12); border-color: var(--accent); }
+.slider__arrow svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.slider__count { margin-left: 8px; font: 600 14px var(--font); color: rgba(255,255,255,.55); letter-spacing: .06em; }
+.hero .hero-title { font-size: clamp(40px, 5.4vw, 70px); font-weight: 800; color: #fff; margin: 24px 0 22px; letter-spacing: -.035em; line-height: 1.1; }
+
+/* slide visuals */
+.vis { position: relative; min-height: 430px; display: grid; place-items: center; }
+.vis-panel { position: relative; width: 100%; max-width: 520px; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03)); border: 1px solid rgba(255,255,255,.1); box-shadow: 0 50px 100px -30px rgba(0,0,0,.7); }
+.vis-head { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-bottom: 1px solid rgba(255,255,255,.07); }
+.vis-head i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.2); }
+.vis-head span { font: 500 13px ui-monospace, Menlo, monospace; color: rgba(255,255,255,.55); }
+.vis-body { padding: 24px; }
+.vis-body svg { width: 100%; height: auto; }
+.vis-row { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px dashed rgba(255,255,255,.1); color: rgba(255,255,255,.7); font-size: 15px; }
+.vis-row b { font: 600 15px ui-monospace, Menlo, monospace; color: #fff; }
+.vis-result { margin-top: 20px; padding: 18px 20px; border-radius: 14px; background: rgba(255,255,255,.06); display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.vis-result span { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+.vis-result strong { font-size: 32px; color: var(--accent); letter-spacing: -.02em; }
+.vis-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; }
+.vis-stats div { padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.06); }
+.vis-stats span { display: block; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+.vis-stats b { font: 600 15px ui-monospace, Menlo, monospace; color: #fff; }
+.vis-float { position: absolute; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 14px; background: rgba(255,255,255,.96); color: #10172A; box-shadow: 0 30px 60px -20px rgba(0,0,0,.7); animation: vis-float 7s ease-in-out infinite; }
+.vis-float i { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-style: normal; font-size: 17px; background: #ECFDF5; }
+.vis-float strong { display: block; font-size: 14px; }
+.vis-float small { font-size: 12px; font-weight: 600; color: #5B6478; }
+.vis-float--tr { right: -20px; top: -22px; }
+.vis-float--tl { left: -24px; top: 6px; } .vis-float--br { right: -20px; bottom: 6px; animation-delay: -3.5s; }
+@keyframes vis-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.bubble { max-width: 82%; padding: 12px 16px; border-radius: 16px 16px 16px 4px; margin-bottom: 12px; font-size: 14.5px; line-height: 1.5; color: #fff; background: rgba(255,255,255,.09); }
+.bubble--me { margin-left: auto; border-radius: 16px 16px 4px 16px; color: #06231F; background: var(--accent); }
+.bubble small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .65; margin-bottom: 3px; }
+.vis-phones { display: flex; gap: 22px; }
+.vis-phone { width: 170px; height: 340px; border-radius: 30px; padding: 9px; background: #0B0B12; border: 1px solid rgba(255,255,255,.16); box-shadow: 0 40px 80px -20px rgba(0,0,0,.8); }
+.vis-phone:nth-child(2) { transform: translateY(36px); }
+.vis-phone__screen { height: 100%; border-radius: 22px; overflow: hidden; padding: 16px 12px; display: flex; flex-direction: column; gap: 10px; }
+.vis-phone__screen b { font-size: 15px; color: #111; }
+.vis-phone__screen small { font-size: 10px; font-weight: 800; letter-spacing: .1em; color: rgba(0,0,0,.5); }
+.vis-map { flex: 1; border-radius: 14px; background: #E5E7EB; position: relative; overflow: hidden; }
+.vis-map::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(#fff 3px, transparent 3px), linear-gradient(90deg, #fff 3px, transparent 3px); background-size: 30px 30px; transform: rotate(-14deg) scale(1.5); }
+.vis-btn { height: 34px; border-radius: 10px; }
+.post { position: relative; z-index: 1; width: 290px; border-radius: 20px; overflow: hidden; background: #fff; color: #111; box-shadow: 0 40px 80px -20px rgba(0,0,0,.7); }
+.post__top { display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: 13px; font-weight: 700; }
+.post__top i { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, #F59E0B, #EC4899, #8B5CF6); }
+.post__img { height: 230px; display: grid; place-items: center; background: linear-gradient(135deg, #7C3AED, #0EA5E9 55%, #14B8A6); color: #fff; font-size: 24px; font-weight: 800; text-align: center; padding: 20px; letter-spacing: -.02em; }
+.post__bar { display: flex; gap: 14px; padding: 12px 14px; font-size: 20px; }
+.post--back { position: absolute; z-index: 0; transform: rotate(-8deg) translate(-90px, 10px); opacity: .55; }
+.post--back .post__img { background: linear-gradient(135deg, #F59E0B, #EF4444); }
+.vis-plans { display: grid; gap: 12px; width: 100%; max-width: 440px; }
+.vis-plan { display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; border-radius: 16px; font-weight: 700; color: #fff; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); }
+.vis-plan span { font-size: 13px; font-weight: 600; color: rgba(255,255,255,.55); }
+.vis-plan--hot { background: linear-gradient(135deg, rgba(124,58,237,.55), rgba(20,184,166,.35)); border-color: rgba(196,181,253,.5); transform: scale(1.04); }
+@media (max-width: 1080px) {
+  .vis { min-height: 0; padding: 24px 0 10px; }
+}
+@media (max-width: 760px) {
+  .slider__tabs { margin-bottom: 30px; }
+  .slider__tab { padding: 10px 14px; font-size: 13px; }
+  .vis-float--tl { left: -4px; } .vis-float--br { right: -4px; }
+  .vis-stats { grid-template-columns: repeat(2, 1fr); }
+  .vis-result strong { font-size: 24px; overflow-wrap: anywhere; }
+  .hero__meta { flex-wrap: wrap; gap: 18px 28px; }
+  .vis-phone { width: 140px; height: 280px; }
+  .post { width: 250px; } .post__img { height: 190px; }
+  .post--back { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide { transform: none; }
+}
+html[lang="ta"] .hero .hero-title { font-size: clamp(30px, 3.9vw, 50px) !important; font-weight: 700; letter-spacing: 0; line-height: 1.35; overflow-wrap: anywhere; }
+@media (max-width: 760px) { html[lang="ta"] .hero .hero-title { font-size: 27px !important; } }
 </style>
 </head>
 <body>
@@ -397,10 +487,22 @@ html[lang="ta"] em, html[lang="ta"] .kicker, html[lang="ta"] .eyebrow { font-fam
   <!-- ============ HERO ============ -->
   <section class="hero">
     <div class="hero__bg" aria-hidden="true"><div class="orb orb--a"></div><div class="orb orb--b"></div></div>
-    <div class="container hero__inner">
-      <div class="reveal">
+    <!-- HERO SLIDESHOW: one slide per service. Add a slide by copying a <div class="slide"> and a matching tab button. -->
+    <div class="container slider">
+      <div class="slider__tabs" role="tablist" aria-label="Our services">
+          <button class="slider__tab" type="button" role="tab" id="tab-1" aria-controls="slide-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="15" rx="2" /><path d="M3 9h18M7 6.5h.01" /></svg><span>Websites</span></button>
+          <button class="slider__tab" type="button" role="tab" id="tab-2" aria-controls="slide-2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5" /><path d="M11 18h2" /></svg><span>Apps</span></button>
+          <button class="slider__tab" type="button" role="tab" id="tab-3" aria-controls="slide-3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" /></svg><span>Social Media</span></button>
+          <button class="slider__tab" type="button" role="tab" id="tab-4" aria-controls="slide-4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8M15 7h6v6" /></svg><span>Business Analysis</span></button>
+          <button class="slider__tab" type="button" role="tab" id="tab-5" aria-controls="slide-5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8" /></svg><span>Packages</span></button>
+      </div>
+      <div class="slider__stage">
+        <div class="slide" role="tabpanel" id="slide-1" aria-labelledby="tab-1">
+          <div class="hero__inner">
+    
+      <div >
         <span class="eyebrow"><b>StatsTech</b> Digital solutions for every organisation</span>
-        <h1>Websites &amp; apps that <em class="serif grad">grow</em> your business.</h1>
+        <h1 class="hero-title">Websites &amp; apps that <em class="serif grad">grow</em> your business.</h1>
         <p class="lead">
           We design, build, launch and look after websites and apps, handle your social media pages,
           and market your business. Premium quality for businesses, institutions and
@@ -418,7 +520,7 @@ html[lang="ta"] em, html[lang="ta"] .kicker, html[lang="ta"] .eyebrow { font-fam
         </ul>
       </div>
 
-      <div class="devices reveal" aria-hidden="true">
+      <div class="devices" aria-hidden="true">
         <div class="browser">
           <div class="browser__bar"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">yourbusiness.com</span></div>
           <div class="browser__body">
@@ -438,8 +540,75 @@ html[lang="ta"] em, html[lang="ta"] .kicker, html[lang="ta"] .eyebrow { font-fam
         </div>
         <div class="chip-float"><i>🚀</i><div><strong>Site deployed</strong><span>SSL secured · Live</span></div></div>
       </div>
+          </div>
+        </div>
+        <div class="slide" role="tabpanel" id="slide-2" aria-labelledby="tab-2">
+          <div class="hero__inner">
+            <div>
+              <span class="eyebrow"><b>StatsTech</b> App Design, Development &amp; Maintenance</span>
+              <h2 class="hero-title">Apps your customers will <em class="serif grad">love</em> to use.</h2>
+              <p class="lead">Android, iOS and web apps, designed, built, published to the stores and maintained, like our Unigo Pilot and Share Taxi apps.</p>
+              <div class="hero__cta">
+                <a href="#contact" class="btn btn--primary">Get a free quote
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" /></svg></a>
+                <a href="#work" class="btn btn--ghost">See our work</a>
+              </div>
+            </div>
+            <div class="vis" aria-hidden="true"><div class="vis-phones"><div class="vis-phone"><div class="vis-phone__screen" style="background:#F8FAFC"><small>UNIGO PILOT</small><b>Go online</b><div class="vis-map"></div><div class="vis-btn" style="background:#14B8A6"></div></div></div><div class="vis-phone"><div class="vis-phone__screen" style="background:#F5F3FF"><small>UNIGO SHARE TAXI</small><b>Where to?</b><div class="vis-map"></div><div class="vis-btn" style="background:#7C3AED"></div></div></div></div><div class="vis-float vis-float--br"><i>📲</i><div><strong>Published</strong><small>Play Store · App Store</small></div></div></div>
+          </div>
+        </div>
+        <div class="slide" role="tabpanel" id="slide-3" aria-labelledby="tab-3">
+          <div class="hero__inner">
+            <div>
+              <span class="eyebrow"><b>StatsTech</b> Social Media &amp; Marketing</span>
+              <h2 class="hero-title">Social pages that bring <em class="serif grad">customers</em>.</h2>
+              <p class="lead">We handle your business pages, create posts, graphics and reels, and run ad campaigns that bring people to your business.</p>
+              <div class="hero__cta">
+                <a href="#contact" class="btn btn--primary">Get a free quote
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" /></svg></a>
+                <a href="#work" class="btn btn--ghost">See our work</a>
+              </div>
+            </div>
+            <div class="vis" aria-hidden="true"><div class="post post--back"><div class="post__top"><i></i>yourbusiness</div><div class="post__img">Festive offer</div></div><div class="post"><div class="post__top"><i></i>yourbusiness</div><div class="post__img">New collection, now live</div><div class="post__bar">♡ 💬 ↗</div></div><div class="vis-float vis-float--tl"><i>🎬</i><div><strong>Reel published</strong><small>Instagram · Facebook</small></div></div><div class="vis-float vis-float--br"><i>📣</i><div><strong>Ad campaign live</strong><small>Reaching local customers</small></div></div></div>
+          </div>
+        </div>
+        <div class="slide" role="tabpanel" id="slide-4" aria-labelledby="tab-4">
+          <div class="hero__inner">
+            <div>
+              <span class="eyebrow"><b>StatsTech</b> Business Analysis</span>
+              <h2 class="hero-title">Decisions backed by <em class="serif grad">data</em>.</h2>
+              <p class="lead">Understand your sales, customers and market with clear reports, backed by StatsTech's statistics expertise.</p>
+              <div class="hero__cta">
+                <a href="#contact" class="btn btn--primary">Get a free quote
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" /></svg></a>
+                <a href="#work" class="btn btn--ghost">See our work</a>
+              </div>
+            </div>
+            <div class="vis" aria-hidden="true"><div class="vis-panel"><div class="vis-head"><i></i><span>business_report</span></div><div class="vis-body"><svg viewBox="0 0 300 120" aria-hidden="true"><g fill="rgba(255,255,255,.14)"><rect x="6" y="70" width="34" height="50" rx="6" /><rect x="54" y="52" width="34" height="68" rx="6" /><rect x="102" y="60" width="34" height="60" rx="6" /><rect x="150" y="36" width="34" height="84" rx="6" /><rect x="198" y="26" width="34" height="94" rx="6" /></g><rect x="246" y="8" width="34" height="112" rx="6" fill="#2DD4BF" /><path d="M23 64 71 46l48 8 48-24 48-10 48-18" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 6" /></svg><div class="vis-row"><span>Sales trend</span><b>Rising</b></div><div class="vis-row"><span>Best-selling products</span><b>Ranked</b></div><div class="vis-row"><span>Customer growth</span><b>Tracked</b></div></div></div></div>
+          </div>
+        </div>
+        <div class="slide" role="tabpanel" id="slide-5" aria-labelledby="tab-5">
+          <div class="hero__inner">
+            <div>
+              <span class="eyebrow"><b>StatsTech</b> Business Packages</span>
+              <h2 class="hero-title">One team. One <em class="serif grad">simple</em> plan.</h2>
+              <p class="lead">Website, app care, social media, marketing and business analysis together, on monthly, quarterly, half-yearly or annual plans.</p>
+              <div class="hero__cta">
+                <a href="#plans" class="btn btn--primary">See the plans
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" /></svg></a>
+                <a href="#contact" class="btn btn--ghost">Get a free quote</a>
+              </div>
+            </div>
+            <div class="vis" aria-hidden="true"><div class="vis-plans"><div class="vis-plan">Monthly <span>1 month</span></div><div class="vis-plan">Quarterly <span>3 months</span></div><div class="vis-plan">Half-yearly <span>6 months</span></div><div class="vis-plan vis-plan--hot">Annual <span>12 months</span></div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="slider__nav">
+        <button class="slider__arrow" type="button" data-prev aria-label="Previous slide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5m4-5-5 5 5 5" /></svg></button>
+        <button class="slider__arrow" type="button" data-next aria-label="Next slide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" /></svg></button>
+        <span class="slider__count">1 / 5</span>
+      </div>
     </div>
-
     <div class="container">
       <div class="strip reveal">
         <span>We work with</span>
@@ -795,17 +964,62 @@ const TA = {
 "Plans": "திட்டங்கள்",
 "Process": "செயல்முறை",
 "Get a free quote": "இலவச விலைப்புள்ளி",
+"Websites": "இணையதளங்கள்",
+"Apps": "செயலிகள்",
+"Social Media": "சமூக ஊடகம்",
+"Business Analysis": "வணிகப் பகுப்பாய்வு",
+"Packages": "தொகுப்புகள்",
 "Digital solutions for every organisation": "ஒவ்வொரு நிறுவனத்திற்கும் டிஜிட்டல் தீர்வுகள்",
 "Websites & apps that": "உங்கள் வணிகத்தை",
 "grow": "வளர்க்கும்",
 "your business.": "இணையதளங்களும் செயலிகளும்.",
 "We design, build, launch and look after websites and apps, handle your social media pages, and market your business. Premium quality for businesses, institutions and organisations, at prices that make sense.": "இணையதளங்களையும் செயலிகளையும் வடிவமைத்து, உருவாக்கி, வெளியிட்டு, பராமரிக்கிறோம்; உங்கள் சமூக ஊடகப் பக்கங்களை நிர்வகித்து, உங்கள் வணிகத்தைச் சந்தைப்படுத்துகிறோம். வணிகங்கள், கல்வி நிறுவனங்கள் மற்றும் அமைப்புகளுக்குப் பிரீமியம் தரம், நியாயமான விலையில்.",
-"See our work": "எங்கள் பணிகளைப் பாருங்கள்",
+"See our work": "எங்கள் படைப்புகள்",
 "Low, transparent pricing": "குறைந்த, வெளிப்படையான விலை",
 "Design to deployment": "வடிவமைப்பு முதல் வெளியீடு வரை",
 "Ongoing maintenance": "தொடர் பராமரிப்பு",
 "Site deployed": "தளம் வெளியிடப்பட்டது",
 "SSL secured · Live": "SSL பாதுகாப்பு · நேரலையில்",
+"App Design, Development & Maintenance": "செயலி வடிவமைப்பு, உருவாக்கம் & பராமரிப்பு",
+"Apps your customers will": "உங்கள் வாடிக்கையாளர்கள்",
+"love": "விரும்பிப்",
+"to use.": "பயன்படுத்தும் செயலிகள்.",
+"Android, iOS and web apps, designed, built, published to the stores and maintained, like our Unigo Pilot and Share Taxi apps.": "எங்கள் Unigo Pilot மற்றும் Share Taxi செயலிகளைப் போல — Android, iOS மற்றும் வலைச் செயலிகளை வடிவமைத்து, உருவாக்கி, ஸ்டோர்களில் வெளியிட்டு, பராமரிக்கிறோம்.",
+"Go online": "ஆன்லைனில் வாருங்கள்",
+"Where to?": "எங்கே செல்ல வேண்டும்?",
+"Published": "வெளியிடப்பட்டது",
+"Social Media & Marketing": "சமூக ஊடகம் & சந்தைப்படுத்தல்",
+"Social pages that bring": "வாடிக்கையாளர்களைக்",
+"customers": "கொண்டுவரும்",
+"We handle your business pages, create posts, graphics and reels, and run ad campaigns that bring people to your business.": "உங்கள் வணிகப் பக்கங்களை நிர்வகித்து, பதிவுகள், கிராஃபிக்ஸ், ரீல்ஸ் உருவாக்கி, உங்கள் வணிகத்திற்கு மக்களைக் கொண்டுவரும் விளம்பரப் பிரச்சாரங்களை நடத்துகிறோம்.",
+"Festive offer": "பண்டிகைச் சலுகை",
+"New collection, now live": "புதிய தொகுப்பு, இப்போது கிடைக்கிறது",
+"Reel published": "ரீல் வெளியிடப்பட்டது",
+"Ad campaign live": "விளம்பரப் பிரச்சாரம் தொடங்கியது",
+"Reaching local customers": "உள்ளூர் வாடிக்கையாளர்களைச் சென்றடைகிறது",
+"Decisions backed by": "தரவின் அடிப்படையில்",
+"data": "எடுக்கப்படும்",
+"Understand your sales, customers and market with clear reports, backed by StatsTech's statistics expertise.": "StatsTech-இன் புள்ளியியல் நிபுணத்துவத்துடன், தெளிவான அறிக்கைகள் மூலம் உங்கள் விற்பனை, வாடிக்கையாளர்கள் மற்றும் சந்தையைப் புரிந்துகொள்ளுங்கள்.",
+"Sales trend": "விற்பனைப் போக்கு",
+"Rising": "உயர்கிறது",
+"Best-selling products": "அதிகம் விற்கும் பொருட்கள்",
+"Ranked": "வரிசைப்படுத்தப்பட்டது",
+"Customer growth": "வாடிக்கையாளர் வளர்ச்சி",
+"Tracked": "கண்காணிக்கப்படுகிறது",
+"Business Packages": "வணிகத் தொகுப்புகள்",
+"One team. One": "ஒரே குழு. ஒரே",
+"simple": "எளிய",
+"plan.": "திட்டம்.",
+"Website, app care, social media, marketing and business analysis together, on monthly, quarterly, half-yearly or annual plans.": "இணையதளம், செயலிப் பராமரிப்பு, சமூக ஊடகம், சந்தைப்படுத்தல் மற்றும் வணிகப் பகுப்பாய்வு — அனைத்தும் சேர்ந்து, மாதாந்திர, காலாண்டு, அரையாண்டு அல்லது ஆண்டுத் திட்டங்களில்.",
+"See the plans": "திட்டங்களைப் பாருங்கள்",
+"Monthly": "மாதாந்திரம்",
+"1 month": "1 மாதம்",
+"Quarterly": "காலாண்டு",
+"3 months": "3 மாதங்கள்",
+"Half-yearly": "அரையாண்டு",
+"6 months": "6 மாதங்கள்",
+"Annual": "ஆண்டு",
+"12 months": "12 மாதங்கள்",
 "We work with": "எங்கள் வாடிக்கையாளர்கள்",
 "Businesses": "வணிகங்கள்",
 "Startups": "தொடக்க நிறுவனங்கள்",
@@ -819,7 +1033,6 @@ const TA = {
 "App Development": "செயலி உருவாக்கம்",
 "App Maintenance": "செயலிப் பராமரிப்பு",
 "Deployment & Hosting": "வெளியீடு & ஹோஸ்டிங்",
-"Business Analysis": "வணிகப் பகுப்பாய்வு",
 "Social Media Page Handling": "சமூக ஊடகப் பக்க நிர்வாகம்",
 "Digital Marketing": "டிஜிட்டல் சந்தைப்படுத்தல்",
 "Advertising": "விளம்பரம்",
@@ -881,25 +1094,17 @@ const TA = {
 "Marketing & ad campaign management": "சந்தைப்படுத்தல் & விளம்பரப் பிரச்சார நிர்வாகம்",
 "Business analysis & performance reports": "வணிகப் பகுப்பாய்வு & செயல்திறன் அறிக்கைகள்",
 "Priority support on WhatsApp & email": "WhatsApp & மின்னஞ்சலில் முன்னுரிமை உதவி",
-"Monthly": "மாதாந்திரம்",
-"1 month": "1 மாதம்",
 "Ask for price": "விலையைக் கேளுங்கள்",
 "Good for trying us out": "எங்களை முயற்சித்துப் பார்க்க ஏற்றது",
 "Pay every month": "ஒவ்வொரு மாதமும் கட்டணம்",
 "Choose Monthly": "மாதாந்திரத் திட்டம்",
-"Quarterly": "காலாண்டு",
-"3 months": "3 மாதங்கள்",
 "Good for a season or campaign": "ஒரு பருவம் அல்லது பிரச்சாரத்திற்கு ஏற்றது",
 "Pay every 3 months": "3 மாதங்களுக்கு ஒருமுறை கட்டணம்",
 "Choose Quarterly": "காலாண்டுத் திட்டம்",
-"Half-yearly": "அரையாண்டு",
-"6 months": "6 மாதங்கள்",
 "Good for steady growth": "நிலையான வளர்ச்சிக்கு ஏற்றது",
 "Pay every 6 months": "6 மாதங்களுக்கு ஒருமுறை கட்டணம்",
 "Choose Half-yearly": "அரையாண்டுத் திட்டம்",
 "Recommended": "பரிந்துரைக்கப்படுவது",
-"Annual": "ஆண்டு",
-"12 months": "12 மாதங்கள்",
 "Good for long-term growth": "நீண்டகால வளர்ச்சிக்கு ஏற்றது",
 "Pay once a year": "ஆண்டுக்கு ஒருமுறை கட்டணம்",
 "Choose Annual": "ஆண்டுத் திட்டம்",
@@ -965,8 +1170,6 @@ const TA = {
 "Websites, apps, social media, marketing and business analysis, at low prices. A StatsTech company.": "இணையதளம், செயலி, சமூக ஊடகம், சந்தைப்படுத்தல் மற்றும் வணிகப் பகுப்பாய்வு — குறைந்த விலையில். ஒரு StatsTech நிறுவனம்.",
 "Website Design & Development": "இணையதள வடிவமைப்பு & உருவாக்கம்",
 "App Design & Development": "செயலி வடிவமைப்பு & உருவாக்கம்",
-"Social Media & Marketing": "சமூக ஊடகம் & சந்தைப்படுத்தல்",
-"Business Packages": "வணிகத் தொகுப்புகள்",
 "Company": "நிறுவனம்",
 "Contact": "தொடர்பு",
 "StatsTech family": "StatsTech குடும்பம்",
@@ -1001,6 +1204,36 @@ document.addEventListener("DOMContentLoaded", () => {
   $$(".chart__pts circle").forEach((c, i) => c.style.setProperty("--i", i));
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
   $$(".reveal").forEach((el, i) => { el.style.transitionDelay = `${(i % 3) * 80}ms`; io.observe(el); });
+
+  // ---- hero slideshow ----
+  $$(".slider").forEach((sl) => {
+    const slides = $$(".slide", sl), tabs = $$(".slider__tab", sl), count = sl.querySelector(".slider__count");
+    let cur = 0;
+    const go = (n) => {
+      cur = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => { const on = k === cur; s.classList.toggle("is-active", on); s.setAttribute("aria-hidden", String(!on)); s.inert = !on; });
+      tabs.forEach((t) => t.classList.remove("is-active"));
+      void sl.offsetWidth;   // restart the progress bar
+      tabs.forEach((t, k) => t.setAttribute("aria-selected", String(k === cur)));
+      tabs[cur].classList.add("is-active");
+      if (count) count.textContent = `${cur + 1} / ${slides.length}`;
+    };
+    tabs.forEach((t, k) => t.addEventListener("click", () => go(k)));
+    sl.querySelector(".slider__tabs").addEventListener("animationend", (e) => { if (e.animationName === "slide-progress") go(cur + 1); });
+    const prev = sl.querySelector("[data-prev]"), next = sl.querySelector("[data-next]");
+    if (prev) prev.addEventListener("click", () => go(cur - 1));
+    if (next) next.addEventListener("click", () => go(cur + 1));
+    const pause = (on) => sl.classList.toggle("is-paused", on);
+    sl.addEventListener("mouseenter", () => pause(true));
+    sl.addEventListener("mouseleave", () => pause(false));
+    sl.addEventListener("focusin", () => pause(true));
+    sl.addEventListener("focusout", () => pause(false));
+    let x0 = null;
+    sl.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    sl.addEventListener("touchend", (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); x0 = null; });
+    go(0);
+  });
+
   const year = document.getElementById("year"); if (year) year.textContent = new Date().getFullYear();
 
   // ---- email + WhatsApp links ----

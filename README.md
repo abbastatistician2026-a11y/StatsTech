@@ -289,6 +289,9 @@ Text is in each `index.html`, grouped by section with comments such as
 Tamil line too (see **English / தமிழ்** above).
 
 **statstech.in** (`index.html`), statistics only
+- **Hero slideshow**: the top of the page is a slideshow (Statistical Analysis, Data Analysis,
+  Sample Size, Consultation) that changes every 7 seconds. Visitors can also use the tabs or
+  arrows, or swipe on a phone. Search for `HERO SLIDESHOW`.
 - **Running slide**: the two scrolling rows under the top section (search for `RUNNING SLIDE`).
   Each row lists its items twice. Change both copies the same way.
 - **Statistical services**: the seven cards in the `SERVICES` section, with 1-on-1 Consultation
@@ -298,6 +301,8 @@ Tamil line too (see **English / தமிழ்** above).
 - **Instagram / LinkedIn / YouTube links**: the `CONTACT` section and the footer icons.
 
 **solutions.statstech.in** (`solutions/index.html`)
+- **Hero slideshow**: Websites, Apps, Social Media, Business Analysis, Packages. Search for
+  `HERO SLIDESHOW`.
 - **Running slide**: the two scrolling rows under the top section (search for `RUNNING SLIDE`).
 - **Services**: the ten cards in the `SERVICES` section.
 - **Business packages**: the `PLANS` section: an "Every plan includes" list and four plans
