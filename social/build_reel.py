@@ -7,8 +7,10 @@ tpl, lines_f, voice, out = sys.argv[1:5]
 here = os.path.dirname(os.path.abspath(__file__))
 work = tempfile.mkdtemp(prefix="reel-")
 lines = [l.strip() for l in open(lines_f, encoding="utf-8") if l.strip()]
-subs = [l.split("|", 1)[1] if "|" in l else l for l in lines]      # "spoken | subtitle" lines
-spoken = [l.split("|", 1)[0].strip() for l in lines]
+parts = [l.split("|") for l in lines]                                  # "spoken | subtitle | scene title" lines
+subs = [p[1].strip() if len(p) > 1 else p[0] for p in parts]
+titles = [p[2].strip() if len(p) > 2 else "" for p in parts]
+spoken = [p[0].strip() for p in parts]
 SR = 44100
 def run(*a): subprocess.run(a, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 def load(path):
@@ -23,7 +25,7 @@ for i, l in enumerate(spoken):
     nz = np.where(np.abs(a) > 0.01)[0]; a = a[max(0, nz[0] - 800): nz[-1] + 2000] if len(nz) else a   # trim silence
     clips.append(a)
 durs = [round(len(c) / SR, 3) for c in clips]
-html = open(tpl, encoding="utf-8").read().replace("DURS", json.dumps(durs)).replace("LINES_JSON", json.dumps(subs, ensure_ascii=False))
+html = open(tpl, encoding="utf-8").read().replace("DURS", json.dumps(durs)).replace("LINES_JSON", json.dumps(subs, ensure_ascii=False)).replace("TITLES_JSON", json.dumps(titles, ensure_ascii=False)).replace("LANG_CODE", voice[:2])
 icon = open(os.path.join(here, "../logo/statstech-solutions-icon.svg")).read().replace("<svg ", '<svg width="96" height="96" ')
 page = f"{work}/page.html"; open(page, "w", encoding="utf-8").write(html.replace("ICON", icon, 1))
 silent = f"{work}/silent.mp4"

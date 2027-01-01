@@ -1,0 +1,141 @@
+<!doctype html><html lang="LANG_CODE"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@600;800;900&family=Noto+Sans+Devanagari:wght@600;800&family=Noto+Sans+Malayalam:wght@600;800&family=Noto+Sans+Kannada:wght@600;800&family=Noto+Sans+Telugu:wght@600;800&family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;color:#fff;background:#0B0A1F;font-family:'Plus Jakarta Sans','Noto Sans Tamil','Noto Sans Devanagari','Noto Sans Malayalam','Noto Sans Kannada','Noto Sans Telugu',sans-serif}
+.sky{position:absolute;inset:0;background:linear-gradient(180deg,#1B1446 0%,#3B1C7A 45%,#0B0A1F 100%)}
+.prog{position:absolute;top:0;left:0;height:8px;width:100%;background:linear-gradient(90deg,#FBBF24,#5EEAD4);transform-origin:left;animation:wipe var(--T) linear both}
+@keyframes wipe{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.brand{position:absolute;top:70px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:18px;z-index:9}
+.brand b{font-size:40px;font-weight:800;letter-spacing:-.03em;font-family:'Plus Jakarta Sans'}.brand b span{color:#5EEAD4}.brand small{display:block;font:800 16px 'Plus Jakarta Sans';letter-spacing:.45em;color:#DDD6FE;margin-top:5px}
+.label{position:absolute;top:190px;right:40px;z-index:9;font-size:24px;font-weight:700;padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.12);color:rgba(255,255,255,.75)}
+.scene{position:absolute;inset:0;opacity:0;animation:scene var(--d) ease both;animation-delay:var(--s)}
+@keyframes scene{0%{opacity:0}5%{opacity:1}95%{opacity:1}100%{opacity:0}}
+.scene.last{animation-name:scenelast}@keyframes scenelast{0%{opacity:0}6%{opacity:1}100%{opacity:1}}
+.stage{position:absolute;left:0;right:0;top:250px;height:1000px;overflow:hidden}
+.cam{position:absolute;inset:0;animation:cam var(--d) ease-in-out both;animation-delay:var(--s)}
+@keyframes cam{from{transform:scale(1.0)}to{transform:scale(1.08)}}
+.title{position:absolute;left:60px;right:60px;top:1270px;text-align:center;font-size:66px;font-weight:900;line-height:1.3}
+.title em{font-style:normal;color:#FBBF24}
+.sub{position:absolute;left:50px;right:50px;bottom:120px;min-height:230px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:42px;font-weight:700;line-height:1.55;padding:26px 34px;border-radius:30px;background:rgba(0,0,0,.5);opacity:0;animation:subt var(--d) ease both;animation-delay:var(--s)}
+@keyframes subt{0%{opacity:0}5%{opacity:1}95%{opacity:1}100%{opacity:0}}
+.in{opacity:0;animation:in .7s cubic-bezier(.2,1.3,.4,1) both}@keyframes in{from{opacity:0;transform:translateY(80px) scale(.8)}to{opacity:1;transform:none}}
+.pop{opacity:0;animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}@keyframes pop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:none}}
+.walkL{animation:walkL 2.6s ease-out both}@keyframes walkL{from{transform:translateX(-700px)}to{transform:none}}
+.walkR{animation:walkR 2.6s ease-out both}@keyframes walkR{from{transform:translateX(700px)}to{transform:none}}
+.bob{animation:bob .5s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-8px)}}
+.blink{animation:blink 3.2s infinite}@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.blink{transform-box:fill-box;transform-origin:center}
+.sadF{animation:fadeOut .4s ease both}@keyframes fadeOut{to{opacity:0}}
+.hapF{opacity:0;animation:fadeIn .4s ease both}@keyframes fadeIn{to{opacity:1}}
+.notif{position:absolute;opacity:0;animation:notif 2.2s ease-out both}@keyframes notif{0%{opacity:0;transform:translateY(40px) scale(.6)}15%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-140px)}}
+.shine{animation:shine 1.6s ease-in-out infinite alternate}@keyframes shine{to{filter:brightness(1.35) drop-shadow(0 0 30px #FBBF24)}}
+.wa{display:inline-flex;align-items:center;gap:22px;background:#25D366;color:#04210F;font:800 52px 'Plus Jakarta Sans';padding:30px 52px;border-radius:999px;animation:pulse 1.2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}100%{box-shadow:0 0 0 60px rgba(37,211,102,0)}}
+.typing i{display:inline-block;width:16px;height:16px;border-radius:50%;background:#94A3B8;margin:0 4px;animation:typ 1s infinite}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes typ{50%{transform:translateY(-10px)}}
+</style></head><body>
+<div class="sky"></div><div class="prog"></div>
+<div class="brand">ICON<div><b>Stats<span>Tech</span></b><small>SOLUTIONS</small></div></div>
+<div class="label" id="label"></div>
+<div id="scenes"></div><div id="subs"></div>
+<script>
+const D = DURS, LINES = LINES_JSON, TITLES = TITLES_JSON, GAP = .35, END = 2.2;
+let s = .5; const starts = D.map(d => { const x = s; s += d + GAP; return x; }); const T = s + END;
+document.body.style.setProperty('--T', T + 's');
+const LABEL = {ta:'கற்பனைக் கதை', en:'Illustrative story', hi:'काल्पनिक कहानी', ml:'സാങ്കൽപ്പിക കഥ', kn:'ಕಾಲ್ಪನಿಕ ಕಥೆ', te:'కల్పిత కథ'};
+document.getElementById('label').textContent = LABEL[document.documentElement.lang] || LABEL.en;
+
+// ---------- drawing helpers (flat illustration) ----------
+function person({x=0,y=0,s=1,skin='#C68642',shirt='#2563EB',hair='#1F1A17',apron=false,mustache=false,mood='neutral',id='',saree=false}={}){
+  const mouth = {sad:'M-22 52 Q0 38 22 52', neutral:'M-20 46 L20 46', happy:'M-26 40 Q0 66 26 40'};
+  const face = (m,cls)=>`<g class="${cls}"><path d="${mouth[m]}" stroke="#5B2A1A" stroke-width="7" fill="${m==='happy'?'#7F1D1D':'none'}" stroke-linecap="round"/>${m==='sad'?'<path d="M-44 -6 L-20 -16 M44 -6 L20 -16" stroke="#1F1A17" stroke-width="6" stroke-linecap="round"/>':'<path d="M-44 -14 L-20 -16 M44 -14 L20 -16" stroke="#1F1A17" stroke-width="6" stroke-linecap="round"/>'}</g>`;
+  const faces = mood==='sad2happy' ? face('sad','sadF m-'+id)+face('happy','hapF m-'+id) : face(mood,'');
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+   ${saree?`<path d="M-95 150 Q-110 420 -120 560 L120 560 Q110 420 95 150 Z" fill="${shirt}"/><path d="M-95 160 L60 560 L120 560 L95 150Z" fill="#F59E0B" opacity=".55"/>`:
+   `<rect x="-95" y="150" width="190" height="260" rx="60" fill="${shirt}"/>${apron?'<path d="M-60 200 H60 V400 Q0 420 -60 400Z" fill="#F8FAFC"/><rect x="-25" y="250" width="50" height="40" rx="8" fill="#E2E8F0"/>':''}
+   <rect x="-80" y="390" width="68" height="190" rx="30" fill="#1E293B"/><rect x="12" y="390" width="68" height="190" rx="30" fill="#1E293B"/>`}
+   <rect x="-135" y="170" width="52" height="200" rx="26" fill="${shirt}" transform="rotate(12 -110 170)"/><rect x="83" y="170" width="52" height="200" rx="26" fill="${shirt}" transform="rotate(-12 110 170)"/>
+   <circle cx="-138" cy="365" r="26" fill="${skin}"/><circle cx="138" cy="365" r="26" fill="${skin}"/>
+   <rect x="-22" y="95" width="44" height="70" fill="${skin}"/>
+   <ellipse cx="0" cy="10" rx="90" ry="105" fill="${skin}"/>
+   <path d="M-92 0 Q-96 -110 0 -112 Q96 -110 92 0 Q80 -60 0 -64 Q-80 -60 -92 0Z" fill="${hair}"/>
+   ${saree?`<circle cx="0" cy="-108" r="40" fill="${hair}"/>`:''}
+   <ellipse class="blink" cx="-32" cy="8" rx="10" ry="13" fill="#1F1A17"/><ellipse class="blink" cx="32" cy="8" rx="10" ry="13" fill="#1F1A17"/>
+   ${mustache?'<path d="M-40 34 Q-20 22 0 32 Q20 22 40 34 Q20 40 0 36 Q-20 40 -40 34Z" fill="#1F1A17"/>':''}
+   ${saree?'<circle cx="0" cy="-22" r="7" fill="#DC2626"/>':''}
+   ${faces}</g>`}
+function shop({busy=false}={}){
+  return `<rect x="90" y="120" width="900" height="760" rx="20" fill="#FDE7C7"/>
+   <g>${[0,1,2,3,4,5,6,7,8].map(i=>`<path d="M${90+i*100} 80 h100 v110 q-50 40 -100 0z" fill="${i%2?'#FFFFFF':'#DC2626'}"/>`).join('')}</g>
+   <rect x="240" y="110" width="600" height="70" rx="14" fill="#7C2D12"/><text x="540" y="160" text-anchor="middle" font-size="44" font-weight="800" fill="#FDE68A" font-family="Plus Jakarta Sans">RAVI BAKERY</text>
+   <rect x="140" y="250" width="800" height="16" fill="#92400E"/><rect x="140" y="400" width="800" height="16" fill="#92400E"/>
+   ${[0,1,2,3,4,5,6].map(i=>`<ellipse cx="${200+i*110}" cy="230" rx="44" ry="26" fill="#D97706"/><circle cx="${205+i*110}" cy="378" r="26" fill="${['#F472B6','#FBBF24','#A78BFA'][i%3]}"/>`).join('')}
+   <rect x="90" y="640" width="900" height="240" rx="16" fill="#B45309"/><rect x="90" y="640" width="900" height="30" fill="#92400E"/>
+   <rect x="160" y="690" width="260" height="140" rx="14" fill="#FEF3C7" opacity=".6"/>`}
+function phone({x,y,s=1,screen=''}){return `<g transform="translate(${x} ${y}) scale(${s})"><rect width="300" height="600" rx="46" fill="#0F172A"/><rect x="16" y="16" width="268" height="568" rx="34" fill="#fff"/>${screen}</g>`}
+const map = `<rect x="16" y="16" width="268" height="568" rx="34" fill="#E0F2FE"/><path d="M16 200 L284 120 M16 420 L284 360 M120 16 L160 584" stroke="#fff" stroke-width="22"/>
+  <g class="pop" data-t="1.2"><path d="M80 300 c0-30 50-30 50 0 c0 30 -25 50 -25 60 c0 -10 -25 -30 -25 -60z" fill="#EF4444"/></g>
+  <g class="pop" data-t="1.6"><path d="M190 200 c0-30 50-30 50 0 c0 30 -25 50 -25 60 c0 -10 -25 -30 -25 -60z" fill="#EF4444"/></g>
+  <rect x="36" y="470" width="228" height="80" rx="18" fill="#fff"/><text x="150" y="520" text-anchor="middle" font-size="26" font-weight="800" fill="#64748B" font-family="Plus Jakarta Sans">🔍 bakery near me</text>`;
+const chat = `<rect x="16" y="16" width="268" height="90" rx="34" fill="#075E54"/><text x="150" y="72" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" font-family="Plus Jakarta Sans">StatsTech Solutions</text>
+  <rect x="16" y="106" width="268" height="478" fill="#ECE5DD"/>
+  <g class="in" data-t=".8"><rect x="80" y="160" width="190" height="90" rx="20" fill="#DCF8C6"/><text x="100" y="215" font-size="34" fill="#111" font-family="Plus Jakarta Sans">Hi! 👋</text></g>
+  <g class="in" data-t="2.2"><rect x="30" y="280" width="200" height="70" rx="20" fill="#fff"/><g class="typing" transform="translate(95 305)"></g><text x="60" y="328" font-size="30" fill="#111" font-family="Plus Jakarta Sans">👍 ✅</text></g>`;
+const site = `<rect x="16" y="16" width="268" height="568" rx="34" fill="#fff"/><rect x="36" y="60" width="228" height="170" rx="20" fill="url(#g1)"/><text x="150" y="160" text-anchor="middle" font-size="30" font-weight="800" fill="#fff" font-family="Plus Jakarta Sans">RAVI BAKERY</text>
+  <rect x="36" y="260" width="180" height="20" rx="10" fill="#E2E8F0"/><rect x="36" y="300" width="130" height="20" rx="10" fill="#E2E8F0"/>
+  <g class="pop" data-t="1"><rect x="36" y="350" width="105" height="105" rx="16" fill="#FDE68A"/></g><g class="pop" data-t="1.2"><rect x="159" y="350" width="105" height="105" rx="16" fill="#FBCFE8"/></g>
+  <rect x="36" y="480" width="228" height="70" rx="35" fill="#25D366"/><text x="150" y="525" text-anchor="middle" font-size="26" font-weight="800" fill="#04210F" font-family="Plus Jakarta Sans">Order on WhatsApp</text>`;
+const insta = `<rect x="16" y="16" width="268" height="568" rx="34" fill="#fff"/><circle cx="80" cy="90" r="40" fill="url(#g2)"/><text x="135" y="100" font-size="24" font-weight="800" fill="#111" font-family="Plus Jakarta Sans">ravibakery</text>
+  ${[0,1,2,3,4,5].map(i=>`<g class="pop" data-t="${.6+i*.25}"><rect x="${26+(i%3)*86}" y="${160+Math.floor(i/3)*86}" width="80" height="80" rx="8" fill="${['#F59E0B','#EC4899','#8B5CF6','#10B981','#F97316','#3B82F6'][i]}"/></g>`).join('')}
+  <g class="pop" data-t="2.2"><text x="150" y="430" text-anchor="middle" font-size="60">❤️</text></g>`;
+const defs = `<defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#2DD4BF"/></linearGradient><linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#F59E0B"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs>`;
+
+// ---------- the story, one scene per narration line ----------
+const SC = [
+  // 1. Ravi alone in his quiet shop
+  () => `<svg viewBox="0 0 1080 1000" width="1080" height="1000">${defs}${shop()}<g class="in" data-t=".2">${person({x:540,y:330,s:1,skin:'#B97A4A',shirt:'#0E7490',apron:true,mustache:true,mood:'sad'})}</g>
+        <g class="pop" data-t="2.6"><text x="820" y="330" font-size="90">💭</text><text x="845" y="318" font-size="40">?</text></g></svg>`,
+  // 2. everyone searches on phones; Ravi's shop is missing
+  () => `<svg viewBox="0 0 1080 1000" width="1080" height="1000">${defs}
+        <g class="walkL" data-t=".1">${person({x:220,y:290,s:.8,skin:'#8D5524',shirt:'#DB2777',saree:true,mood:'neutral'})}</g>
+        <g class="walkR" data-t=".4">${person({x:860,y:290,s:.8,skin:'#C68642',shirt:'#16A34A',mood:'neutral'})}</g>
+        <g class="in" data-t=".8">${phone({x:390,y:230,s:1,screen:map})}</g>
+        <g class="pop" data-t="2.4"><rect x="300" y="860" width="480" height="90" rx="45" fill="#EF4444"/><text x="540" y="920" text-anchor="middle" font-size="40" font-weight="800" fill="#fff" font-family="Plus Jakarta Sans">RAVI BAKERY ❌</text></g></svg>`,
+  // 3. Ravi messages StatsTech Solutions on WhatsApp
+  () => `<svg viewBox="0 0 1080 1000" width="1080" height="1000">${defs}<g class="in" data-t=".1">${person({x:300,y:330,s:1,skin:'#B97A4A',shirt:'#0E7490',apron:true,mustache:true,mood:'neutral'})}</g>
+        <g class="in" data-t=".5">${phone({x:560,y:200,s:1.05,screen:chat})}</g>
+        <g class="pop shine" data-t="1.4"><text x="420" y="200" font-size="110">💡</text></g></svg>`,
+  // 4. website + Instagram + ads built by one team
+  () => `<svg viewBox="0 0 1080 1000" width="1080" height="1000">${defs}
+        <g class="in" data-t=".1">${phone({x:80,y:200,s:.95,screen:site})}</g>
+        <g class="in" data-t="1.6">${phone({x:420,y:160,s:1,screen:insta})}</g>
+        <g class="in" data-t="3.2"><g transform="translate(780 330)"><rect width="230" height="300" rx="30" fill="#fff"/><text x="115" y="130" text-anchor="middle" font-size="110">📢</text><rect x="30" y="180" width="170" height="22" rx="11" fill="#E2E8F0"/><rect x="30" y="220" width="120" height="22" rx="11" fill="#E2E8F0"/></g></g>
+        <g class="pop" data-t="4.2"><rect x="230" y="860" width="620" height="100" rx="50" fill="#7C3AED"/><text x="540" y="925" text-anchor="middle" font-size="42" font-weight="800" fill="#fff" font-family="Plus Jakarta Sans">One team · StatsTech Solutions</text></g></svg>`,
+  // 5. busy shop, happy Ravi, notifications
+  () => `<svg viewBox="0 0 1080 1000" width="1080" height="1000">${defs}${shop({busy:true})}
+        <g>${person({x:540,y:330,s:1,skin:'#B97A4A',shirt:'#0E7490',apron:true,mustache:true,mood:'sad2happy',id:'r5'})}</g>
+        <g class="walkL" data-t=".3">${person({x:190,y:420,s:.75,skin:'#8D5524',shirt:'#DB2777',saree:true,mood:'happy'})}</g>
+        <g class="walkR" data-t=".8">${person({x:900,y:420,s:.75,skin:'#C68642',shirt:'#16A34A',mood:'happy'})}</g>
+        <g class="walkR" data-t="1.6">${person({x:760,y:470,s:.62,skin:'#E0AC69',shirt:'#F59E0B',mood:'happy'})}</g></svg>
+        ${['❤️ +1','💬 New order','📍 Directions','⭐ Saved'].map((t,i)=>`<div class="notif" data-t="${1+i*.7}" style="left:${[60,700,120,680][i]}px;top:${[330,380,560,600][i]}px;background:#fff;color:#111;font:800 34px 'Plus Jakarta Sans';padding:18px 26px;border-radius:22px;box-shadow:0 20px 40px -10px rgba(0,0,0,.5)">${t}</div>`).join('')}`,
+  // 6. call to action
+  () => `<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:50px">
+        <div class="pop" data-t=".2" style="font-size:150px">🚀</div>
+        <div class="pop" data-t="1"><div class="wa">💬 +91 96292 41132</div></div>
+        <div class="in" data-t="1.8" style="font:800 56px 'Plus Jakarta Sans'">🌐 solutions.statstech.in</div></div>`,
+];
+const root = document.getElementById('scenes');
+SC.forEach((f, i) => { if (i >= D.length) return; const el = document.createElement('div'); el.className = 'scene' + (i === D.length - 1 ? ' last' : '');
+  const dur = i === D.length - 1 ? T - starts[i] : D[i] + GAP + .15;
+  el.style.setProperty('--s', starts[i] + 's'); el.style.setProperty('--d', dur + 's');
+  el.innerHTML = `<div class="stage"><div class="cam">${f()}</div></div><div class="title">${TITLES[i] || ''}</div>`;
+  el.querySelector('.cam').style.setProperty('--s', starts[i] + 's'); el.querySelector('.cam').style.setProperty('--d', dur + 's');
+  el.querySelectorAll('[data-t]').forEach(c => c.style.animationDelay = (starts[i] + +c.dataset.t) + 's');
+  // face change in scene 5 happens 1.2 s in
+  el.querySelectorAll('.sadF,.hapF').forEach(c => c.style.animationDelay = (starts[i] + 1.2) + 's');
+  root.appendChild(el); });
+LINES.forEach((l, i) => { const d = document.createElement('div'); d.className = 'sub'; d.textContent = l;
+  d.style.setProperty('--s', starts[i] + 's'); d.style.setProperty('--d', (i === D.length - 1 ? T - starts[i] : D[i] + GAP) + 's'); document.getElementById('subs').appendChild(d); });
+window.REEL = { T, starts };
+</script></body></html>
