@@ -93,3 +93,20 @@ variables in the `THEME: light + dark` block at the end of each `<style>`. Check
 
 The sites use no API keys, and none may be put in these files, because anyone can read a
 website's files. Enquiries go to the Google Apps Script receiver (no key needed); WhatsApp and email links use `wa.me` and `mailto:`.
+
+## Social media (StatsTech Solutions)
+
+Read `social/README.md` before making posts. In short:
+
+- **Image posts only, on Instagram only.** The owner said no videos (no Reels, no Shorts) and
+  no YouTube for now (Buffer can only send videos to YouTube). Videos and voices are paused.
+- Posting goes through the **Buffer** connector: organization "My organization"
+  `6b37bee3dc263b98286c7f3e` (free plan, timezone Asia/Kolkata), Instagram channel
+  `statstechsolutions.in` `6b37bfd7ff36e1dda271fb84`. YouTube channel `6b37c01cff36e1dda27209b7`
+  is connected but not used.
+- 3 posts a week: Monday, Wednesday and Friday at 19:00 IST. A scheduled task, "Weekly Instagram
+  posts" (Thursdays 14:43 IST), makes and schedules them automatically and sends a summary.
+- The owner keeps a planner: the claude.ai artifact "My planner"
+  (slug `fd15d770-2bf0-45f9-bd0f-58c760aa555d`, with collections `items`, `plans` and `settings/main`).
+  Its projects are "StatsTech websites" and "StatsTech Solutions marketing". When the owner asks,
+  update it with the db_* tools.
