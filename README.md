@@ -86,6 +86,48 @@ and software names such as SPSS and Python intentionally stay in English.
 
 ---
 
+## Enquiries: saved to Google Sheets + email
+
+The forms on both sites can send enquiries **straight from the website**. The visitor does not
+have to open Gmail or WhatsApp. Each enquiry is then:
+
+- **saved** as a new row in a Google Sheet (your enquiry database), and
+- **emailed** to statstech2023@gmail.com with all the details: name, mobile number, email,
+  service, requirement, which website and form, time spent on the site this visit, total time
+  over all visits, number of visits, first visit date, sections viewed, where they came from,
+  language, device and screen size. Press *Reply* in that email to answer the visitor.
+
+The two sites share **one** receiver, a small free Google Apps Script that runs in your own Google
+account. It needs no password or API key, so nothing secret is in the website files. The receiver's
+code is in `backend/google-apps-script.gs`.
+
+**Set it up once (about 5 minutes), signed in as statstech2023@gmail.com:**
+
+1. Go to **sheets.google.com** and create a blank sheet. Name it `StatsTech enquiries`.
+2. In the sheet, open **Extensions ▸ Apps Script**.
+3. Delete the code you see. Copy everything in `backend/google-apps-script.gs` and paste it in.
+   Click **Save** (the disk icon).
+4. In the function box at the top choose **testSetup** and click **Run**. Google asks for permission:
+   click **Review permissions**, choose your account, **Advanced ▸ Go to … (unsafe)**, then **Allow**.
+   (Google shows "unsafe" for every script you write yourself; this one is yours.)
+   A test row appears in the sheet and a test email arrives.
+5. Click **Deploy ▸ New deployment**. Click the gear icon and choose **Web app**. Set
+   *Execute as*: **Me**, and *Who has access*: **Anyone**. Click **Deploy** and copy the
+   **Web app URL** (it starts with `https://script.google.com/macros/s/` and ends with `/exec`).
+6. Send that URL to Claude, or paste it yourself into **both** `index.html` and
+   `solutions/index.html`, in the line `const FORM_ENDPOINT = "";`. On Solutions, also copy the
+   file to the solutions-statstech repository.
+
+Until `FORM_ENDPOINT` is filled in, the forms still work the old way: they open the visitor's
+email app, and the quick enquiry card opens WhatsApp.
+
+**Later changes to the script:** after editing it, use **Deploy ▸ Manage deployments ▸ Edit ▸
+Version: New version ▸ Deploy**. The URL stays the same.
+
+**Privacy:** the sites say under the form that details are used only to reply. Time on site and the
+other visit details are measured only inside the visitor's browser and are sent only when they submit a
+form. No cookies and no tracking services are used.
+
 ## Step 2 — Put the site online (click-by-click)
 
 ### Why you can't find "hosting" options in GoDaddy
@@ -291,10 +333,10 @@ Tamil line too (see **English / தமிழ்** above).
 
 **statstech.in** (`index.html`), statistics only
 - **Top slider**: full-width slides that change by themselves every 5 seconds (Statistical Analysis, Data Analysis,
-  Sample Size, Consultation). Visitors can also use the tabs or
-  arrows, or swipe on a phone. Search for `HERO SLIDESHOW`.
-- **Running slide**: the two scrolling rows under the top section (search for `RUNNING SLIDE`).
-  Each row lists its items twice. Change both copies the same way.
+  Sample Size, Consultation). Visitors can also use the dots or arrows, or swipe on a phone.
+  Search for `HERO:`. The quick enquiry card under it is `QUICK ENQUIRY DESK`.
+- **Running slide**: the thin scrolling strip under the top section (search for `RUNNING SLIDE`).
+  It lists its items twice. Change both copies the same way.
 - **Statistical services**: the seven cards in the `SERVICES` section, with 1-on-1 Consultation
   as the wide card.
 - **StatsTech Solutions advert**: the card at the end of the `SERVICES` section (search for
@@ -302,9 +344,9 @@ Tamil line too (see **English / தமிழ்** above).
 - **Instagram / LinkedIn / YouTube links**: the `CONTACT` section and the footer icons.
 
 **solutions.statstech.in** (`solutions/index.html`)
-- **Hero slideshow**: Websites, Apps, Social Media, Business Analysis, Packages. Search for
-  `HERO SLIDESHOW`.
-- **Running slide**: the two scrolling rows under the top section (search for `RUNNING SLIDE`).
+- **Top slider**: Website, App, Maintenance, Social Media, Business Analysis, Packages. Search for
+  `HERO:`. The quick enquiry card under it is `QUICK ENQUIRY DESK`.
+- **Running slide**: the thin scrolling strip under the top section (search for `RUNNING SLIDE`).
 - **Services**: the ten cards in the `SERVICES` section.
 - **Business packages**: the `PLANS` section: an "Every plan includes" list and four plans
   (Monthly, Quarterly, Half-yearly, Annual). **To show prices**, replace each
@@ -314,7 +356,11 @@ Tamil line too (see **English / தமிழ்** above).
   The Unigo card has no link yet.
 - **StatsTech advert**: the card just above the contact section (search for `class="st-ad`).
 
-**Both:** colours are in the `:root { … }` block at the top of the `<style>` section.
+**Both:** colours for the light and the dark theme are at the end of the `<style>` section
+(search for `THEME: light + dark`): `:root { … }` is the light theme and
+`html[data-theme="dark"] { … }` is the dark theme. The sun/moon button in the menu bar switches
+between them. Each visitor's choice is remembered on their device; on a first visit the site
+follows their phone's or computer's setting.
 
 The project pictures, the chart and the numbers shown in the design are illustrations, not
 screenshots of the real sites or real client data.

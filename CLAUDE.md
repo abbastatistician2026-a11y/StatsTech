@@ -66,16 +66,30 @@ When the owner changes any of these, update **both** sites in the same change.
 ## Checking changes
 
 Render both pages with Playwright at desktop (1440px) and phone (390px) widths, in English and
-with `?lang=ta` (Solutions only). Check for page errors, for horizontal overflow on phones, and for any
+with `?lang=ta` (Solutions only), in light and dark themes. Check for page errors, for horizontal overflow on phones, and for any
 untranslated English in Tamil mode.
 
 ## Look
 
-Both sites use a light theme: white and soft tints, with teal accents on statstech.in and violet
-accents on solutions. The light-theme rules sit at the end of each `<style>` block
-(search for `LIGHT THEME`).
+Both sites have a light theme (white and soft tints) and a dark theme, with teal accents on
+statstech.in and violet accents on solutions. See "Themes" below.
+
+## Enquiry forms
+
+Both sites send form enquiries to one Google Apps Script web app (`backend/google-apps-script.gs`),
+which saves a row in the owner's Google Sheet and emails `statstech2023@gmail.com`. Its URL goes
+in `FORM_ENDPOINT` in the `<script>` of **both** `index.html` files; while it is `""` the forms fall
+back to `mailto:` / WhatsApp. The URL is not a secret. The page sends name, mobile, email, service,
+requirement, time on site, visits, sections viewed, referrer, language, theme and device.
+Setup steps are in the README ("Enquiries: saved to Google Sheets + email").
+
+## Themes
+
+Both sites have light and dark themes (`html[data-theme]`, sun/moon button `#themeToggle`,
+saved in `localStorage.theme`, first visit follows `prefers-color-scheme`). Colours are the
+variables in the `THEME: light + dark` block at the end of each `<style>`. Check changes in both themes.
 
 ## Secrets
 
 The sites use no API keys, and none may be put in these files, because anyone can read a
-website's files. Email and WhatsApp work through `mailto:` and `wa.me` links.
+website's files. Enquiries go to the Google Apps Script receiver (no key needed); WhatsApp and email links use `wa.me` and `mailto:`.
