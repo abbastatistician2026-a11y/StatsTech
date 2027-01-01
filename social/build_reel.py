@@ -17,7 +17,7 @@ def load(path):
 clips = []
 for i, l in enumerate(spoken):
     mp3 = f"{work}/v{i}.mp3"
-    cmd = ["edge-tts", "--voice", voice, "--rate=+4%", "--text", l, "--write-media", mp3]
+    cmd = ["edge-tts", "--voice", voice, "--rate=" + os.environ.get("RATE", "+0%"), "--text", l, "--write-media", mp3]
     if os.environ.get("HTTPS_PROXY"): cmd[1:1] = ["--proxy", os.environ["HTTPS_PROXY"]]
     run(*cmd); a = load(mp3)
     nz = np.where(np.abs(a) > 0.01)[0]; a = a[max(0, nz[0] - 800): nz[-1] + 2000] if len(nz) else a   # trim silence
