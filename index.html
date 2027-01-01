@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJTdGF0c1RlY2giPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiYXIiIHgxPSIwIiB5MT0iMSIgeDI9IjAiIHkyPSIwIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMEU3Qzg2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJERDRCRiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYXJyb3ciIHgxPSIwIiB5MT0iMSIgeDI9IjEiIHkyPSIwIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMTRCOEE2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzVFRUFENCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwQjFGMkUiLz4KICA8cmVjdCB4PSIxMiIgeT0iMzgiIHdpZHRoPSI3IiBoZWlnaHQ9IjE0IiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIiBvcGFjaXR5PSIuNzUiLz4KICA8cmVjdCB4PSIyMyIgeT0iMzEiIHdpZHRoPSI3IiBoZWlnaHQ9IjIxIiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIiBvcGFjaXR5PSIuODUiLz4KICA8cmVjdCB4PSIzNCIgeT0iMjUiIHdpZHRoPSI3IiBoZWlnaHQ9IjI3IiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIiBvcGFjaXR5PSIuOTUiLz4KICA8cmVjdCB4PSI0NSIgeT0iMTgiIHdpZHRoPSI3IiBoZWlnaHQ9IjM0IiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIi8+CiAgPHBhdGggZD0iTTEwIDMxIEwyMiAyMSBMMzAgMjYgTDQ3IDExIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjYXJyb3cpIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTQwIDEwLjUgTDQ4LjUgOS41IEw0Ny41IDE4IiBmaWxsPSJub25lIiBzdHJva2U9IiM1RUVBRDQiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
   <style>
 /* ==========================================================
    StatsTech — premium site styles
@@ -371,15 +371,9 @@ p { margin: 0; }
   .footer__cols { gap: 40px; }
 }
 
-/* ---------- language switch, WhatsApp, Tamil typography ---------- */
+/* ---------- WhatsApp buttons ---------- */
 [hidden] { display: none !important; }
 .nav__links { margin-left: auto; }
-.lang-toggle {
-  margin-left: 18px; padding: 8px 14px; border-radius: 999px; cursor: pointer;
-  font: 700 13px var(--font); color: #fff; background: rgba(255,255,255,.07);
-  border: 1px solid rgba(255,255,255,.2); transition: background .2s, border-color .2s;
-}
-.lang-toggle:hover { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.4); }
 .btn--wa { color: #fff; background: #1FA855; box-shadow: 0 10px 28px -10px rgba(31,168,85,.8); }
 .btn--wa:hover { transform: translateY(-2px); background: #1DB954; }
 .btn--wa svg, .wa-float svg { fill: currentColor; stroke: none; }
@@ -392,17 +386,8 @@ p { margin: 0; }
 }
 .wa-float:hover { transform: scale(1.08); }
 .wa-float svg { width: 30px; height: 30px; }
-html[lang="ta"] body { font-family: "Noto Sans Tamil", var(--font); line-height: 1.75; }
-html[lang="ta"] h1, html[lang="ta"] h2, html[lang="ta"] h3, html[lang="ta"] h4, html[lang="ta"] h5 { letter-spacing: 0; line-height: 1.35; }
-html[lang="ta"] h1 { font-size: clamp(30px, 3.9vw, 50px) !important; font-weight: 700 !important; }
-html[lang="ta"] h1, html[lang="ta"] h2, html[lang="ta"] h3 { overflow-wrap: anywhere; }
-html[lang="ta"] h2 { font-size: clamp(25px, 2.9vw, 38px) !important; }
-html[lang="ta"] em, html[lang="ta"] .kicker, html[lang="ta"] .eyebrow { font-family: "Noto Sans Tamil", var(--font); font-style: normal; letter-spacing: .02em; }
 @media (max-width: 760px) {
-  .lang-toggle { margin-left: auto; margin-right: 6px; }
   .wa-float { right: 16px; bottom: 16px; width: 52px; height: 52px; }
-  html[lang="ta"] h1 { font-size: 27px !important; }
-  html[lang="ta"] h2 { font-size: 23px !important; }
 }
 
 /* ---------- hero slideshow ---------- */
@@ -490,8 +475,6 @@ html[lang="ta"] em, html[lang="ta"] .kicker, html[lang="ta"] .eyebrow { font-fam
   .post { width: 250px; } .post__img { height: 190px; }
   .post--back { display: none; }
 }
-html[lang="ta"] .hero .hero-title { font-size: clamp(30px, 3.9vw, 50px) !important; font-weight: 700; letter-spacing: 0; line-height: 1.35; overflow-wrap: anywhere; }
-@media (max-width: 760px) { html[lang="ta"] .hero .hero-title { font-size: 27px !important; } }
 
 
 /* ---------- running slide: moving service cards ---------- */
@@ -548,8 +531,6 @@ html[lang="ta"] .hero .hero-title { font-size: clamp(30px, 3.9vw, 50px) !importa
 .vis-plan span { color: var(--ink-3); }
 .vis-plan--hot { color: #fff; background: var(--brand-grad); border-color: transparent; }
 .vis-plan--hot span { color: rgba(255,255,255,.85); }
-.lang-toggle { color: var(--ink); background: #fff; border-color: var(--line); }
-.lang-toggle:hover { background: var(--soft); border-color: var(--brand); }
 .nav__toggle span { background: var(--ink); }
 .nav.is-scrolled, .nav.is-open { background: rgba(255,255,255,.9); backdrop-filter: saturate(160%) blur(14px); box-shadow: 0 1px 0 var(--line); }
 .btn--ghost { color: var(--ink); border-color: var(--line); background: #fff; backdrop-filter: none; }
@@ -650,8 +631,6 @@ html[lang="ta"] .hero .hero-title { font-size: clamp(30px, 3.9vw, 50px) !importa
 .hs__badge img { width: 34px; height: 34px; border-radius: 8px; }
 .hs__badge b { font-size: 18px; font-weight: 800; letter-spacing: -.02em; }
 .hs__title { margin: 22px 0 6px; font-size: clamp(38px, 5vw, 64px); font-weight: 800; line-height: 1.08; letter-spacing: -.03em; color: #fff !important; text-shadow: 0 4px 30px rgba(0,0,0,.25); }
-.hs__alt { font-family: "Noto Sans Tamil", var(--font); font-size: clamp(22px, 2.4vw, 30px); font-weight: 700; color: #FCD34D; }
-html[lang="ta"] .hs__alt { display: none; }
 .hs__text { margin: 14px 0 28px; font-size: 18px; line-height: 1.55; color: rgba(255,255,255,.9); }
 .btn--gold { color: #1F1500; background: linear-gradient(135deg, #FDE047, #FBBF24); box-shadow: 0 14px 30px -12px rgba(251,191,36,.75); font-weight: 700; }
 .btn--gold:hover { transform: translateY(-2px); box-shadow: 0 18px 36px -12px rgba(251,191,36,.85); }
@@ -712,8 +691,6 @@ html[lang="ta"] .hs__alt { display: none; }
   .desk__go { width: calc(100% - 20px); }
   .tk__item { font-size: 14px; padding: 12px 20px; }
 }
-html[lang="ta"] .hs__title { font-size: clamp(30px, 3.8vw, 48px); line-height: 1.3; letter-spacing: 0; }
-@media (max-width: 760px) { html[lang="ta"] .hs__title { font-size: 28px; } }
 </style>
 </head>
 <body>
@@ -731,7 +708,6 @@ html[lang="ta"] .hs__title { font-size: clamp(30px, 3.8vw, 48px); line-height: 1
         <a href="#process">Process</a>
         <a href="#contact" class="btn btn--sm btn--primary">Get a Consultation</a>
       </nav>
-      <button class="lang-toggle" id="langToggle" type="button" aria-label="தமிழில் பார்க்க">தமிழ்</button>
       <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
         <span></span><span></span>
       </button>
@@ -792,7 +768,6 @@ html[lang="ta"] .hs__title { font-size: clamp(30px, 3.8vw, 48px); line-height: 1
         <div class="container hs__content">
           <span class="hs__badge"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJTdGF0c1RlY2giPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiYXIiIHgxPSIwIiB5MT0iMSIgeDI9IjAiIHkyPSIwIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMEU3Qzg2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJERDRCRiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYXJyb3ciIHgxPSIwIiB5MT0iMSIgeDI9IjEiIHkyPSIwIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMTRCOEE2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzVFRUFENCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwQjFGMkUiLz4KICA8cmVjdCB4PSIxMiIgeT0iMzgiIHdpZHRoPSI3IiBoZWlnaHQ9IjE0IiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIiBvcGFjaXR5PSIuNzUiLz4KICA8cmVjdCB4PSIyMyIgeT0iMzEiIHdpZHRoPSI3IiBoZWlnaHQ9IjIxIiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIiBvcGFjaXR5PSIuODUiLz4KICA8cmVjdCB4PSIzNCIgeT0iMjUiIHdpZHRoPSI3IiBoZWlnaHQ9IjI3IiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIiBvcGFjaXR5PSIuOTUiLz4KICA8cmVjdCB4PSI0NSIgeT0iMTgiIHdpZHRoPSI3IiBoZWlnaHQ9IjM0IiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIi8+CiAgPHBhdGggZD0iTTEwIDMxIEwyMiAyMSBMMzAgMjYgTDQ3IDExIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjYXJyb3cpIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTQwIDEwLjUgTDQ4LjUgOS41IEw0Ny41IDE4IiBmaWxsPSJub25lIiBzdHJva2U9IiM1RUVBRDQiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==" /><b>StatsTech</b></span>
           <h1 class="hs__title">Statistical Analysis</h1>
-          <p class="hs__alt" lang="ta">புள்ளியியல் பகுப்பாய்வு</p>
           <p class="hs__text">Clinical, medical and research data turned into accurate, publication-ready results you can defend.</p>
           <a href="#contact" class="btn btn--gold">Start your analysis <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" /></svg></a>
         </div>
@@ -803,7 +778,6 @@ html[lang="ta"] .hs__title { font-size: clamp(30px, 3.8vw, 48px); line-height: 1
         <div class="container hs__content">
           <span class="hs__badge"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJTdGF0c1RlY2giPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiYXIiIHgxPSIwIiB5MT0iMSIgeDI9IjAiIHkyPSIwIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMEU3Qzg2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJERDRCRiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYXJyb3ciIHgxPSIwIiB5MT0iMSIgeDI9IjEiIHkyPSIwIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMTRCOEE2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzVFRUFENCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwQjFGMkUiLz4KICA8cmVjdCB4PSIxMiIgeT0iMzgiIHdpZHRoPSI3IiBoZWlnaHQ9IjE0IiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIiBvcGFjaXR5PSIuNzUiLz4KICA8cmVjdCB4PSIyMyIgeT0iMzEiIHdpZHRoPSI3IiBoZWlnaHQ9IjIxIiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIiBvcGFjaXR5PSIuODUiLz4KICA8cmVjdCB4PSIzNCIgeT0iMjUiIHdpZHRoPSI3IiBoZWlnaHQ9IjI3IiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIiBvcGFjaXR5PSIuOTUiLz4KICA8cmVjdCB4PSI0NSIgeT0iMTgiIHdpZHRoPSI3IiBoZWlnaHQ9IjM0IiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIi8+CiAgPHBhdGggZD0iTTEwIDMxIEwyMiAyMSBMMzAgMjYgTDQ3IDExIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjYXJyb3cpIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTQwIDEwLjUgTDQ4LjUgOS41IEw0Ny41IDE4IiBmaWxsPSJub25lIiBzdHJva2U9IiM1RUVBRDQiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==" /><b>StatsTech</b></span>
           <h2 class="hs__title">Data Analysis</h2>
-          <p class="hs__alt" lang="ta">தரவுப் பகுப்பாய்வு</p>
           <p class="hs__text">We clean, code and analyse your survey, clinical and research data, then explain every result in plain language.</p>
           <a href="#contact" class="btn btn--gold">Send us your data <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" /></svg></a>
         </div>
@@ -814,7 +788,6 @@ html[lang="ta"] .hs__title { font-size: clamp(30px, 3.8vw, 48px); line-height: 1
         <div class="container hs__content">
           <span class="hs__badge"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJTdGF0c1RlY2giPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiYXIiIHgxPSIwIiB5MT0iMSIgeDI9IjAiIHkyPSIwIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMEU3Qzg2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJERDRCRiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYXJyb3ciIHgxPSIwIiB5MT0iMSIgeDI9IjEiIHkyPSIwIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMTRCOEE2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzVFRUFENCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwQjFGMkUiLz4KICA8cmVjdCB4PSIxMiIgeT0iMzgiIHdpZHRoPSI3IiBoZWlnaHQ9IjE0IiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIiBvcGFjaXR5PSIuNzUiLz4KICA8cmVjdCB4PSIyMyIgeT0iMzEiIHdpZHRoPSI3IiBoZWlnaHQ9IjIxIiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIiBvcGFjaXR5PSIuODUiLz4KICA8cmVjdCB4PSIzNCIgeT0iMjUiIHdpZHRoPSI3IiBoZWlnaHQ9IjI3IiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIiBvcGFjaXR5PSIuOTUiLz4KICA8cmVjdCB4PSI0NSIgeT0iMTgiIHdpZHRoPSI3IiBoZWlnaHQ9IjM0IiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIi8+CiAgPHBhdGggZD0iTTEwIDMxIEwyMiAyMSBMMzAgMjYgTDQ3IDExIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjYXJyb3cpIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTQwIDEwLjUgTDQ4LjUgOS41IEw0Ny41IDE4IiBmaWxsPSJub25lIiBzdHJva2U9IiM1RUVBRDQiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==" /><b>StatsTech</b></span>
           <h2 class="hs__title">Sample Size Calculation</h2>
-          <p class="hs__alt" lang="ta">மாதிரி அளவு கணக்கீடு</p>
           <p class="hs__text">Know exactly how many participants you need, with a power analysis your guide, ethics committee or funder will accept.</p>
           <a href="#contact" class="btn btn--gold">Calculate my sample size <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" /></svg></a>
         </div>
@@ -825,7 +798,6 @@ html[lang="ta"] .hs__title { font-size: clamp(30px, 3.8vw, 48px); line-height: 1
         <div class="container hs__content">
           <span class="hs__badge"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJTdGF0c1RlY2giPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiYXIiIHgxPSIwIiB5MT0iMSIgeDI9IjAiIHkyPSIwIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMEU3Qzg2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJERDRCRiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYXJyb3ciIHgxPSIwIiB5MT0iMSIgeDI9IjEiIHkyPSIwIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMTRCOEE2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzVFRUFENCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwQjFGMkUiLz4KICA8cmVjdCB4PSIxMiIgeT0iMzgiIHdpZHRoPSI3IiBoZWlnaHQ9IjE0IiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIiBvcGFjaXR5PSIuNzUiLz4KICA8cmVjdCB4PSIyMyIgeT0iMzEiIHdpZHRoPSI3IiBoZWlnaHQ9IjIxIiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIiBvcGFjaXR5PSIuODUiLz4KICA8cmVjdCB4PSIzNCIgeT0iMjUiIHdpZHRoPSI3IiBoZWlnaHQ9IjI3IiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIiBvcGFjaXR5PSIuOTUiLz4KICA8cmVjdCB4PSI0NSIgeT0iMTgiIHdpZHRoPSI3IiBoZWlnaHQ9IjM0IiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIi8+CiAgPHBhdGggZD0iTTEwIDMxIEwyMiAyMSBMMzAgMjYgTDQ3IDExIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjYXJyb3cpIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTQwIDEwLjUgTDQ4LjUgOS41IEw0Ny41IDE4IiBmaWxsPSJub25lIiBzdHJva2U9IiM1RUVBRDQiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==" /><b>StatsTech</b></span>
           <h2 class="hs__title">Statistical Consultation</h2>
-          <p class="hs__alt" lang="ta">புள்ளியியல் ஆலோசனை</p>
           <p class="hs__text">Personal sessions for students, scholars and healthcare teams: study design, choosing the right test and walking through your results.</p>
           <a href="#contact" class="btn btn--gold">Book a consultation <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" /></svg></a>
         </div>
@@ -1130,160 +1102,8 @@ const CONTACT_EMAIL = "statstech2023@gmail.com";
 const WHATSAPP_NUMBER = "918098247523";
 const SITE_NAME = "StatsTech";
 
-// Tamil translations: "English text" → "தமிழ் text".
-const TA = {
-"About": "எங்களைப் பற்றி",
-"Services": "சேவைகள்",
-"Process": "செயல்முறை",
-"Get a Consultation": "ஆலோசனை பெறுங்கள்",
-"significant": "முக்கியமானது",
-"Descriptives ready": "விவரப் புள்ளிவிவரம் தயார்",
-"Statistical Analysis": "புள்ளியியல் பகுப்பாய்வு",
-"Clinical, medical and research data turned into accurate, publication-ready results you can defend.": "மருத்துவ மற்றும் ஆய்வுத் தரவை, நீங்கள் உறுதியாக விளக்கக்கூடிய துல்லியமான, வெளியீட்டுக்குத் தயாரான முடிவுகளாக மாற்றுகிறோம்.",
-"Start your analysis": "பகுப்பாய்வைத் தொடங்குங்கள்",
-"Missing values": "விடுபட்ட மதிப்புகள்",
-"Handled": "சரிசெய்யப்பட்டது",
-"Outliers": "விலகல் மதிப்புகள்",
-"Flagged": "குறிக்கப்பட்டது",
-"Variables coded": "மாறிகள் குறியீடு",
-"Done": "முடிந்தது",
-"Status": "நிலை",
-"Ready for analysis": "பகுப்பாய்வுக்குத் தயார்",
-"Data cleaned": "தரவு சுத்தம் செய்யப்பட்டது",
-"Checked & coded": "சரிபார்த்து குறியிடப்பட்டது",
-"Data Analysis": "தரவுப் பகுப்பாய்வு",
-"We clean, code and analyse your survey, clinical and research data, then explain every result in plain language.": "உங்கள் கணக்கெடுப்பு, மருத்துவ மற்றும் ஆய்வுத் தரவைச் சுத்தம் செய்து, குறியிட்டு, பகுப்பாய்வு செய்து, ஒவ்வொரு முடிவையும் எளிய மொழியில் விளக்குகிறோம்.",
-"Send us your data": "உங்கள் தரவை அனுப்புங்கள்",
-"Test": "சோதனை",
-"Two-sample t-test": "இரு-மாதிரி t-சோதனை",
-"Significance level (α)": "முக்கியத்துவ நிலை (α)",
-"Power (1 − β)": "திறன் (1 − β)",
-"Effect size (d)": "விளைவு அளவு (d)",
-"Required sample": "தேவையான மாதிரி",
-"64 per group": "ஒரு குழுவுக்கு 64",
-"Ethics-ready": "நெறிமுறைக் குழுவுக்குத் தயார்",
-"With full justification": "முழு நியாயப்படுத்தலுடன்",
-"Sample Size Calculation": "மாதிரி அளவு கணக்கீடு",
-"Know exactly how many participants you need, with a power analysis your guide, ethics committee or funder will accept.": "உங்களுக்கு எத்தனை பங்கேற்பாளர்கள் தேவை என்பதைத் துல்லியமாக அறியுங்கள் — உங்கள் வழிகாட்டி, நெறிமுறைக் குழு அல்லது நிதியளிப்பவர் ஏற்கும் திறன் பகுப்பாய்வுடன்.",
-"Calculate my sample size": "என் மாதிரி அளவைக் கணக்கிடுங்கள்",
-"consultation": "ஆலோசனை",
-"You": "நீங்கள்",
-"Which test should I use for my three groups?": "என் மூன்று குழுக்களுக்கு எந்தச் சோதனையைப் பயன்படுத்துவது?",
-"One-way ANOVA if the data are roughly normal, otherwise Kruskal–Wallis. Let's check together.": "தரவு ஏறக்குறைய இயல்நிலைப் பரவலில் இருந்தால் One-way ANOVA, இல்லையெனில் Kruskal–Wallis. சேர்ந்து சரிபார்ப்போம்.",
-"Can you explain my results too?": "என் முடிவுகளையும் விளக்க முடியுமா?",
-"Of course. We'll go through them line by line.": "நிச்சயமாக. ஒவ்வொரு வரியாகப் பார்ப்போம்.",
-"Statistical Consultation": "புள்ளியியல் ஆலோசனை",
-"Personal sessions for students, scholars and healthcare teams: study design, choosing the right test and walking through your results.": "மாணவர்கள், ஆய்வாளர்கள் மற்றும் மருத்துவக் குழுக்களுக்கான தனிப்பட்ட அமர்வுகள்: ஆய்வு வடிவமைப்பு, சரியான சோதனையைத் தேர்வு செய்தல், உங்கள் முடிவுகளை விளக்குதல்.",
-"Book a consultation": "ஆலோசனைக்கு முன்பதிவு செய்யுங்கள்",
-"Sample Size": "மாதிரி அளவு",
-"Consultation": "ஆலோசனை",
-"Thesis Support": "ஆய்வேடு உதவி",
-"Clinical Data": "மருத்துவத் தரவு",
-"Service": "சேவை",
-"Your name": "உங்கள் பெயர்",
-"What do you need?": "உங்களுக்கு என்ன தேவை?",
-"Send enquiry": "விசாரணை அனுப்புங்கள்",
-"Statistical analysis for theses, journals and clinical studies": "ஆய்வேடுகள், இதழ்கள், மருத்துவ ஆய்வுகளுக்குப் புள்ளியியல் பகுப்பாய்வு",
-"Sample size and power calculation with full justification": "முழு நியாயப்படுத்தலுடன் மாதிரி அளவு & திறன் கணக்கீடு",
-"1-on-1 consultation with a statistician": "புள்ளியியலாளருடன் நேரடி ஆலோசனை",
-"Data cleaning, coding and analysis": "தரவு சுத்தம், குறியீடு & பகுப்பாய்வு",
-"Publication-ready tables and figures": "வெளியீட்டுக்குத் தயாரான அட்டவணைகள் & வரைபடங்கள்",
-"WhatsApp us: +91 80982 47523": "WhatsApp: +91 80982 47523",
-"About StatsTech": "StatsTech பற்றி",
-"High-quality analytics shouldn't be a privilege.": "தரமான தரவுப் பகுப்பாய்வு அனைவருக்கும் கிடைக்க வேண்டும்.",
-"StatsTech is a data-driven statistical consultancy dedicated to making high-quality analytics accessible and affordable for students, researchers and institutions. We specialise in analysing clinical, medical and diverse raw datasets using advanced statistical techniques, delivering accurate and actionable insights for academic research, publications and project support.": "StatsTech என்பது மாணவர்கள், ஆய்வாளர்கள் மற்றும் நிறுவனங்களுக்குத் தரமான தரவுப் பகுப்பாய்வைக் குறைந்த செலவில் வழங்கும் புள்ளியியல் ஆலோசனை நிறுவனம். மருத்துவ, சிகிச்சை மற்றும் பல்வேறு மூலத் தரவுகளை மேம்பட்ட புள்ளியியல் முறைகளால் பகுப்பாய்வு செய்து, கல்வி ஆய்வு, வெளியீடுகள் மற்றும் திட்டப் பணிகளுக்குத் துல்லியமான, பயனுள்ள முடிவுகளை வழங்குகிறோம்.",
-"Whether you're a graduate student preparing a thesis, a doctoral researcher running experiments, or a healthcare team handling sensitive trial data — we're here to simplify your data challenges.": "ஆய்வேடு தயாரிக்கும் பட்டதாரி மாணவராக இருந்தாலும், சோதனைகள் நடத்தும் முனைவர் பட்ட ஆய்வாளராக இருந்தாலும், முக்கியமான சிகிச்சைச் சோதனைத் தரவைக் கையாளும் மருத்துவக் குழுவாக இருந்தாலும் — உங்கள் தரவுச் சவால்களை எளிதாக்க நாங்கள் இருக்கிறோம்.",
-"Our purpose": "எங்கள் நோக்கம்",
-"To support aspiring minds and research communities by removing the financial and technical barriers in data analysis.": "தரவுப் பகுப்பாய்வில் உள்ள பொருளாதார மற்றும் தொழில்நுட்பத் தடைகளை நீக்கி, வளர்ந்து வரும் திறமையாளர்களுக்கும் ஆய்வுச் சமூகத்திற்கும் துணை நிற்பது.",
-"Students": "மாணவர்கள்",
-"Master's and undergraduate dissertations, assignments and projects — explained so you can defend every number.": "இளநிலை மற்றும் முதுநிலை ஆய்வேடுகள், ஒப்படைப்புகள், திட்டங்கள் — ஒவ்வொரு எண்ணையும் நீங்கள் விளக்கும் அளவுக்குத் தெளிவாக.",
-"Researchers & Scholars": "ஆய்வாளர்கள் & அறிஞர்கள்",
-"PhD theses, journal manuscripts and reviewer responses with methods that hold up to scrutiny.": "முனைவர் பட்ட ஆய்வேடுகள், இதழ்க் கட்டுரைகள் மற்றும் மதிப்பாய்வாளர் பதில்கள் — ஆய்வுக்கு நிற்கும் முறைகளுடன்.",
-"Healthcare & Institutions": "மருத்துவம் & நிறுவனங்கள்",
-"Clinical and medical datasets handled with care, confidentiality and reproducible workflows.": "மருத்துவ மற்றும் சிகிச்சைத் தரவுகள் கவனத்துடனும், ரகசியத்துடனும், மீண்டும் சரிபார்க்கக்கூடிய முறையிலும் கையாளப்படுகின்றன.",
-"What we offer": "நாங்கள் வழங்குவது",
-"End-to-end statistical support,": "மூலத் தரவிலிருந்து இறுதி அறிக்கை வரை,",
-"from raw data to final report.": "முழுமையான புள்ளியியல் ஆதரவு.",
-"Descriptive & Inferential Analysis": "விவரண & அனுமானப் பகுப்பாய்வு",
-"Summaries, distributions, confidence intervals and estimation that tell the true story of your sample.": "சுருக்கங்கள், பரவல்கள், நம்பக இடைவெளிகள் மற்றும் மதிப்பீடுகள் — உங்கள் மாதிரியின் உண்மையான நிலையைக் காட்டும்.",
-"Clinical & Medical Data Interpretation": "சிகிச்சை & மருத்துவத் தரவு விளக்கம்",
-"Trial and patient data, survival and diagnostic accuracy analyses interpreted with clinical context.": "சோதனை மற்றும் நோயாளர் தரவு, உயிர்வாழ்வு மற்றும் நோயறிதல் துல்லியப் பகுப்பாய்வுகள் — மருத்துவப் பின்னணியுடன் விளக்கப்படும்.",
-"Regression, ANOVA & Hypothesis Testing": "பின்னடைவு, ANOVA & கருதுகோள் சோதனை",
-"Linear, logistic and mixed models, ANOVA/ANCOVA, parametric and non-parametric tests — chosen correctly.": "நேரியல், லாஜிஸ்டிக் மற்றும் கலப்பு மாதிரிகள், ANOVA/ANCOVA, அளவுரு மற்றும் அளவுருவற்ற சோதனைகள் — சரியாகத் தேர்ந்தெடுக்கப்பட்டவை.",
-"SPSS, R, SAS & Python Support": "SPSS, R, SAS & Python உதவி",
-"Analysis in the software you need, with clean syntax and scripts you can rerun and submit.": "நீங்கள் விரும்பும் மென்பொருளில் பகுப்பாய்வு — மீண்டும் இயக்கவும் சமர்ப்பிக்கவும் கூடிய தெளிவான நிரல்களுடன்.",
-"Graphical & Tabular Reporting": "வரைபட & அட்டவணை அறிக்கைகள்",
-"Journal-style tables and publication-quality figures formatted to APA and common style guides.": "APA மற்றும் பிற வழிகாட்டிகளுக்கு ஏற்ப இதழ்த் தர அட்டவணைகளும் வரைபடங்களும்.",
-"Sample Size & Power Calculation": "மாதிரி அளவு & திறன் கணக்கீடு",
-"Justified sample sizes and power analyses for theses, grant proposals, ethics committees and clinical trials.": "ஆய்வேடுகள், நிதியுதவி விண்ணப்பங்கள், நெறிமுறைக் குழுக்கள் மற்றும் சிகிச்சைச் சோதனைகளுக்கு முறையாக நியாயப்படுத்தப்பட்ட மாதிரி அளவும் திறன் பகுப்பாய்வும்.",
-"1-on-1 Consultation": "நேரடி ஆலோசனை",
-"Personal sessions for students and scholars — study design, method selection and result walkthroughs.": "மாணவர்களுக்கும் ஆய்வாளர்களுக்கும் தனிப்பட்ட அமர்வுகள் — ஆய்வு வடிவமைப்பு, முறைத் தேர்வு மற்றும் முடிவு விளக்கம்.",
-"From the StatsTech family": "StatsTech குடும்பத்திலிருந்து",
-"Need a website or app? Meet": "இணையதளம் அல்லது செயலி தேவையா? அறிமுகம்:",
-"Websites, apps, social media page handling, marketing and business analysis for businesses, institutions and organisations, with affordable monthly to annual plans.": "வணிகங்கள், கல்வி நிறுவனங்கள் மற்றும் அமைப்புகளுக்கு இணையதளம், செயலி, சமூக ஊடகப் பக்க நிர்வாகம், சந்தைப்படுத்தல் மற்றும் வணிகப் பகுப்பாய்வு — மாதம் முதல் ஆண்டு வரையிலான குறைந்த கட்டணத் திட்டங்களுடன்.",
-"Website & app development": "இணையதளம் & செயலி உருவாக்கம்",
-"Social media handling": "சமூக ஊடக நிர்வாகம்",
-"Marketing": "சந்தைப்படுத்தல்",
-"Monthly to annual plans": "மாதம் முதல் ஆண்டு வரை திட்டங்கள்",
-"Visit solutions.statstech.in": "solutions.statstech.in பார்வையிடுங்கள்",
-"Websites · Apps · Social media · Marketing": "இணையதளம் · செயலி · சமூக ஊடகம் · சந்தைப்படுத்தல்",
-"How we work": "நாங்கள் செயல்படும் விதம்",
-"A clear, collaborative process.": "தெளிவான, இணைந்து செயல்படும் முறை.",
-"Share your brief": "தேவையைப் பகிருங்கள்",
-"Tell us about your objectives, dataset and deadline. We'll respond with clarifying questions.": "உங்கள் நோக்கம், தரவு மற்றும் காலக்கெடுவைச் சொல்லுங்கள். தேவையான கேள்விகளுடன் பதிலளிப்போம்.",
-"Plan & quote": "திட்டம் & கட்டணம்",
-"We propose the right methods and a transparent, student-friendly quote before any work begins.": "பணி தொடங்கும் முன் சரியான முறைகளையும் மாணவர்களுக்கு ஏற்ற வெளிப்படையான கட்டணத்தையும் தெரிவிப்போம்.",
-"Analyse & report": "பகுப்பாய்வு & அறிக்கை",
-"Clean data, run the analysis and deliver tables, figures and written interpretation.": "தரவைச் சுத்தம் செய்து, பகுப்பாய்வு செய்து, அட்டவணைகள், வரைபடங்கள் மற்றும் எழுத்து விளக்கத்தை வழங்குவோம்.",
-"Walkthrough & revisions": "விளக்கம் & திருத்தங்கள்",
-"We explain the results 1-on-1 and support you through feedback and reviewer comments.": "முடிவுகளை நேரடியாக விளக்கி, கருத்துகள் மற்றும் மதிப்பாய்வாளர் குறிப்புகளுக்கும் உதவுவோம்.",
-"Affordable": "குறைந்த கட்டணம்",
-"Pricing designed for students and early-career researchers.": "மாணவர்களுக்கும் தொடக்க நிலை ஆய்வாளர்களுக்கும் ஏற்ற கட்டணம்.",
-"Confidential": "ரகசியம்",
-"Your data and research are handled privately and securely.": "உங்கள் தரவும் ஆய்வும் பாதுகாப்பாகவும் ரகசியமாகவும் கையாளப்படும்.",
-"Accurate": "துல்லியம்",
-"Methodologically sound analyses you can confidently defend.": "நம்பிக்கையுடன் விளக்கக்கூடிய, முறைப்படி சரியான பகுப்பாய்வுகள்.",
-"Explained": "தெளிவான விளக்கம்",
-"We don't just hand over numbers — we help you understand them.": "எண்களை மட்டும் கொடுப்பதில்லை — அவற்றைப் புரிந்துகொள்ளவும் உதவுகிறோம்.",
-"Let's talk data": "தரவைப் பற்றிப் பேசுவோம்",
-"Ready to simplify your data challenge?": "உங்கள் தரவுச் சவாலை எளிதாக்கத் தயாரா?",
-"Tell us a little about your project and we'll get back to you with next steps. For websites and apps, visit": "உங்கள் திட்டத்தைப் பற்றிச் சிறிது சொல்லுங்கள்; அடுத்த படிகளுடன் உங்களைத் தொடர்புகொள்வோம். இணையதளம் மற்றும் செயலிகளுக்கு, பார்வையிடுங்கள்:",
-"Chat with us on WhatsApp": "WhatsApp-இல் எங்களுடன் பேசுங்கள்",
-"Based in India · Serving clients worldwide": "இந்தியாவில் இருந்து · உலகெங்கும் உள்ள வாடிக்கையாளர்களுக்கு",
-"StatsTech on LinkedIn": "LinkedIn-இல் StatsTech",
-"StatsTech on YouTube": "YouTube-இல் StatsTech",
-"StatsTech on Instagram": "Instagram-இல் StatsTech",
-"Full name": "முழுப் பெயர்",
-"Email": "மின்னஞ்சல்",
-"I am a": "நான்",
-"Student": "மாணவர்",
-"PhD / Researcher": "முனைவர் பட்ட / ஆய்வாளர்",
-"Healthcare professional": "மருத்துவத் துறை நிபுணர்",
-"Institution / Organisation": "கல்வி நிறுவனம் / அமைப்பு",
-"Other": "மற்றவை",
-"Interested in": "தேவை",
-"Statistical analysis": "புள்ளியியல் பகுப்பாய்வு",
-"Clinical / medical data": "சிகிச்சை / மருத்துவத் தரவு",
-"Sample size calculation": "மாதிரி அளவு கணக்கீடு",
-"1-on-1 consultation": "நேரடி ஆலோசனை",
-"Partnership": "கூட்டாண்மை",
-"Project details": "திட்ட விவரங்கள்",
-"Send on WhatsApp": "WhatsApp-இல் அனுப்பு",
-"Send by email": "மின்னஞ்சலில் அனுப்பு",
-"Data-driven statistical consultancy for students, researchers and institutions.": "மாணவர்கள், ஆய்வாளர்கள் மற்றும் நிறுவனங்களுக்கான தரவு சார்ந்த புள்ளியியல் ஆலோசனை.",
-"Company": "நிறுவனம்",
-"Contact": "தொடர்பு",
-"StatsTech family": "StatsTech குடும்பம்",
-"StatsTech Solutions ↗": "StatsTech Solutions ↗",
-"StatsTech. All rights reserved.": "StatsTech. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.",
-"Data Infrastructure & Analytics · Est. 2023 · India": "தரவு உள்கட்டமைப்பு & பகுப்பாய்வு · 2023 முதல் · இந்தியா",
-"A few words about your work": "உங்கள் பணி பற்றிச் சில வார்த்தைகள்",
-"Objectives, dataset size, software preference, deadline…": "நோக்கம், தரவின் அளவு, விரும்பும் மென்பொருள், காலக்கெடு…",
-"StatsTech — Statistical Analysis & Consultancy": "StatsTech — புள்ளியியல் பகுப்பாய்வு & ஆலோசனை",
-"Please enter your name and a valid email.": "உங்கள் பெயரையும் சரியான மின்னஞ்சலையும் உள்ளிடவும்.",
-"Opening WhatsApp… Thank you! We'll reply shortly.": "WhatsApp திறக்கப்படுகிறது… நன்றி! விரைவில் பதிலளிப்போம்.",
-"Opening your email app… Thank you! We'll reply shortly.": "மின்னஞ்சல் செயலி திறக்கப்படுகிறது… நன்றி! விரைவில் பதிலளிப்போம்."
-};
+// This site is English only (the Solutions site has English and Tamil).
+const TA = {};
 
 document.addEventListener("DOMContentLoaded", () => {
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -1367,35 +1187,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (a) { a.href = waLink(`Hello ${SITE_NAME}, I'd like to make an enquiry.`); a.target = "_blank"; a.rel = "noopener"; }
   });
 
-  // ---- language (English / Tamil) ----
-  const originals = new Map();          // text node → English text
-  const attrs = [];                     // [element, attribute, English value]
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-    acceptNode: (n) => (n.parentElement.closest("script, style, .no-tr") || !n.textContent.trim() ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
-  });
-  while (walker.nextNode()) originals.set(walker.currentNode, walker.currentNode.textContent);
-  $$("[placeholder]").forEach((el) => attrs.push([el, "placeholder", el.getAttribute("placeholder")]));
-  const titleEn = document.title;
+  // ---- form labels (used in the enquiry messages) ----
   const labelsEn = {};                  // form field name → English label (used in messages)
   $$("#contactForm [name]").forEach((f) => { const l = f.closest("label"); labelsEn[f.name] = l ? norm(l.firstChild.textContent) : f.name; });
 
-  const btn = document.getElementById("langToggle");
-  const setLang = (l) => {
-    lang = l;
-    document.documentElement.lang = l;
-    originals.forEach((en, node) => {
-      const key = norm(en);
-      node.textContent = l === "ta" && TA[key] ? en.match(/^\s*/)[0] + TA[key] + en.match(/\s*$/)[0] : en;
-    });
-    attrs.forEach(([el, a, en]) => el.setAttribute(a, t(norm(en))));
-    document.title = l === "ta" && TA[titleEn] ? TA[titleEn] : titleEn;
-    btn.textContent = l === "ta" ? "English" : "தமிழ்";
-    btn.setAttribute("aria-label", l === "ta" ? "Switch to English" : "தமிழில் பார்க்க");
-    try { localStorage.setItem("lang", l); } catch (e) {}
-  };
-  btn.addEventListener("click", () => setLang(lang === "ta" ? "en" : "ta"));
-  const wanted = new URLSearchParams(location.search).get("lang") || (() => { try { return localStorage.getItem("lang"); } catch (e) { return null; } })();
-  if (wanted === "ta") setLang("ta");
 
   // ---- enquiry form: WhatsApp or email ----
   const form = document.getElementById("contactForm");

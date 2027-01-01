@@ -70,18 +70,19 @@ service's dashboard, **never** inside these `index.html` files. Anyone can read 
 
 ## English / தமிழ்
 
-Both websites have a **தமிழ் / English** button in the menu bar. The visitor's choice is
+**statstech.in is in English only.** **solutions.statstech.in** has a **தமிழ் / English**
+button in the menu bar, and each top slide shows its title in Tamil too. The visitor's choice is
 remembered on their device. You can also share a link that opens straight in Tamil:
-`https://statstech.in/?lang=ta` or `https://solutions.statstech.in/?lang=ta`.
+`https://solutions.statstech.in/?lang=ta`.
 
-The Tamil text is in the `const TA = { … }` list in each `index.html`. Each line reads
+The Tamil text is in the `const TA = { … }` list in `solutions/index.html`. Each line reads
 `"English text": "Tamil text",`. To change a Tamil translation, edit the right-hand side.
 **If you change any English text on the page, change the left-hand side of its line to match
 exactly**, otherwise that sentence will stay in English in Tamil mode. Brand names, web addresses
 and software names such as SPSS and Python intentionally stay in English.
 
 > The Tamil translations were written for you in one pass. Please have a native Tamil speaker
-> read through both sites once before you share them widely.
+> read through the Solutions site once before you share them widely.
 
 ---
 

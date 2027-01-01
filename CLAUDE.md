@@ -41,29 +41,32 @@ When the owner changes any of these, update **both** sites in the same change.
 - Plan prices currently read "Ask for price". Don't invent prices, client names, testimonials
   or statistics. Use only what the owner provides.
 - The top of both sites copies the layout of unicorntravelandtourism.com (the owner's reference):
-  1. `.hs`: a full-width slider, one coloured slide per service (title, Tamil line `.hs__alt`,
+  1. `.hs`: a full-width slider, one coloured slide per service (title, a Tamil line on Solutions,
      text, gold button, picture on the right). It moves on its own every 5 seconds, also on
      phones and with reduced motion; arrows, dots, a pause button and swipe. statstech.in has 4
-     slides, solutions 6. Only the first slide uses `<h1>`.
+     slides, solutions 6. Only the first slide uses `<h1>`. The Tamil line `.hs__alt` is on Solutions only.
   2. `.desk`: a white card over the bottom of the slider with service icons and a short enquiry
      form that opens WhatsApp (message in English).
   3. `.tk`: a thin text strip that scrolls across continuously ("running slide").
 - The `.tk` strip and the `.marquee` rows list their items twice, and the second copy is
   `aria-hidden`. Keep both copies identical when editing.
 
-## English / Tamil
+## Languages
 
-Both pages translate at the text-node level, using `const TA = { "English": "தமிழ்" }` in each
-file. Any visible English text that is added or changed needs a matching `TA` entry, keyed by
-the exact English text with whitespace collapsed. Otherwise that text stays in English in
-Tamil mode. Brand names, URLs and software names stay in English. Avoid inline tags in the
-middle of a sentence, because each fragment is translated separately. Form messages reach the
-owner in English whatever language the visitor chose.
+- **statstech.in is English only.** It has no language button, no Tamil text and an empty `TA`.
+  Don't add Tamil to it.
+- **solutions.statstech.in is English and Tamil.** It translates at the text-node level, using
+  `const TA = { "English": "தமிழ்" }`. Any visible English text that is added or changed needs a
+  matching `TA` entry, keyed by the exact English text with whitespace collapsed. Otherwise that
+  text stays in English in Tamil mode. Brand names, URLs and software names stay in English.
+  Avoid inline tags in the middle of a sentence, because each fragment is translated separately.
+  Each slide also shows a Tamil line (`.hs__alt`), hidden in Tamil mode. Form messages reach
+  the owner in English whatever language the visitor chose.
 
 ## Checking changes
 
 Render both pages with Playwright at desktop (1440px) and phone (390px) widths, in English and
-with `?lang=ta`. Check for page errors, for horizontal overflow on phones, and for any
+with `?lang=ta` (Solutions only). Check for page errors, for horizontal overflow on phones, and for any
 untranslated English in Tamil mode.
 
 ## Look
