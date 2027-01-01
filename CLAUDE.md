@@ -40,11 +40,16 @@ When the owner changes any of these, update **both** sites in the same change.
   Word Games India), and one advert card for statstech.in.
 - Plan prices currently read "Ask for price". Don't invent prices, client names, testimonials
   or statistics. Use only what the owner provides.
-- Both sites open with a hero carousel (`.slider`) that slides by itself every 5 seconds, one slide per service, with tabs, arrows
-  and swipe. It must keep moving on its own, also on phones and with reduced motion. statstech.in has 4 slides; solutions has 5. To add a
-  slide, add a `.slide` and a matching `.slider__tab`. Only the first slide uses `<h1>`.
-- Below it, both sites have a scrolling ticker (`.marquee`). Each row lists its items twice, and the second
-  copy is `aria-hidden`. Keep both copies identical when editing.
+- The top of both sites copies the layout of unicorntravelandtourism.com (the owner's reference):
+  1. `.hs`: a full-width slider, one coloured slide per service (title, Tamil line `.hs__alt`,
+     text, gold button, picture on the right). It moves on its own every 5 seconds, also on
+     phones and with reduced motion; arrows, dots, a pause button and swipe. statstech.in has 4
+     slides, solutions 6. Only the first slide uses `<h1>`.
+  2. `.desk`: a white card over the bottom of the slider with service icons and a short enquiry
+     form that opens WhatsApp (message in English).
+  3. `.tk`: a thin text strip that scrolls across continuously ("running slide").
+- The `.tk` strip and the `.marquee` rows list their items twice, and the second copy is
+  `aria-hidden`. Keep both copies identical when editing.
 
 ## English / Tamil
 

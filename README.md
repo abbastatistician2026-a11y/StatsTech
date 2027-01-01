@@ -289,7 +289,7 @@ Text is in each `index.html`, grouped by section with comments such as
 Tamil line too (see **English / தமிழ்** above).
 
 **statstech.in** (`index.html`), statistics only
-- **Hero carousel**: the top of the page slides by itself every 5 seconds (Statistical Analysis, Data Analysis,
+- **Top slider**: full-width slides that change by themselves every 5 seconds (Statistical Analysis, Data Analysis,
   Sample Size, Consultation). Visitors can also use the tabs or
   arrows, or swipe on a phone. Search for `HERO SLIDESHOW`.
 - **Running slide**: the two scrolling rows under the top section (search for `RUNNING SLIDE`).
