@@ -110,3 +110,10 @@ Read `social/README.md` before making posts. In short:
   (slug `fd15d770-2bf0-45f9-bd0f-58c760aa555d`, with collections `items`, `plans` and `settings/main`).
   Its projects are "StatsTech websites" and "StatsTech Solutions marketing". When the owner asks,
   update it with the db_* tools.
+
+## Client previews (unlisted)
+
+- `solutions.statstech.in/imayampromoters/`: a redesign of imayampromoters.com for a client.
+  It lives only in the `solutions-statstech` repo (folder `imayampromoters/`, with an `img/` folder).
+  It has `noindex`, and nothing on either site may link to it. All its content comes from the
+  client's current site; don't add facts.
