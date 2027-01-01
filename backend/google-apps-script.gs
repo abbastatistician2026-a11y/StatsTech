@@ -24,9 +24,16 @@ const KEYS = [
 
 function doPost(e) {
   try {
-    const d = JSON.parse((e && e.postData && e.postData.contents) || "{}");
-    if (d.website_hp) return json({ ok: true });                       // filled by spam bots only
-    if (!d.name && !d.email && !d.mobile) return json({ ok: false, error: "empty" });
+    return json(saveEnquiry(JSON.parse((e && e.postData && e.postData.contents) || "{}")));
+  } catch (err) {
+    return json({ ok: false, error: String(err) });
+  }
+}
+
+// Saves one enquiry and emails it. Returns { ok: true } or throws an error.
+function saveEnquiry(d) {
+    if (d.website_hp) return { ok: true };                              // filled by spam bots only
+    if (!d.name && !d.email && !d.mobile) return { ok: false, error: "empty" };
 
     // keep each value short and stop it being read as a spreadsheet formula
     const clean = (v) => String(v == null ? "" : v).slice(0, 3000).replace(/^[=+\-@]/, "'$&");
@@ -35,7 +42,7 @@ function doPost(e) {
     const lock = LockService.getScriptLock();
     lock.waitLock(10000);
     try {
-      const ss = SpreadsheetApp.getActiveSpreadsheet();
+      const ss = getSpreadsheet();
       const sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
       if (sh.getLastRow() === 0) { sh.appendRow(COLUMNS); sh.setFrozenRows(1); sh.getRange(1, 1, 1, COLUMNS.length).setFontWeight("bold"); }
       sh.appendRow(row);
@@ -54,11 +61,22 @@ function doPost(e) {
     };
     if (emailOk) mail.replyTo = d.email;
     MailApp.sendEmail(mail);
+    return { ok: true };
+}
 
-    return json({ ok: true });
-  } catch (err) {
-    return json({ ok: false, error: String(err) });
-  }
+// The sheet the script was opened from (Extensions > Apps Script). If the script was made on
+// script.google.com instead, it makes its own sheet "StatsTech enquiries" in your Google Drive once
+// and keeps using it.
+function getSpreadsheet() {
+  let ss = null;
+  try { ss = SpreadsheetApp.getActiveSpreadsheet(); } catch (e) {}
+  if (ss) return ss;
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty("SHEET_ID");
+  if (id) { try { return SpreadsheetApp.openById(id); } catch (e) {} }
+  ss = SpreadsheetApp.create("StatsTech enquiries");
+  props.setProperty("SHEET_ID", ss.getId());
+  return ss;
 }
 
 // Open the web-app address in a browser to check that it is running.
@@ -66,9 +84,12 @@ function doGet() {
   return json({ ok: true, message: "StatsTech enquiry receiver is running." });
 }
 
-// Run this once from the editor (Run ▸ testSetup) to give permission and get a test email.
+// Run this once from the editor (choose testSetup, then Run) to give permission and get a test
+// email. The result is shown in the "Execution log" panel under the code.
 function testSetup() {
-  doPost({ postData: { contents: JSON.stringify({ site: "Test", form: "Setup test", name: "Test visitor", email: NOTIFY_EMAIL, mobile: "0000000000", service: "Test", message: "If you can read this, enquiries will reach you." }) } });
+  saveEnquiry({ site: "Test", form: "Setup test", name: "Test visitor", email: NOTIFY_EMAIL, mobile: "0000000000", service: "Test", message: "If you can read this, enquiries will reach you." });
+  Logger.log("Test row saved in: " + getSpreadsheet().getUrl());
+  Logger.log("Test email sent to " + NOTIFY_EMAIL + ". Emails left today: " + MailApp.getRemainingDailyQuota());
 }
 
 function json(o) {
