@@ -61,6 +61,12 @@ Render both pages with Playwright at desktop (1440px) and phone (390px) widths, 
 with `?lang=ta`. Check for page errors, for horizontal overflow on phones, and for any
 untranslated English in Tamil mode.
 
+## Look
+
+Both sites use a light theme: white and soft tints, with teal accents on statstech.in and violet
+accents on solutions. The light-theme rules sit at the end of each `<style>` block
+(search for `LIGHT THEME`).
+
 ## Secrets
 
 The sites use no API keys, and none may be put in these files, because anyone can read a
