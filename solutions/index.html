@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StatsTech Solutions — Websites, Apps &amp; Digital Marketing at Honest Prices</title>
+  <meta name="description" content="StatsTech Solutions designs, builds, deploys and maintains websites and apps, and creates advertising content, for businesses, institutions and organisations at low prices." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJTdGF0c1RlY2giPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiYXIiIHgxPSIwIiB5MT0iMSIgeDI9IjAiIHkyPSIwIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMEU3Qzg2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJERDRCRiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYXJyb3ciIHgxPSIwIiB5MT0iMSIgeDI9IjEiIHkyPSIwIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMTRCOEE2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzVFRUFENCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwQjFGMkUiLz4KICA8cmVjdCB4PSIxMiIgeT0iMzgiIHdpZHRoPSI3IiBoZWlnaHQ9IjE0IiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIiBvcGFjaXR5PSIuNzUiLz4KICA8cmVjdCB4PSIyMyIgeT0iMzEiIHdpZHRoPSI3IiBoZWlnaHQ9IjIxIiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIiBvcGFjaXR5PSIuODUiLz4KICA8cmVjdCB4PSIzNCIgeT0iMjUiIHdpZHRoPSI3IiBoZWlnaHQ9IjI3IiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIiBvcGFjaXR5PSIuOTUiLz4KICA8cmVjdCB4PSI0NSIgeT0iMTgiIHdpZHRoPSI3IiBoZWlnaHQ9IjM0IiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIi8+CiAgPHBhdGggZD0iTTEwIDMxIEwyMiAyMSBMMzAgMjYgTDQ3IDExIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjYXJyb3cpIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTQwIDEwLjUgTDQ4LjUgOS41IEw0Ny41IDE4IiBmaWxsPSJub25lIiBzdHJva2U9IiM1RUVBRDQiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,500&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #07091A;
+  --bg-2: #0C1029;
+  --card: rgba(255,255,255,.035);
+  --line: rgba(255,255,255,.08);
+  --ink: #F4F2FF;
+  --ink-2: rgba(232,228,255,.72);
+  --ink-3: rgba(232,228,255,.5);
+  --violet: #8B5CF6;
+  --violet-2: #A78BFA;
+  --violet-3: #C4B5FD;
+  --teal: #2DD4BF;
+  --teal-2: #5EEAD4;
+  --gold: #F5C97A;
+  --radius: 20px;
+  --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: "Fraunces", Georgia, serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--bg); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+img, svg { display: block; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4, h5 { margin: 0; line-height: 1.12; letter-spacing: -.025em; }
+p { margin: 0; }
+.container { width: min(1200px, 100% - 48px); margin-inline: auto; }
+.grad { background: linear-gradient(90deg, var(--violet-3), var(--teal-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+em.serif { font-family: var(--serif); font-style: italic; font-weight: 500; letter-spacing: -.01em; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 24px; border-radius: 999px; font: 600 15px var(--font); border: 1px solid transparent; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s, border-color .2s; }
+.btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.btn:hover svg { transform: translateX(3px); }
+.btn--primary { color: #fff; background: linear-gradient(135deg, #7C3AED, #8B5CF6 45%, #14B8A6); box-shadow: 0 12px 34px -12px rgba(139,92,246,.8), inset 0 1px 0 rgba(255,255,255,.25); }
+.btn--primary:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -12px rgba(139,92,246,.9), inset 0 1px 0 rgba(255,255,255,.25); }
+.btn--ghost { color: var(--ink); border-color: rgba(255,255,255,.16); background: rgba(255,255,255,.04); }
+.btn--ghost:hover { border-color: var(--violet-2); }
+.btn--sm { padding: 10px 18px; font-size: 14px; }
+.btn--block { width: 100%; }
+
+/* nav */
+.nav { position: fixed; inset: 0 0 auto 0; z-index: 50; transition: background .3s, box-shadow .3s; }
+.nav.is-scrolled, .nav.is-open { background: rgba(7,9,26,.85); backdrop-filter: saturate(160%) blur(14px); box-shadow: 0 1px 0 var(--line); }
+.nav__inner { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+.brand { display: inline-flex; align-items: center; gap: 11px; }
+.brand img { border-radius: 10px; }
+.brand__word { display: flex; flex-direction: column; line-height: 1; }
+.brand__word b { font-size: 19px; font-weight: 800; letter-spacing: -.03em; }
+.brand__word b span { color: var(--teal-2); }
+.brand__word small { font-size: 10.5px; font-weight: 700; letter-spacing: .32em; text-transform: uppercase; color: var(--violet-3); margin-top: 4px; }
+.nav__links { display: flex; align-items: center; gap: 32px; }
+.nav__links a:not(.btn) { font-size: 15px; font-weight: 500; color: var(--ink-2); transition: color .2s; }
+.nav__links a:not(.btn):hover { color: #fff; }
+.nav__toggle { display: none; background: none; border: 0; width: 44px; height: 44px; cursor: pointer; position: relative; }
+.nav__toggle span { position: absolute; left: 11px; right: 11px; height: 2px; background: #fff; border-radius: 2px; transition: transform .3s, top .3s; }
+.nav__toggle span:first-child { top: 17px; } .nav__toggle span:last-child { top: 25px; }
+.nav.is-open .nav__toggle span:first-child { top: 21px; transform: rotate(45deg); }
+.nav.is-open .nav__toggle span:last-child { top: 21px; transform: rotate(-45deg); }
+
+/* hero */
+.hero { position: relative; overflow: hidden; padding: 160px 0 90px; }
+.hero__bg { position: absolute; inset: 0; pointer-events: none; }
+.hero__bg::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 60px 60px; mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, #000 25%, transparent 80%); }
+.orb { position: absolute; border-radius: 50%; filter: blur(100px); pointer-events: none; }
+.orb--a { width: 620px; height: 620px; background: #6D28D9; opacity: .45; top: -240px; right: -120px; }
+.orb--b { width: 460px; height: 460px; background: #0D9488; opacity: .3; bottom: -220px; left: -140px; }
+.hero__inner { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 8px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--violet-3); background: rgba(139,92,246,.1); border: 1px solid rgba(167,139,250,.28); }
+.eyebrow b { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #1B0B3A; background: var(--violet-3); padding: 3px 9px; border-radius: 999px; }
+.hero h1 { font-size: clamp(42px, 5.4vw, 70px); font-weight: 800; margin: 26px 0 22px; letter-spacing: -.035em; }
+.lead { font-size: 18px; color: var(--ink-2); max-width: 540px; }
+.hero__cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+.hero__points { list-style: none; padding: 0; margin: 38px 0 0; display: flex; flex-wrap: wrap; gap: 12px 26px; }
+.hero__points li { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.hero__points li::before { content: ""; width: 18px; height: 18px; border-radius: 50%; background: rgba(45,212,191,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m6 10 3 3 5-6' fill='none' stroke='%235EEAD4' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat; }
+
+/* hero devices */
+.devices { position: relative; height: 480px; }
+.browser { position: absolute; top: 20px; left: 0; right: 60px; border-radius: 18px; overflow: hidden; background: #0F1433; border: 1px solid rgba(255,255,255,.1); box-shadow: 0 50px 100px -30px rgba(0,0,0,.7), 0 0 0 1px rgba(139,92,246,.1); }
+.browser__bar { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: rgba(255,255,255,.03); border-bottom: 1px solid var(--line); }
+.browser__dots { display: flex; gap: 6px; } .browser__dots i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.18); }
+.browser__url { flex: 1; font: 500 12px ui-monospace, Menlo, monospace; color: var(--ink-3); background: rgba(255,255,255,.05); padding: 6px 12px; border-radius: 8px; }
+.browser__body { padding: 22px; }
+.mock-hero { height: 150px; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; background: linear-gradient(135deg, #7C3AED, #4338CA 50%, #0D9488); position: relative; overflow: hidden; }
+.mock-hero::after { content: ""; position: absolute; width: 180px; height: 180px; border-radius: 50%; right: -40px; top: -60px; background: rgba(255,255,255,.12); }
+.bar { height: 10px; border-radius: 6px; background: rgba(255,255,255,.85); }
+.bar--dim { background: rgba(255,255,255,.35); }
+.mock-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+.mock-cards div { height: 86px; border-radius: 10px; background: rgba(255,255,255,.05); border: 1px solid var(--line); padding: 12px; display: flex; flex-direction: column; gap: 7px; }
+.mock-cards div::before { content: ""; width: 24px; height: 24px; border-radius: 7px; background: linear-gradient(135deg, var(--violet-2), var(--teal)); opacity: .8; }
+.mock-cards span { height: 7px; border-radius: 4px; background: rgba(255,255,255,.18); }
+.mock-cards span + span { width: 60%; }
+.phone { position: absolute; right: 0; bottom: 0; width: 196px; height: 392px; border-radius: 34px; padding: 10px; background: #1A1F45; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 40px 80px -20px rgba(0,0,0,.8); animation: float 7s ease-in-out infinite; }
+.phone__screen { height: 100%; border-radius: 26px; overflow: hidden; background: #0B0F2A; display: flex; flex-direction: column; }
+.phone__notch { width: 70px; height: 18px; border-radius: 0 0 12px 12px; background: #1A1F45; margin: 0 auto; }
+.phone__map { flex: 1; margin: 10px; border-radius: 16px; position: relative; overflow: hidden; background: linear-gradient(160deg, #132257, #0E3B45); }
+.phone__map::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.07) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,.07) 2px, transparent 2px); background-size: 34px 34px; transform: rotate(-12deg) scale(1.4); }
+.route { position: absolute; inset: 0; }
+.route path { fill: none; stroke: var(--teal-2); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 8 8; animation: dash 3s linear infinite; }
+.pin { position: absolute; width: 14px; height: 14px; border-radius: 50%; border: 3px solid #fff; }
+.pin--a { left: 24px; bottom: 40px; background: var(--teal); } .pin--b { right: 28px; top: 36px; background: var(--violet); }
+.phone__sheet { margin: 0 10px 10px; padding: 12px; border-radius: 16px; background: rgba(255,255,255,.06); display: grid; gap: 8px; }
+.phone__sheet .bar { height: 8px; }
+.phone__btn { height: 30px; border-radius: 10px; background: linear-gradient(135deg, #7C3AED, #14B8A6); }
+.chip-float { position: absolute; left: -26px; bottom: 56px; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 14px; background: rgba(255,255,255,.96); color: #15102E; box-shadow: 0 30px 60px -20px rgba(0,0,0,.7); animation: float 7s -3.5s ease-in-out infinite; }
+.chip-float i { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: #EDE9FE; font-style: normal; font-size: 17px; }
+.chip-float strong { display: block; font-size: 14px; }
+.chip-float span { font-size: 12px; color: #6B6394; font-weight: 600; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes dash { to { stroke-dashoffset: -64; } }
+
+/* audience strip */
+.strip { position: relative; margin-top: 80px; padding: 24px 0; border-block: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px 30px; }
+.strip span { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+.strip b { font-size: 17px; font-weight: 700; color: var(--ink-2); }
+
+/* sections */
+.section { position: relative; padding: 120px 0; }
+.section--alt { background: var(--bg-2); }
+.section__head { max-width: 740px; margin-bottom: 60px; }
+.section__head--center { margin-inline: auto; text-align: center; }
+.kicker { font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--teal-2); margin-bottom: 16px; }
+.section h2 { font-size: clamp(32px, 3.9vw, 50px); font-weight: 800; letter-spacing: -.03em; }
+.sub { margin-top: 18px; font-size: 18px; color: var(--ink-2); }
+
+/* services */
+.services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.service { position: relative; padding: 30px 26px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); overflow: hidden; transition: transform .3s, border-color .3s, background .3s; }
+.service::before { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 80% at 0% 0%, rgba(139,92,246,.18), transparent 60%); opacity: 0; transition: opacity .3s; }
+.service:hover { transform: translateY(-4px); border-color: rgba(167,139,250,.35); }
+.service:hover::before { opacity: 1; }
+.service > * { position: relative; }
+.service--wide { grid-column: span 2; background: linear-gradient(135deg, rgba(139,92,246,.14), rgba(45,212,191,.08)); border-color: rgba(167,139,250,.25); }
+.service__icon { width: 50px; height: 50px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 22px; background: linear-gradient(135deg, rgba(139,92,246,.25), rgba(45,212,191,.18)); border: 1px solid rgba(167,139,250,.25); }
+.service__icon svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.service h3 { font-size: 19px; margin-bottom: 10px; }
+.service p { color: var(--ink-2); font-size: 15px; }
+.service ul { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.service li { font-size: 12.5px; font-weight: 600; color: var(--violet-3); padding: 5px 10px; border-radius: 999px; background: rgba(139,92,246,.12); }
+
+/* work */
+.work { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+.project { display: flex; flex-direction: column; border-radius: 26px; overflow: hidden; background: var(--card); border: 1px solid var(--line); transition: transform .35s, border-color .35s; }
+.project:hover { transform: translateY(-6px); border-color: rgba(167,139,250,.35); }
+.project__shot { position: relative; height: 290px; overflow: hidden; display: grid; place-items: center; }
+.project__shot--travel { background: radial-gradient(80% 90% at 80% 10%, #F59E0B55, transparent 60%), linear-gradient(160deg, #0E7490, #1E3A8A); }
+.project__shot--unigo { background: radial-gradient(70% 90% at 20% 0%, #FACC1555, transparent 60%), linear-gradient(160deg, #1F2937, #111827); }
+.project__shot--stats { background: radial-gradient(80% 90% at 80% 0%, #14B8A666, transparent 60%), linear-gradient(160deg, #0B1F2E, #061521); }
+.project__shot--wgi { background: radial-gradient(80% 90% at 50% 0%, #F5C97A66, transparent 60%), linear-gradient(160deg, #3B2A12, #1C1407); }
+.mini-browser { width: 82%; border-radius: 12px 12px 0 0; align-self: end; background: #fff; box-shadow: 0 -10px 60px -10px rgba(0,0,0,.5); overflow: hidden; transform: translateY(28px); transition: transform .4s; }
+.project:hover .mini-browser { transform: translateY(12px); }
+.mini-browser__bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: #F1F0F7; }
+.mini-browser__bar i { width: 8px; height: 8px; border-radius: 50%; background: #D4D1E4; }
+.mini-browser__bar span { margin-left: 8px; font: 600 11px ui-monospace, Menlo, monospace; color: #6B6394; }
+.mini-browser__body { height: 200px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.mb-hero { flex: 1; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; justify-content: flex-end; gap: 7px; color: #fff; }
+.mb-hero strong { font-size: 18px; letter-spacing: -.02em; }
+.mb-hero small { font-size: 11px; opacity: .85; font-weight: 600; }
+.mb-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.mb-row span { height: 34px; border-radius: 8px; background: #EFEDF7; }
+.phones { display: flex; gap: 18px; align-self: end; transform: translateY(40px); transition: transform .4s; }
+.project:hover .phones { transform: translateY(24px); }
+.mini-phone { width: 130px; height: 250px; border-radius: 24px; padding: 7px; background: #0B0B0F; border: 1px solid rgba(255,255,255,.15); box-shadow: 0 20px 50px -10px rgba(0,0,0,.6); }
+.mini-phone__screen { height: 100%; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; padding: 12px 10px; gap: 8px; color: #111; }
+.mini-phone__screen b { font-size: 13px; }
+.mini-phone__screen small { font-size: 10px; font-weight: 700; opacity: .7; }
+.mp-map { flex: 1; border-radius: 12px; background: #E5E7EB; position: relative; overflow: hidden; }
+.mp-map::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(#fff 3px, transparent 3px), linear-gradient(90deg, #fff 3px, transparent 3px); background-size: 26px 26px; transform: rotate(-14deg) scale(1.5); }
+.mp-btn { height: 26px; border-radius: 8px; }
+.project__body { padding: 30px 32px 32px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.project__meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.tag { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; color: var(--teal-2); background: rgba(45,212,191,.1); }
+.tag--violet { color: var(--violet-3); background: rgba(139,92,246,.14); }
+.project h3 { font-size: 24px; margin-top: 4px; }
+.project p { color: var(--ink-2); }
+.project__link { margin-top: auto; padding-top: 10px; display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; font-weight: 600; color: #fff; border-bottom: 1px solid rgba(167,139,250,.5); }
+.project__link:hover { color: var(--violet-3); }
+.project__link--muted { color: var(--ink-3); border-bottom-color: transparent; }
+
+/* pricing */
+.promise { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; margin-top: 0; border-radius: 20px; overflow: hidden; background: var(--line); border: 1px solid var(--line); }
+.promise div { background: var(--bg); padding: 26px; }
+.promise h4 { font-size: 16px; margin-bottom: 6px; }
+.promise p { font-size: 14px; color: var(--ink-3); }
+
+/* process */
+.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+.step { padding: 26px 22px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
+.step__n { font-family: var(--serif); font-style: italic; font-size: 34px; line-height: 1; }
+.step h3 { font-size: 18px; margin: 18px 0 8px; }
+.step p { font-size: 14.5px; color: var(--ink-2); }
+
+/* contact */
+.contact { display: grid; grid-template-columns: 1fr 1.1fr; gap: 70px; align-items: start; }
+.contact__copy > p { color: var(--ink-2); font-size: 17px; margin-top: 18px; }
+.contact__list { list-style: none; padding: 0; margin: 34px 0 0; display: grid; gap: 16px; }
+.contact__list li { display: flex; align-items: center; gap: 14px; color: var(--ink-2); font-weight: 500; }
+.contact__list a { color: #fff; border-bottom: 1px solid rgba(167,139,250,.5); }
+.contact__list svg { width: 42px; height: 42px; padding: 11px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); fill: none; stroke: var(--violet-3); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.form { padding: 36px; border-radius: 26px; background: linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.1); display: grid; gap: 18px; }
+.form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.form label { display: grid; gap: 8px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.form input, .form select, .form textarea { font: 400 15px var(--font); color: #fff; width: 100%; padding: 13px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); background: rgba(0,0,0,.25); transition: border-color .2s, box-shadow .2s; resize: vertical; }
+.form select option { color: #111; }
+.form input:focus, .form select:focus, .form textarea:focus { outline: none; border-color: var(--violet-2); box-shadow: 0 0 0 4px rgba(139,92,246,.2); }
+.form .is-invalid { border-color: #F87171; }
+.form__note { font-size: 14px; color: var(--teal-2); min-height: 1.2em; text-align: center; }
+.form__note.is-error { color: #FCA5A5; }
+
+/* footer */
+.footer { padding: 70px 0 30px; border-top: 1px solid var(--line); background: #05061A; color: var(--ink-3); }
+.footer__inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 50px; }
+.footer__brand { max-width: 340px; }
+.footer__brand p { margin-top: 16px; font-size: 15px; }
+.footer__cols { display: flex; flex-wrap: wrap; gap: 70px; }
+.footer__cols h5 { color: #fff; font-size: 14px; margin-bottom: 14px; letter-spacing: 0; }
+.footer__cols a { display: block; font-size: 15px; margin-bottom: 10px; transition: color .2s; }
+.footer__cols a:hover { color: var(--violet-3); }
+.social { display: flex; gap: 10px; margin-top: 22px; }
+.social a { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--card); border: 1px solid var(--line); transition: border-color .2s, transform .2s; }
+.social a:hover { border-color: var(--violet-2); transform: translateY(-2px); }
+.social svg { width: 18px; height: 18px; fill: var(--ink-2); }
+.footer__bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13px; }
+
+/* reveal */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation: none !important; }
+}
+
+@media (max-width: 1080px) {
+  .hero__inner, .contact { grid-template-columns: 1fr; }
+  .devices { max-width: 560px; width: 100%; margin-inline: auto; }
+  .services { grid-template-columns: repeat(2, 1fr); }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+  .promise { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 760px) {
+  .nav__toggle { display: block; }
+  .nav__links { position: absolute; top: 76px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 12px 24px 24px; background: rgba(7,9,26,.97); opacity: 0; pointer-events: none; transform: translateY(-10px); transition: opacity .25s, transform .25s; }
+  .nav__links a:not(.btn) { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 17px; }
+  .nav__links .btn { margin-top: 16px; }
+  .nav.is-open .nav__links { opacity: 1; pointer-events: auto; transform: none; }
+  .hero { padding-top: 124px; }
+  .devices { height: 400px; }
+  .browser { right: 40px; }
+  .phone { width: 160px; height: 320px; }
+  .chip-float { left: -6px; bottom: 20px; }
+  .mock-cards { grid-template-columns: repeat(2, 1fr); } .mock-cards div:nth-child(3) { display: none; }
+  .section { padding: 84px 0; }
+  .services, .work, .steps, .promise, .form__row { grid-template-columns: 1fr; }
+  .service--wide { grid-column: auto; }
+  .project__shot { height: 240px; }
+  .project__body { padding: 24px; }
+  .form { padding: 24px; }
+  .footer__cols { gap: 40px; }
+}
+  
+/* ---------- language switch, WhatsApp, Tamil typography ---------- */
+[hidden] { display: none !important; }
+.nav__links { margin-left: auto; }
+.lang-toggle {
+  margin-left: 18px; padding: 8px 14px; border-radius: 999px; cursor: pointer;
+  font: 700 13px var(--font); color: #fff; background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.2); transition: background .2s, border-color .2s;
+}
+.lang-toggle:hover { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.4); }
+.btn--wa { color: #fff; background: #1FA855; box-shadow: 0 10px 28px -10px rgba(31,168,85,.8); }
+.btn--wa:hover { transform: translateY(-2px); background: #1DB954; }
+.btn--wa svg, .wa-float svg { fill: currentColor; stroke: none; }
+.form__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.form__actions .btn { flex: 1 1 200px; }
+.wa-float {
+  position: fixed; right: 22px; bottom: 22px; z-index: 60; width: 58px; height: 58px; border-radius: 50%;
+  display: grid; place-items: center; color: #fff; background: #1FA855;
+  box-shadow: 0 14px 34px -8px rgba(0,0,0,.45); transition: transform .2s;
+}
+.wa-float:hover { transform: scale(1.08); }
+.wa-float svg { width: 30px; height: 30px; }
+html[lang="ta"] body { font-family: "Noto Sans Tamil", var(--font); line-height: 1.75; }
+html[lang="ta"] h1, html[lang="ta"] h2, html[lang="ta"] h3, html[lang="ta"] h4, html[lang="ta"] h5 { letter-spacing: 0; line-height: 1.35; }
+html[lang="ta"] h1 { font-size: clamp(30px, 3.9vw, 50px) !important; font-weight: 700 !important; }
+html[lang="ta"] h1, html[lang="ta"] h2, html[lang="ta"] h3 { overflow-wrap: anywhere; }
+html[lang="ta"] h2 { font-size: clamp(25px, 2.9vw, 38px) !important; }
+html[lang="ta"] em, html[lang="ta"] .kicker, html[lang="ta"] .eyebrow { font-family: "Noto Sans Tamil", var(--font); font-style: normal; letter-spacing: .02em; }
+@media (max-width: 760px) {
+  .lang-toggle { margin-left: auto; margin-right: 6px; }
+  .wa-float { right: 16px; bottom: 16px; width: 52px; height: 52px; }
+  html[lang="ta"] h1 { font-size: 27px !important; }
+  html[lang="ta"] h2 { font-size: 23px !important; }
+}
+</style>
+</head>
+<body>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="top">
+    <div class="container nav__inner">
+      <a href="#top" class="brand" aria-label="StatsTech Solutions home">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJTdGF0c1RlY2giPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiYXIiIHgxPSIwIiB5MT0iMSIgeDI9IjAiIHkyPSIwIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMEU3Qzg2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJERDRCRiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYXJyb3ciIHgxPSIwIiB5MT0iMSIgeDI9IjEiIHkyPSIwIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMTRCOEE2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzVFRUFENCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwQjFGMkUiLz4KICA8cmVjdCB4PSIxMiIgeT0iMzgiIHdpZHRoPSI3IiBoZWlnaHQ9IjE0IiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIiBvcGFjaXR5PSIuNzUiLz4KICA8cmVjdCB4PSIyMyIgeT0iMzEiIHdpZHRoPSI3IiBoZWlnaHQ9IjIxIiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIiBvcGFjaXR5PSIuODUiLz4KICA8cmVjdCB4PSIzNCIgeT0iMjUiIHdpZHRoPSI3IiBoZWlnaHQ9IjI3IiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIiBvcGFjaXR5PSIuOTUiLz4KICA8cmVjdCB4PSI0NSIgeT0iMTgiIHdpZHRoPSI3IiBoZWlnaHQ9IjM0IiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIi8+CiAgPHBhdGggZD0iTTEwIDMxIEwyMiAyMSBMMzAgMjYgTDQ3IDExIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjYXJyb3cpIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTQwIDEwLjUgTDQ4LjUgOS41IEw0Ny41IDE4IiBmaWxsPSJub25lIiBzdHJva2U9IiM1RUVBRDQiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==" alt="" width="40" height="40" />
+        <span class="brand__word"><b>Stats<span>Tech</span></b><small>Solutions</small></span>
+      </a>
+      <nav class="nav__links" id="navLinks" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#work">Our Work</a>
+        <a href="#why">Why us</a>
+        <a href="#process">Process</a>
+        <a href="#contact" class="btn btn--sm btn--primary">Get a free quote</a>
+      </nav>
+      <button class="lang-toggle" id="langToggle" type="button" aria-label="தமிழில் பார்க்க">தமிழ்</button>
+      <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero__bg" aria-hidden="true"><div class="orb orb--a"></div><div class="orb orb--b"></div></div>
+    <div class="container hero__inner">
+      <div class="reveal">
+        <span class="eyebrow"><b>StatsTech</b> Digital solutions for every organisation</span>
+        <h1>Websites &amp; apps that <em class="serif grad">grow</em> your business.</h1>
+        <p class="lead">
+          We design, build, launch and look after websites and apps, then help people find them
+          with advertising and content. Premium quality for businesses, institutions and
+          organisations, at prices that make sense.
+        </p>
+        <div class="hero__cta">
+          <a href="#contact" class="btn btn--primary">Get a free quote
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" /></svg></a>
+          <a href="#work" class="btn btn--ghost">See our work</a>
+        </div>
+        <ul class="hero__points">
+          <li>Low, transparent pricing</li>
+          <li>Design to deployment</li>
+          <li>Ongoing maintenance</li>
+        </ul>
+      </div>
+
+      <div class="devices reveal" aria-hidden="true">
+        <div class="browser">
+          <div class="browser__bar"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">yourbusiness.com</span></div>
+          <div class="browser__body">
+            <div class="mock-hero"><div class="bar" style="width:55%;height:14px"></div><div class="bar bar--dim" style="width:38%"></div></div>
+            <div class="mock-cards"><div><span></span><span></span></div><div><span></span><span></span></div><div><span></span><span></span></div></div>
+          </div>
+        </div>
+        <div class="phone">
+          <div class="phone__screen">
+            <div class="phone__notch"></div>
+            <div class="phone__map">
+              <svg class="route" viewBox="0 0 160 200" preserveAspectRatio="none"><path d="M30 165 C 60 140, 40 110, 80 95 S 120 60, 135 40" /></svg>
+              <span class="pin pin--a"></span><span class="pin pin--b"></span>
+            </div>
+            <div class="phone__sheet"><div class="bar" style="width:70%"></div><div class="bar bar--dim" style="width:45%"></div><div class="phone__btn"></div></div>
+          </div>
+        </div>
+        <div class="chip-float"><i>🚀</i><div><strong>Site deployed</strong><span>SSL secured · Live</span></div></div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="strip reveal">
+        <span>We work with</span>
+        <b>Businesses</b><b>Startups</b><b>Institutions</b><b>Organisations</b><b>Researchers</b>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="section section--alt" id="services">
+    <div class="container">
+      <div class="section__head reveal">
+        <p class="kicker">What we do</p>
+        <h2>Everything your digital presence needs, under one roof.</h2>
+        <p class="sub">From the first sketch to everyday updates and promotion, one team handles it all, so you never have to chase different vendors.</p>
+      </div>
+      <div class="services">
+        <article class="service reveal">
+          <div class="service__icon"><svg viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.586 7.586M11 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" /></svg></div>
+          <h3>Website Design</h3>
+          <p>Modern, premium layouts that reflect your brand and turn visitors into customers.</p>
+        </article>
+        <article class="service reveal">
+          <div class="service__icon"><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4M14 5l-4 14" /></svg></div>
+          <h3>Website Development</h3>
+          <p>Fast, mobile-friendly, search-ready websites, from one-page sites to full portals.</p>
+        </article>
+        <article class="service reveal">
+          <div class="service__icon"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z" /></svg></div>
+          <h3>App Design (UI/UX)</h3>
+          <p>Screens and flows that feel simple and natural, designed and tested before we build.</p>
+        </article>
+        <article class="service reveal">
+          <div class="service__icon"><svg viewBox="0 0 24 24"><path d="M7 2h10v20H7zM11 18h2" /></svg></div>
+          <h3>App Development</h3>
+          <p>Android, iOS and web apps, from booking and ride-sharing apps to internal tools.</p>
+        </article>
+        <article class="service reveal">
+          <div class="service__icon"><svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-4zM9 12l2 2 4-4" /></svg></div>
+          <h3>Deployment &amp; Hosting</h3>
+          <p>Domain, hosting, SSL and app-store publishing set up correctly, so you go live without the headache.</p>
+        </article>
+        <article class="service reveal">
+          <div class="service__icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5z" /></svg></div>
+          <h3>Maintenance &amp; Support</h3>
+          <p>Updates, backups, security fixes and content changes, handled quickly so you can focus on your work.</p>
+        </article>
+        <article class="service service--wide reveal">
+          <div class="service__icon"><svg viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 9a3 3 0 0 1 0 6M18 6a7 7 0 0 1 0 12" /></svg></div>
+          <h3>Advertising &amp; Content Creation</h3>
+          <p>We don't stop at launch. We create the content that promotes your business and run the campaigns that bring people to your website or app.</p>
+          <ul><li>Social media posts</li><li>Promo videos &amp; reels</li><li>Ad campaigns</li><li>Graphics &amp; banners</li><li>Launch promotion</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WORK ============ -->
+  <section class="section" id="work">
+    <div class="container">
+      <div class="section__head reveal">
+        <p class="kicker">Our work</p>
+        <h2>Some of our <em class="serif grad">developments</em>.</h2>
+        <p class="sub">Websites, games and mobile apps we've designed, built and launched.</p>
+      </div>
+
+      <div class="work">
+        <!-- Project card: copy one <article class="project"> block to add new work -->
+        <article class="project reveal">
+          <div class="project__shot project__shot--travel">
+            <div class="mini-browser">
+              <div class="mini-browser__bar"><i></i><i></i><i></i><span>unicorntravelandtourism.com</span></div>
+              <div class="mini-browser__body">
+                <div class="mb-hero" style="background:linear-gradient(135deg,#0EA5E9,#6366F1)"><small>TRAVEL &amp; TOURISM</small><strong>Unicorn Travel &amp; Tourism</strong></div>
+                <div class="mb-row"><span></span><span></span><span></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="project__body">
+            <div class="project__meta"><span class="tag">Website</span><span class="tag tag--violet">Design · Development · Deployment</span></div>
+            <h3>Unicorn Travel &amp; Tourism</h3>
+            <p>A website for a travel and tourism company, built to showcase its tours and services and bring in enquiries.</p>
+            <a class="project__link" href="https://unicorntravelandtourism.com" target="_blank" rel="noopener">Visit unicorntravelandtourism.com ↗</a>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project__shot project__shot--unigo">
+            <div class="phones">
+              <div class="mini-phone"><div class="mini-phone__screen" style="background:#FEF3C7"><small>UNIGO</small><b>Pilot</b><div class="mp-map"></div><div class="mp-btn" style="background:#111827"></div></div></div>
+              <div class="mini-phone"><div class="mini-phone__screen" style="background:#ECFEFF"><small>UNIGO</small><b>Share Taxi</b><div class="mp-map"></div><div class="mp-btn" style="background:#FACC15"></div></div></div>
+            </div>
+          </div>
+          <div class="project__body">
+            <div class="project__meta"><span class="tag">Mobile apps</span><span class="tag tag--violet">App design · Development</span></div>
+            <h3>Unigo apps: Pilot &amp; Share Taxi</h3>
+            <p>Two connected mobile apps for a shared-taxi service: Unigo Pilot for drivers and Unigo Share Taxi for passengers.</p>
+            <span class="project__link project__link--muted">Mobile apps</span>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project__shot project__shot--stats">
+            <div class="mini-browser">
+              <div class="mini-browser__bar"><i></i><i></i><i></i><span>statstech.in</span></div>
+              <div class="mini-browser__body" style="background:#061521">
+                <div class="mb-hero" style="background:linear-gradient(135deg,#0E9488,#0B1F2E)"><small>STATISTICAL CONSULTANCY</small><strong>Rigorous statistics. Made accessible.</strong></div>
+                <div class="mb-row"><span style="background:#11293B"></span><span style="background:#11293B"></span><span style="background:#11293B"></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="project__body">
+            <div class="project__meta"><span class="tag">Website</span><span class="tag tag--violet">Branding · Design · Hosting</span></div>
+            <h3>StatsTech</h3>
+            <p>The website for our statistical consultancy, with a refreshed logo, premium design and a custom domain with free hosting.</p>
+            <a class="project__link" href="https://statstech.in" target="_blank" rel="noopener">Visit statstech.in ↗</a>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project__shot project__shot--wgi">
+            <div class="mini-browser">
+              <div class="mini-browser__bar"><i></i><i></i><i></i><span>wordgameindia.statstech.in</span></div>
+              <div class="mini-browser__body" style="background:#FFF8EA;align-items:center;justify-content:center">
+                <div style="display:grid;grid-template-columns:repeat(5,34px);gap:6px">
+                  <span style="height:34px;border-radius:7px;background:#0E9488"></span><span style="height:34px;border-radius:7px;background:#0E9488"></span><span style="height:34px;border-radius:7px;background:#E9A23B"></span><span style="height:34px;border-radius:7px;background:#B8B2A7"></span><span style="height:34px;border-radius:7px;background:#0E9488"></span>
+                  <span style="height:34px;border-radius:7px;background:#0E9488"></span><span style="height:34px;border-radius:7px;background:#0E9488"></span><span style="height:34px;border-radius:7px;background:#0E9488"></span><span style="height:34px;border-radius:7px;background:#0E9488"></span><span style="height:34px;border-radius:7px;background:#0E9488"></span>
+                  <span style="height:34px;border-radius:7px;border:2px solid #EADFCB"></span><span style="height:34px;border-radius:7px;border:2px solid #EADFCB"></span><span style="height:34px;border-radius:7px;border:2px solid #EADFCB"></span><span style="height:34px;border-radius:7px;border:2px solid #EADFCB"></span><span style="height:34px;border-radius:7px;border:2px solid #EADFCB"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project__body">
+            <div class="project__meta"><span class="tag">Web game</span><span class="tag tag--violet">Game design · Development</span></div>
+            <h3>Word Games India</h3>
+            <p>A word game for Indian players, with puzzles shaped by language data and difficulty that adapts to each player.</p>
+            <a class="project__link" href="https://wordgameindia.statstech.in" target="_blank" rel="noopener">Play at wordgameindia.statstech.in ↗</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRICING ============ -->
+  <section class="section section--alt" id="why">
+    <div class="container">
+      <div class="section__head section__head--center reveal">
+        <p class="kicker">Why choose us</p>
+        <h2>Premium work. <em class="serif grad">Honest</em> prices.</h2>
+        <p class="sub">Every project is different, so we quote for what you actually need, with no hidden costs and nothing you don't use.</p>
+      </div>
+      <div class="promise promise--top reveal">
+        <div><h4>Low prices</h4><p>Premium quality at rates small businesses and institutions can afford.</p></div>
+        <div><h4>Free consultation</h4><p>Tell us your idea and get advice and a quote at no cost.</p></div>
+        <div><h4>Transparent quotes</h4><p>Clear pricing before work starts. No surprises.</p></div>
+        <div><h4>You own it</h4><p>Your domain, your content and your code.</p></div>
+        <div><h4>Long-term support</h4><p>We stay with you after launch.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS ============ -->
+  <section class="section" id="process">
+    <div class="container">
+      <div class="section__head reveal">
+        <p class="kicker">How we work</p>
+        <h2>From idea to launch, and beyond.</h2>
+      </div>
+      <ol class="steps">
+        <li class="step reveal"><span class="step__n grad">01</span><h3>Discover</h3><p>We learn about your goals, audience and budget, then send a clear quote.</p></li>
+        <li class="step reveal"><span class="step__n grad">02</span><h3>Design</h3><p>You see and approve the look and flow before any building starts.</p></li>
+        <li class="step reveal"><span class="step__n grad">03</span><h3>Build</h3><p>We develop and test your website or app on every screen size.</p></li>
+        <li class="step reveal"><span class="step__n grad">04</span><h3>Launch</h3><p>Domain, hosting, SSL and app stores, all set up and live.</p></li>
+        <li class="step reveal"><span class="step__n grad">05</span><h3>Maintain &amp; promote</h3><p>Ongoing care, updates and content to keep it growing.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section section--alt" id="contact">
+    <div class="container contact">
+      <div class="contact__copy reveal">
+        <p class="kicker">Start a project</p>
+        <h2>Let's build something <em class="serif grad">great</em> together.</h2>
+        <p>Tell us what you need, whether that's a website, an app, maintenance or promotion, and we'll reply with ideas and a free quote.</p>
+        <ul class="contact__list">
+          <li class="js-wa"><svg viewBox="0 0 24 24" style="fill:#1FA855;stroke:none" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.8-2.7-1.1-4.4-3.9-4.5-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg><a href="#">Chat with us on WhatsApp</a></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6" /></svg><a href="#" class="js-email">statstech2023@gmail.com</a></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11Z" /><circle cx="12" cy="10" r="2.5" /></svg>Based in India · Working with clients worldwide</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 20 5M5 9h.01M9 13h.01M13 8h.01M15 15h.01" /></svg><span>Need statistical analysis? Visit <a href="https://statstech.in" target="_blank" rel="noopener">statstech.in</a></span></li>
+        </ul>
+      </div>
+      <form class="form reveal" id="contactForm" novalidate>
+        <div class="form__row">
+          <label>Full name<input type="text" name="name" required autocomplete="name" /></label>
+          <label>Email<input type="email" name="email" required autocomplete="email" /></label>
+        </div>
+        <div class="form__row">
+          <label>Organisation<input type="text" name="org" autocomplete="organization" placeholder="Business, institution…" /></label>
+          <label>I need
+            <select name="interest">
+              <option value="A new website">A new website</option>
+              <option value="A mobile or web app">A mobile or web app</option>
+              <option value="Website / app redesign">Website / app redesign</option>
+              <option value="Deployment &amp; hosting">Deployment &amp; hosting</option>
+              <option value="Maintenance &amp; support">Maintenance &amp; support</option>
+              <option value="Advertising &amp; content creation">Advertising &amp; content creation</option>
+              <option value="Something else">Something else</option>
+            </select>
+          </label>
+        </div>
+        <label>Project details<textarea name="message" rows="5" placeholder="What you'd like to build, your timeline and budget range…"></textarea></label>
+        <div class="form__actions">
+          <button type="submit" data-send="wa" class="btn btn--wa js-wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.8-2.7-1.1-4.4-3.9-4.5-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg> Send on WhatsApp</button>
+          <button type="submit" data-send="mail" class="btn btn--primary">Send by email</button>
+        </div>
+        <p class="form__note" id="formNote" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#top" class="brand">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJTdGF0c1RlY2giPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiYXIiIHgxPSIwIiB5MT0iMSIgeDI9IjAiIHkyPSIwIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMEU3Qzg2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJERDRCRiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYXJyb3ciIHgxPSIwIiB5MT0iMSIgeDI9IjEiIHkyPSIwIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMTRCOEE2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzVFRUFENCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwQjFGMkUiLz4KICA8cmVjdCB4PSIxMiIgeT0iMzgiIHdpZHRoPSI3IiBoZWlnaHQ9IjE0IiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIiBvcGFjaXR5PSIuNzUiLz4KICA8cmVjdCB4PSIyMyIgeT0iMzEiIHdpZHRoPSI3IiBoZWlnaHQ9IjIxIiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIiBvcGFjaXR5PSIuODUiLz4KICA8cmVjdCB4PSIzNCIgeT0iMjUiIHdpZHRoPSI3IiBoZWlnaHQ9IjI3IiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIiBvcGFjaXR5PSIuOTUiLz4KICA8cmVjdCB4PSI0NSIgeT0iMTgiIHdpZHRoPSI3IiBoZWlnaHQ9IjM0IiByeD0iMiIgZmlsbD0idXJsKCNiYXIpIi8+CiAgPHBhdGggZD0iTTEwIDMxIEwyMiAyMSBMMzAgMjYgTDQ3IDExIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjYXJyb3cpIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTQwIDEwLjUgTDQ4LjUgOS41IEw0Ny41IDE4IiBmaWxsPSJub25lIiBzdHJva2U9IiM1RUVBRDQiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==" alt="" width="38" height="38" />
+          <span class="brand__word"><b>Stats<span>Tech</span></b><small>Solutions</small></span>
+        </a>
+        <p>Website and app design, development, deployment, maintenance and advertising, at low prices. A StatsTech company.</p>
+        <div class="social">
+          <a href="https://www.linkedin.com/company/stats-tech/" target="_blank" rel="noopener" aria-label="StatsTech on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002ZM7 8.48H3V21h4V8.48Zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68Z" /></svg></a>
+          <a href="https://www.youtube.com/@statstech-y2x" target="_blank" rel="noopener" aria-label="StatsTech on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.75 15.02V8.98L15.5 12l-5.75 3.02Z" /></svg></a>
+          <a href="#" class="js-email" data-icon aria-label="Email StatsTech Solutions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2V5Zm2 2v.4l8 5.2 8-5.2V7H4Z" /></svg></a>
+        </div>
+      </div>
+      <div class="footer__cols">
+        <div><h5>Services</h5><a href="#services">Website Design &amp; Development</a><a href="#services">App Design &amp; Development</a><a href="#services">Deployment &amp; Maintenance</a><a href="#services">Advertising &amp; Content</a></div>
+        <div><h5>Company</h5><a href="#work">Our Work</a><a href="#why">Why us</a><a href="#contact">Contact</a></div>
+        <div><h5>StatsTech family</h5><a href="https://statstech.in" target="_blank" rel="noopener">StatsTech (statistics) ↗</a><a href="https://wordgameindia.statstech.in" target="_blank" rel="noopener">Word Games India ↗</a></div>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© <span id="year">2027</span> StatsTech Solutions. All rights reserved.</span>
+      <span>solutions.statstech.in · India</span>
+    </div>
+  </footer>
+
+  <a class="wa-float js-wa" href="#" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.8-2.7-1.1-4.4-3.9-4.5-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg></a>
+
+  <script>
+// ================================================================
+//  Contact details. These are the only settings you need to edit.
+//  WHATSAPP_NUMBER: country code + number, digits only, e.g. "919876543210".
+//  Leave it "" and every WhatsApp button stays hidden.
+// ================================================================
+const CONTACT_EMAIL = "statstech2023@gmail.com";
+const WHATSAPP_NUMBER = "";
+const SITE_NAME = "StatsTech Solutions";
+
+// Tamil translations: "English text" → "தமிழ் text".
+const TA = {
+"Services": "சேவைகள்",
+"Process": "செயல்முறை",
+"Company": "நிறுவனம்",
+"Contact": "தொடர்பு",
+"How we work": "நாங்கள் செயல்படும் விதம்",
+"Chat with us on WhatsApp": "WhatsApp-இல் எங்களுடன் பேசுங்கள்",
+"Full name": "முழுப் பெயர்",
+"Email": "மின்னஞ்சல்",
+"Project details": "திட்ட விவரங்கள்",
+"Send on WhatsApp": "WhatsApp-இல் அனுப்பு",
+"Send by email": "மின்னஞ்சலில் அனுப்பு",
+"StatsTech family": "StatsTech குடும்பம்",
+"Word Games India ↗": "Word Games India ↗",
+"India": "இந்தியா",
+"Please enter your name and a valid email.": "உங்கள் பெயரையும் சரியான மின்னஞ்சலையும் உள்ளிடவும்.",
+"Opening WhatsApp… Thank you! We'll reply shortly.": "WhatsApp திறக்கப்படுகிறது… நன்றி! விரைவில் பதிலளிப்போம்.",
+"Opening your email app… Thank you! We'll reply shortly.": "மின்னஞ்சல் செயலி திறக்கப்படுகிறது… நன்றி! விரைவில் பதிலளிப்போம்.",
+"StatsTech — Statistical Analysis & Consultancy": "StatsTech — புள்ளியியல் பகுப்பாய்வு & ஆலோசனை",
+"About": "எங்களைப் பற்றி",
+"Get a Consultation": "ஆலோசனை பெறுங்கள்",
+"Statistical Consultancy · Est. 2023": "புள்ளியியல் ஆலோசனை நிறுவனம் · 2023 முதல்",
+"Rigorous statistics.": "துல்லியமான புள்ளியியல்.",
+"Made accessible.": "அனைவருக்கும் எளிதாக.",
+"StatsTech turns raw clinical, medical and research data into accurate, publication-ready insight, with analysis you can understand, defend and publish.": "StatsTech மருத்துவ, சிகிச்சை மற்றும் ஆய்வுத் தரவுகளைத் துல்லியமான, வெளியீட்டிற்குத் தயாரான முடிவுகளாக மாற்றுகிறது. நீங்கள் புரிந்துகொண்டு, விளக்கி, வெளியிடக்கூடிய பகுப்பாய்வு.",
+"Start your analysis": "பகுப்பாய்வைத் தொடங்குங்கள்",
+"Explore our services": "எங்கள் சேவைகளைப் பாருங்கள்",
+"Founded": "தொடக்கம்",
+"Headquartered": "தலைமையகம்",
+"Worldwide": "உலகளாவிய",
+"Clients served": "வாடிக்கையாளர்கள்",
+"significant": "முக்கியமானது",
+"Descriptives ready": "விவரப் புள்ளிவிவரம் தயார்",
+"Analytics across": "பயன்படுத்தும் மென்பொருட்கள்",
+"Stata-ready outputs": "Stata-க்கு ஏற்ற வெளியீடுகள்",
+"About StatsTech": "StatsTech பற்றி",
+"High-quality analytics shouldn't be a privilege.": "தரமான தரவுப் பகுப்பாய்வு அனைவருக்கும் கிடைக்க வேண்டும்.",
+"StatsTech is a data-driven statistical consultancy dedicated to making high-quality analytics accessible and affordable for students, researchers and institutions. We specialise in analysing clinical, medical and diverse raw datasets using advanced statistical techniques, delivering accurate and actionable insights for academic research, publications and project support.": "StatsTech என்பது மாணவர்கள், ஆய்வாளர்கள் மற்றும் நிறுவனங்களுக்குத் தரமான தரவுப் பகுப்பாய்வைக் குறைந்த செலவில் வழங்கும் புள்ளியியல் ஆலோசனை நிறுவனம். மருத்துவ, சிகிச்சை மற்றும் பல்வேறு மூலத் தரவுகளை மேம்பட்ட புள்ளியியல் முறைகளால் பகுப்பாய்வு செய்து, கல்வி ஆய்வு, வெளியீடுகள் மற்றும் திட்டப் பணிகளுக்குத் துல்லியமான, பயனுள்ள முடிவுகளை வழங்குகிறோம்.",
+"Whether you're a graduate student preparing a thesis, a doctoral researcher running experiments, or a healthcare team handling sensitive trial data — we're here to simplify your data challenges.": "ஆய்வேடு தயாரிக்கும் பட்டதாரி மாணவராக இருந்தாலும், சோதனைகள் நடத்தும் முனைவர் பட்ட ஆய்வாளராக இருந்தாலும், முக்கியமான சிகிச்சைச் சோதனைத் தரவைக் கையாளும் மருத்துவக் குழுவாக இருந்தாலும் — உங்கள் தரவுச் சவால்களை எளிதாக்க நாங்கள் இருக்கிறோம்.",
+"Our purpose": "எங்கள் நோக்கம்",
+"To support aspiring minds and research communities by removing the financial and technical barriers in data analysis.": "தரவுப் பகுப்பாய்வில் உள்ள பொருளாதார மற்றும் தொழில்நுட்பத் தடைகளை நீக்கி, வளர்ந்து வரும் திறமையாளர்களுக்கும் ஆய்வுச் சமூகத்திற்கும் துணை நிற்பது.",
+"Students": "மாணவர்கள்",
+"Master's and undergraduate dissertations, assignments and projects — explained so you can defend every number.": "இளநிலை மற்றும் முதுநிலை ஆய்வேடுகள், ஒப்படைப்புகள், திட்டங்கள் — ஒவ்வொரு எண்ணையும் நீங்கள் விளக்கும் அளவுக்குத் தெளிவாக.",
+"Researchers & Scholars": "ஆய்வாளர்கள் & அறிஞர்கள்",
+"PhD theses, journal manuscripts and reviewer responses with methods that hold up to scrutiny.": "முனைவர் பட்ட ஆய்வேடுகள், இதழ்க் கட்டுரைகள் மற்றும் மதிப்பாய்வாளர் பதில்கள் — ஆய்வுக்கு நிற்கும் முறைகளுடன்.",
+"Healthcare & Institutions": "மருத்துவம் & நிறுவனங்கள்",
+"Clinical and medical datasets handled with care, confidentiality and reproducible workflows.": "மருத்துவ மற்றும் சிகிச்சைத் தரவுகள் கவனத்துடனும், ரகசியத்துடனும், மீண்டும் சரிபார்க்கக்கூடிய முறையிலும் கையாளப்படுகின்றன.",
+"What we offer": "நாங்கள் வழங்குவது",
+"End-to-end statistical support,": "மூலத் தரவிலிருந்து இறுதி அறிக்கை வரை,",
+"from raw data to final report.": "முழுமையான புள்ளியியல் ஆதரவு.",
+"Descriptive & Inferential Analysis": "விவரண & அனுமானப் பகுப்பாய்வு",
+"Summaries, distributions, confidence intervals and estimation that tell the true story of your sample.": "சுருக்கங்கள், பரவல்கள், நம்பக இடைவெளிகள் மற்றும் மதிப்பீடுகள் — உங்கள் மாதிரியின் உண்மையான நிலையைக் காட்டும்.",
+"Clinical & Medical Data Interpretation": "சிகிச்சை & மருத்துவத் தரவு விளக்கம்",
+"Trial and patient data, survival and diagnostic accuracy analyses interpreted with clinical context.": "சோதனை மற்றும் நோயாளர் தரவு, உயிர்வாழ்வு மற்றும் நோயறிதல் துல்லியப் பகுப்பாய்வுகள் — மருத்துவப் பின்னணியுடன் விளக்கப்படும்.",
+"Regression, ANOVA & Hypothesis Testing": "பின்னடைவு, ANOVA & கருதுகோள் சோதனை",
+"Linear, logistic and mixed models, ANOVA/ANCOVA, parametric and non-parametric tests — chosen correctly.": "நேரியல், லாஜிஸ்டிக் மற்றும் கலப்பு மாதிரிகள், ANOVA/ANCOVA, அளவுரு மற்றும் அளவுருவற்ற சோதனைகள் — சரியாகத் தேர்ந்தெடுக்கப்பட்டவை.",
+"SPSS, R, SAS & Python Support": "SPSS, R, SAS & Python உதவி",
+"Analysis in the software you need, with clean syntax and scripts you can rerun and submit.": "நீங்கள் விரும்பும் மென்பொருளில் பகுப்பாய்வு — மீண்டும் இயக்கவும் சமர்ப்பிக்கவும் கூடிய தெளிவான நிரல்களுடன்.",
+"Graphical & Tabular Reporting": "வரைபட & அட்டவணை அறிக்கைகள்",
+"Journal-style tables and publication-quality figures formatted to APA and common style guides.": "APA மற்றும் பிற வழிகாட்டிகளுக்கு ஏற்ப இதழ்த் தர அட்டவணைகளும் வரைபடங்களும்.",
+"1-on-1 Consultation": "நேரடி ஆலோசனை",
+"Personal sessions for students and scholars — study design, method selection and result walkthroughs.": "மாணவர்களுக்கும் ஆய்வாளர்களுக்கும் தனிப்பட்ட அமர்வுகள் — ஆய்வு வடிவமைப்பு, முறைத் தேர்வு மற்றும் முடிவு விளக்கம்.",
+"From the StatsTech family": "StatsTech குடும்பத்திலிருந்து",
+"Need a website or app? Meet": "இணையதளம் அல்லது செயலி தேவையா? அறிமுகம்:",
+"Website and app design, development, deployment and maintenance, plus advertising and content creation, for businesses, institutions and organisations at low prices.": "வணிகங்கள், கல்வி நிறுவனங்கள் மற்றும் அமைப்புகளுக்கு இணையதள & செயலி வடிவமைப்பு, உருவாக்கம், வெளியீடு, பராமரிப்பு, விளம்பரம் மற்றும் உள்ளடக்க உருவாக்கம் — குறைந்த விலையில்.",
+"Unigo apps": "Unigo செயலிகள்",
+"Visit solutions.statstech.in": "solutions.statstech.in பார்வையிடுங்கள்",
+"Websites · Apps · Hosting · Advertising": "இணையதளம் · செயலி · ஹோஸ்டிங் · விளம்பரம்",
+"A clear, collaborative process.": "தெளிவான, இணைந்து செயல்படும் முறை.",
+"Share your brief": "தேவையைப் பகிருங்கள்",
+"Tell us about your objectives, dataset and deadline. We'll respond with clarifying questions.": "உங்கள் நோக்கம், தரவு மற்றும் காலக்கெடுவைச் சொல்லுங்கள். தேவையான கேள்விகளுடன் பதிலளிப்போம்.",
+"Plan & quote": "திட்டம் & கட்டணம்",
+"We propose the right methods and a transparent, student-friendly quote before any work begins.": "பணி தொடங்கும் முன் சரியான முறைகளையும் மாணவர்களுக்கு ஏற்ற வெளிப்படையான கட்டணத்தையும் தெரிவிப்போம்.",
+"Analyse & report": "பகுப்பாய்வு & அறிக்கை",
+"Clean data, run the analysis and deliver tables, figures and written interpretation.": "தரவைச் சுத்தம் செய்து, பகுப்பாய்வு செய்து, அட்டவணைகள், வரைபடங்கள் மற்றும் எழுத்து விளக்கத்தை வழங்குவோம்.",
+"Walkthrough & revisions": "விளக்கம் & திருத்தங்கள்",
+"We explain the results 1-on-1 and support you through feedback and reviewer comments.": "முடிவுகளை நேரடியாக விளக்கி, கருத்துகள் மற்றும் மதிப்பாய்வாளர் குறிப்புகளுக்கும் உதவுவோம்.",
+"Affordable": "குறைந்த கட்டணம்",
+"Pricing designed for students and early-career researchers.": "மாணவர்களுக்கும் தொடக்க நிலை ஆய்வாளர்களுக்கும் ஏற்ற கட்டணம்.",
+"Confidential": "ரகசியம்",
+"Your data and research are handled privately and securely.": "உங்கள் தரவும் ஆய்வும் பாதுகாப்பாகவும் ரகசியமாகவும் கையாளப்படும்.",
+"Accurate": "துல்லியம்",
+"Methodologically sound analyses you can confidently defend.": "நம்பிக்கையுடன் விளக்கக்கூடிய, முறைப்படி சரியான பகுப்பாய்வுகள்.",
+"Explained": "தெளிவான விளக்கம்",
+"We don't just hand over numbers — we help you understand them.": "எண்களை மட்டும் கொடுப்பதில்லை — அவற்றைப் புரிந்துகொள்ளவும் உதவுகிறோம்.",
+"Let's talk data": "தரவைப் பற்றிப் பேசுவோம்",
+"Ready to simplify your data challenge?": "உங்கள் தரவுச் சவாலை எளிதாக்கத் தயாரா?",
+"Tell us a little about your project and we'll get back to you with next steps. For websites and apps, visit": "உங்கள் திட்டத்தைப் பற்றிச் சிறிது சொல்லுங்கள்; அடுத்த படிகளுடன் உங்களைத் தொடர்புகொள்வோம். இணையதளம் மற்றும் செயலிகளுக்கு, பார்வையிடுங்கள்:",
+"Based in India · Serving clients worldwide": "இந்தியாவில் இருந்து · உலகெங்கும் உள்ள வாடிக்கையாளர்களுக்கு",
+"StatsTech on LinkedIn": "LinkedIn-இல் StatsTech",
+"StatsTech on YouTube": "YouTube-இல் StatsTech",
+"I am a": "நான்",
+"Student": "மாணவர்",
+"PhD / Researcher": "முனைவர் பட்ட / ஆய்வாளர்",
+"Healthcare professional": "மருத்துவத் துறை நிபுணர்",
+"Institution / Organisation": "கல்வி நிறுவனம் / அமைப்பு",
+"Other": "மற்றவை",
+"Interested in": "தேவை",
+"Statistical analysis": "புள்ளியியல் பகுப்பாய்வு",
+"Clinical / medical data": "சிகிச்சை / மருத்துவத் தரவு",
+"1-on-1 consultation": "நேரடி ஆலோசனை",
+"Partnership": "கூட்டாண்மை",
+"Objectives, dataset size, software preference, deadline…": "நோக்கம், தரவின் அளவு, விரும்பும் மென்பொருள், காலக்கெடு…",
+"Data-driven statistical consultancy for students, researchers and institutions.": "மாணவர்கள், ஆய்வாளர்கள் மற்றும் நிறுவனங்களுக்கான தரவு சார்ந்த புள்ளியியல் ஆலோசனை.",
+"Statistical Analysis": "புள்ளியியல் பகுப்பாய்வு",
+"Clinical Data": "மருத்துவத் தரவு",
+"Consultation": "ஆலோசனை",
+"StatsTech Solutions ↗": "StatsTech Solutions ↗",
+"StatsTech. All rights reserved.": "StatsTech. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.",
+"Data Infrastructure & Analytics · Est. 2023 · India": "தரவு உள்கட்டமைப்பு & பகுப்பாய்வு · 2023 முதல் · இந்தியா",
+"StatsTech Solutions — Websites, Apps & Digital Marketing at Honest Prices": "StatsTech Solutions — இணையதளம், செயலி & டிஜிட்டல் விளம்பரம், நியாயமான விலையில்",
+"Our Work": "எங்கள் பணிகள்",
+"Why us": "ஏன் நாங்கள்",
+"Get a free quote": "இலவச விலைப்புள்ளி",
+"Digital solutions for every organisation": "ஒவ்வொரு நிறுவனத்திற்கும் டிஜிட்டல் தீர்வுகள்",
+"Websites & apps that": "உங்கள் வணிகத்தை",
+"grow": "வளர்க்கும்",
+"your business.": "இணையதளங்களும் செயலிகளும்.",
+"We design, build, launch and look after websites and apps, then help people find them with advertising and content. Premium quality for businesses, institutions and organisations, at prices that make sense.": "இணையதளங்களையும் செயலிகளையும் வடிவமைத்து, உருவாக்கி, வெளியிட்டு, பராமரிக்கிறோம். விளம்பரம் மற்றும் உள்ளடக்கம் மூலம் மக்கள் அவற்றைக் கண்டறியவும் உதவுகிறோம். வணிகங்கள், கல்வி நிறுவனங்கள் மற்றும் அமைப்புகளுக்குப் பிரீமியம் தரம், நியாயமான விலையில்.",
+"See our work": "எங்கள் பணிகளைப் பாருங்கள்",
+"Low, transparent pricing": "குறைந்த, வெளிப்படையான விலை",
+"Design to deployment": "வடிவமைப்பு முதல் வெளியீடு வரை",
+"Ongoing maintenance": "தொடர் பராமரிப்பு",
+"Site deployed": "தளம் வெளியிடப்பட்டது",
+"SSL secured · Live": "SSL பாதுகாப்பு · நேரலையில்",
+"We work with": "எங்கள் வாடிக்கையாளர்கள்",
+"Businesses": "வணிகங்கள்",
+"Startups": "தொடக்க நிறுவனங்கள்",
+"Institutions": "கல்வி நிறுவனங்கள்",
+"Organisations": "அமைப்புகள்",
+"Researchers": "ஆய்வாளர்கள்",
+"What we do": "எங்கள் சேவைகள்",
+"Everything your digital presence needs, under one roof.": "உங்கள் டிஜிட்டல் இருப்புக்குத் தேவையான அனைத்தும், ஒரே இடத்தில்.",
+"From the first sketch to everyday updates and promotion, one team handles it all, so you never have to chase different vendors.": "முதல் வரைவு முதல் தினசரி மாற்றங்கள், விளம்பரம் வரை அனைத்தையும் ஒரே குழு கவனிக்கிறது — பல நிறுவனங்களைத் தேடி அலைய வேண்டியதில்லை.",
+"Website Design": "இணையதள வடிவமைப்பு",
+"Modern, premium layouts that reflect your brand and turn visitors into customers.": "உங்கள் பிராண்டைப் பிரதிபலித்து, பார்வையாளர்களை வாடிக்கையாளர்களாக மாற்றும் நவீன, பிரீமியம் வடிவமைப்புகள்.",
+"Website Development": "இணையதள உருவாக்கம்",
+"Fast, mobile-friendly, search-ready websites, from one-page sites to full portals.": "வேகமான, மொபைலுக்கு ஏற்ற, தேடுபொறிகளில் தெரியும் இணையதளங்கள் — ஒரு பக்கத் தளம் முதல் முழு போர்ட்டல் வரை.",
+"App Design (UI/UX)": "செயலி வடிவமைப்பு (UI/UX)",
+"Screens and flows that feel simple and natural, designed and tested before we build.": "எளிமையான, இயல்பான திரைகளும் பயன்பாட்டு முறைகளும் — உருவாக்கும் முன்பே வடிவமைத்துச் சோதிக்கப்படும்.",
+"App Development": "செயலி உருவாக்கம்",
+"Android, iOS and web apps, from booking and ride-sharing apps to internal tools.": "Android, iOS மற்றும் வலைச் செயலிகள் — முன்பதிவு, பகிர்வுப் பயணச் செயலிகள் முதல் நிறுவனக் கருவிகள் வரை.",
+"Deployment & Hosting": "வெளியீடு & ஹோஸ்டிங்",
+"Domain, hosting, SSL and app-store publishing set up correctly, so you go live without the headache.": "டொமைன், ஹோஸ்டிங், SSL மற்றும் ஆப் ஸ்டோர் வெளியீடு — சிரமமின்றி நேரலைக்குச் செல்ல அனைத்தும் சரியாக அமைக்கப்படும்.",
+"Maintenance & Support": "பராமரிப்பு & உதவி",
+"Updates, backups, security fixes and content changes, handled quickly so you can focus on your work.": "புதுப்பிப்புகள், காப்புப் பிரதிகள், பாதுகாப்புத் திருத்தங்கள், உள்ளடக்க மாற்றங்கள் — விரைவாகக் கவனிக்கப்படும்; நீங்கள் உங்கள் பணியில் கவனம் செலுத்தலாம்.",
+"Advertising & Content Creation": "விளம்பரம் & உள்ளடக்க உருவாக்கம்",
+"We don't stop at launch. We create the content that promotes your business and run the campaigns that bring people to your website or app.": "வெளியீட்டுடன் நிற்பதில்லை. உங்கள் வணிகத்தை விளம்பரப்படுத்தும் உள்ளடக்கத்தை உருவாக்கி, உங்கள் இணையதளம் அல்லது செயலிக்கு மக்களைக் கொண்டுவரும் விளம்பரப் பிரச்சாரங்களை நடத்துகிறோம்.",
+"Social media posts": "சமூக ஊடகப் பதிவுகள்",
+"Promo videos & reels": "விளம்பர வீடியோக்கள் & ரீல்ஸ்",
+"Ad campaigns": "விளம்பரப் பிரச்சாரங்கள்",
+"Graphics & banners": "கிராஃபிக்ஸ் & பேனர்கள்",
+"Launch promotion": "அறிமுக விளம்பரம்",
+"Our work": "எங்கள் பணிகள்",
+"Some of our": "நாங்கள் உருவாக்கிய சில",
+"developments": "படைப்புகள்",
+"Websites, games and mobile apps we've designed, built and launched.": "நாங்கள் வடிவமைத்து, உருவாக்கி, வெளியிட்ட இணையதளங்கள், விளையாட்டுகள் மற்றும் மொபைல் செயலிகள்.",
+"Website": "இணையதளம்",
+"Design · Development · Deployment": "வடிவமைப்பு · உருவாக்கம் · வெளியீடு",
+"A website for a travel and tourism company, built to showcase its tours and services and bring in enquiries.": "ஒரு பயண மற்றும் சுற்றுலா நிறுவனத்திற்கான இணையதளம் — அதன் சுற்றுலாக்களையும் சேவைகளையும் காட்சிப்படுத்தி, விசாரணைகளைப் பெற உருவாக்கப்பட்டது.",
+"Visit unicorntravelandtourism.com ↗": "unicorntravelandtourism.com பார்வையிடுங்கள் ↗",
+"Mobile apps": "மொபைல் செயலிகள்",
+"App design · Development": "செயலி வடிவமைப்பு · உருவாக்கம்",
+"Unigo apps: Pilot & Share Taxi": "Unigo செயலிகள்: Pilot & Share Taxi",
+"Two connected mobile apps for a shared-taxi service: Unigo Pilot for drivers and Unigo Share Taxi for passengers.": "பகிர்வு டாக்ஸி சேவைக்கான இரண்டு இணைந்த மொபைல் செயலிகள்: ஓட்டுநர்களுக்கு Unigo Pilot, பயணிகளுக்கு Unigo Share Taxi.",
+"Branding · Design · Hosting": "பிராண்டிங் · வடிவமைப்பு · ஹோஸ்டிங்",
+"The website for our statistical consultancy, with a refreshed logo, premium design and a custom domain with free hosting.": "எங்கள் புள்ளியியல் ஆலோசனை நிறுவனத்தின் இணையதளம் — புதுப்பிக்கப்பட்ட லோகோ, பிரீமியம் வடிவமைப்பு, சொந்த டொமைன் மற்றும் இலவச ஹோஸ்டிங்குடன்.",
+"Visit statstech.in ↗": "statstech.in பார்வையிடுங்கள் ↗",
+"Web game": "வலை விளையாட்டு",
+"Game design · Development": "விளையாட்டு வடிவமைப்பு · உருவாக்கம்",
+"A word game for Indian players, with puzzles shaped by language data and difficulty that adapts to each player.": "இந்திய வீரர்களுக்கான சொல் விளையாட்டு — மொழித் தரவின் அடிப்படையிலான புதிர்கள், ஒவ்வொரு வீரருக்கும் ஏற்ப மாறும் கடினத்தன்மையுடன்.",
+"Play at wordgameindia.statstech.in ↗": "wordgameindia.statstech.in-இல் விளையாடுங்கள் ↗",
+"Why choose us": "ஏன் எங்களைத் தேர்ந்தெடுக்க வேண்டும்",
+"Premium work.": "பிரீமியம் தரம்.",
+"Honest": "நேர்மையான",
+"prices.": "விலை.",
+"Every project is different, so we quote for what you actually need, with no hidden costs and nothing you don't use.": "ஒவ்வொரு திட்டமும் வேறுபட்டது. உங்களுக்கு உண்மையில் தேவையானதற்கு மட்டுமே விலை — மறைமுகக் கட்டணங்கள் இல்லை.",
+"Low prices": "குறைந்த விலை",
+"Premium quality at rates small businesses and institutions can afford.": "சிறு வணிகங்களும் கல்வி நிறுவனங்களும் செலுத்தக்கூடிய கட்டணத்தில் பிரீமியம் தரம்.",
+"Free consultation": "இலவச ஆலோசனை",
+"Tell us your idea and get advice and a quote at no cost.": "உங்கள் யோசனையைச் சொல்லுங்கள்; ஆலோசனையும் விலைப்புள்ளியும் இலவசம்.",
+"Transparent quotes": "வெளிப்படையான விலைப்புள்ளி",
+"Clear pricing before work starts. No surprises.": "பணி தொடங்கும் முன் தெளிவான விலை. எதிர்பாராத கட்டணம் இல்லை.",
+"You own it": "முழு உரிமை உங்களுக்கே",
+"Your domain, your content and your code.": "உங்கள் டொமைன், உங்கள் உள்ளடக்கம், உங்கள் நிரல்.",
+"Long-term support": "நீண்டகால உதவி",
+"We stay with you after launch.": "வெளியீட்டுக்குப் பிறகும் உங்களுடன் இருப்போம்.",
+"From idea to launch, and beyond.": "யோசனை முதல் வெளியீடு வரை, அதற்குப் பிறகும்.",
+"Discover": "புரிந்துகொள்ளுதல்",
+"We learn about your goals, audience and budget, then send a clear quote.": "உங்கள் இலக்குகள், வாடிக்கையாளர்கள் மற்றும் பட்ஜெட்டைப் புரிந்துகொண்டு, தெளிவான விலைப்புள்ளி அனுப்புவோம்.",
+"Design": "வடிவமைப்பு",
+"You see and approve the look and flow before any building starts.": "உருவாக்கம் தொடங்கும் முன் வடிவமைப்பைப் பார்த்து நீங்கள் ஒப்புதல் அளிக்கலாம்.",
+"Build": "உருவாக்கம்",
+"We develop and test your website or app on every screen size.": "உங்கள் இணையதளம் அல்லது செயலியை உருவாக்கி, எல்லாத் திரை அளவுகளிலும் சோதிப்போம்.",
+"Launch": "வெளியீடு",
+"Domain, hosting, SSL and app stores, all set up and live.": "டொமைன், ஹோஸ்டிங், SSL, ஆப் ஸ்டோர்கள் — அனைத்தும் அமைக்கப்பட்டு நேரலையில்.",
+"Maintain & promote": "பராமரிப்பு & விளம்பரம்",
+"Ongoing care, updates and content to keep it growing.": "தொடர் பராமரிப்பு, புதுப்பிப்புகள் மற்றும் உள்ளடக்கம் — தொடர்ந்து வளர.",
+"Start a project": "திட்டத்தைத் தொடங்குங்கள்",
+"Let's build something": "ஒன்றாக",
+"great": "சிறப்பான ஒன்றை",
+"together.": "உருவாக்குவோம்.",
+"Tell us what you need, whether that's a website, an app, maintenance or promotion, and we'll reply with ideas and a free quote.": "இணையதளம், செயலி, பராமரிப்பு அல்லது விளம்பரம் — உங்களுக்கு என்ன தேவை என்று சொல்லுங்கள்; யோசனைகளுடனும் இலவச விலைப்புள்ளியுடனும் பதிலளிப்போம்.",
+"Based in India · Working with clients worldwide": "இந்தியாவில் இருந்து · உலகெங்கும் உள்ள வாடிக்கையாளர்களுடன்",
+"Need statistical analysis? Visit": "புள்ளியியல் பகுப்பாய்வு தேவையா? பார்வையிடுங்கள்:",
+"Organisation": "நிறுவனம்",
+"I need": "எனக்குத் தேவை",
+"A new website": "புதிய இணையதளம்",
+"A mobile or web app": "மொபைல் அல்லது வலைச் செயலி",
+"Website / app redesign": "இணையதளம் / செயலி மறுவடிவமைப்பு",
+"Deployment & hosting": "வெளியீடு & ஹோஸ்டிங்",
+"Maintenance & support": "பராமரிப்பு & உதவி",
+"Advertising & content creation": "விளம்பரம் & உள்ளடக்க உருவாக்கம்",
+"Something else": "வேறு ஏதாவது",
+"Business, institution…": "வணிகம், கல்வி நிறுவனம்…",
+"What you'd like to build, your timeline and budget range…": "நீங்கள் உருவாக்க விரும்புவது, காலக்கெடு, பட்ஜெட்…",
+"Website and app design, development, deployment, maintenance and advertising, at low prices. A StatsTech company.": "இணையதள & செயலி வடிவமைப்பு, உருவாக்கம், வெளியீடு, பராமரிப்பு மற்றும் விளம்பரம் — குறைந்த விலையில். ஒரு StatsTech நிறுவனம்.",
+"Website Design & Development": "இணையதள வடிவமைப்பு & உருவாக்கம்",
+"App Design & Development": "செயலி வடிவமைப்பு & உருவாக்கம்",
+"Deployment & Maintenance": "வெளியீடு & பராமரிப்பு",
+"Advertising & Content": "விளம்பரம் & உள்ளடக்கம்",
+"StatsTech (statistics) ↗": "StatsTech (புள்ளியியல்) ↗",
+"StatsTech Solutions. All rights reserved.": "StatsTech Solutions. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.",
+"solutions.statstech.in · India": "solutions.statstech.in · இந்தியா",
+"TRAVEL & TOURISM": "பயணம் & சுற்றுலா",
+"STATISTICAL CONSULTANCY": "புள்ளியியல் ஆலோசனை",
+"Rigorous statistics. Made accessible.": "துல்லியமான புள்ளியியல். அனைவருக்கும் எளிதாக."
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const norm = (t) => t.replace(/\s+/g, " ").trim();
+  let lang = "en";
+  const t = (s) => (lang === "ta" && TA[s]) || s;
+
+  // ---- nav ----
+  const nav = document.querySelector(".nav");
+  const toggle = document.getElementById("navToggle");
+  const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 20);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  toggle.addEventListener("click", () => toggle.setAttribute("aria-expanded", String(nav.classList.toggle("is-open"))));
+  $$("#navLinks a").forEach((a) => a.addEventListener("click", () => { nav.classList.remove("is-open"); toggle.setAttribute("aria-expanded", "false"); }));
+
+  // ---- small touches ----
+  $$(".chart__pts circle").forEach((c, i) => c.style.setProperty("--i", i));
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  $$(".reveal").forEach((el, i) => { el.style.transitionDelay = `${(i % 3) * 80}ms`; io.observe(el); });
+  const year = document.getElementById("year"); if (year) year.textContent = new Date().getFullYear();
+
+  // ---- email + WhatsApp links ----
+  $$(".js-email").forEach((a) => { a.href = `mailto:${CONTACT_EMAIL}`; if (!a.hasAttribute("data-icon")) a.textContent = CONTACT_EMAIL; });
+  const waLink = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+  $$(".js-wa").forEach((el) => {
+    if (!WHATSAPP_NUMBER) { el.hidden = true; return; }
+    const a = el.matches("a") ? el : el.querySelector("a");
+    if (a) { a.href = waLink(`Hello ${SITE_NAME}, I'd like to make an enquiry.`); a.target = "_blank"; a.rel = "noopener"; }
+  });
+
+  // ---- language (English / Tamil) ----
+  const originals = new Map();          // text node → English text
+  const attrs = [];                     // [element, attribute, English value]
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: (n) => (n.parentElement.closest("script, style, .no-tr") || !n.textContent.trim() ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+  });
+  while (walker.nextNode()) originals.set(walker.currentNode, walker.currentNode.textContent);
+  $$("[placeholder]").forEach((el) => attrs.push([el, "placeholder", el.getAttribute("placeholder")]));
+  const titleEn = document.title;
+  const labelsEn = {};                  // form field name → English label (used in messages)
+  $$("#contactForm [name]").forEach((f) => { const l = f.closest("label"); labelsEn[f.name] = l ? norm(l.firstChild.textContent) : f.name; });
+
+  const btn = document.getElementById("langToggle");
+  const setLang = (l) => {
+    lang = l;
+    document.documentElement.lang = l;
+    originals.forEach((en, node) => {
+      const key = norm(en);
+      node.textContent = l === "ta" && TA[key] ? en.match(/^\s*/)[0] + TA[key] + en.match(/\s*$/)[0] : en;
+    });
+    attrs.forEach(([el, a, en]) => el.setAttribute(a, t(norm(en))));
+    document.title = l === "ta" && TA[titleEn] ? TA[titleEn] : titleEn;
+    btn.textContent = l === "ta" ? "English" : "தமிழ்";
+    btn.setAttribute("aria-label", l === "ta" ? "Switch to English" : "தமிழில் பார்க்க");
+    try { localStorage.setItem("lang", l); } catch (e) {}
+  };
+  btn.addEventListener("click", () => setLang(lang === "ta" ? "en" : "ta"));
+  const wanted = new URLSearchParams(location.search).get("lang") || (() => { try { return localStorage.getItem("lang"); } catch (e) { return null; } })();
+  if (wanted === "ta") setLang("ta");
+
+  // ---- enquiry form: WhatsApp or email ----
+  const form = document.getElementById("contactForm");
+  const note = document.getElementById("formNote");
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    let ok = true;
+    ["name", "email"].forEach((n) => { const f = form.elements[n]; const v = f.value.trim() && f.checkValidity(); f.classList.toggle("is-invalid", !v); if (!v) ok = false; });
+    if (!ok) { note.textContent = t("Please enter your name and a valid email."); note.classList.add("is-error"); return; }
+    note.classList.remove("is-error");
+    const data = new FormData(form);
+    const lines = [...data.entries()].filter(([k]) => k !== "message").map(([k, v]) => `${labelsEn[k] || k}: ${v || "-"}`);
+    const msg = data.get("message") || "";
+    const via = e.submitter && e.submitter.dataset.send === "wa" ? "wa" : "mail";
+    if (via === "wa") {
+      window.open(waLink([`Hello ${SITE_NAME}, new enquiry:`, ...lines, "", msg].join("\n")), "_blank", "noopener");
+      note.textContent = t("Opening WhatsApp… Thank you! We'll reply shortly.");
+    } else {
+      const subject = `${SITE_NAME} enquiry — ${data.get("interest")}`;
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent([...lines, "", msg].join("\n"))}`;
+      note.textContent = t("Opening your email app… Thank you! We'll reply shortly.");
+    }
+  });
+});
+  </script>
+</body>
+</html>

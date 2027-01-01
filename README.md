@@ -1,43 +1,84 @@
-# StatsTech — Website
+# StatsTech — Websites
 
-The official website for **StatsTech** (statstech.in): statistical consultancy services and the
-launch of **Word Games India**.
+This repository holds **two websites**:
 
-It is a plain static site, so there is no build step or database. Any web host can serve it.
+| Website | Folder | What it is |
+|---|---|---|
+| **statstech.in** | the top folder (`index.html`) | Statistical analysis and consultancy only, plus one card that advertises StatsTech Solutions |
+| **solutions.statstech.in** | `solutions/` (`solutions/index.html`) | StatsTech Solutions: website & app design, development, deployment, maintenance, and advertising & content creation |
 
-**The whole website is one file: `index.html`.** The design, animations, contact form and logo
-are all built into it, so it looks complete even if it is the only file you open or upload.
-The `assets` folder only holds logo files for your own use (LinkedIn, documents and so on).
+Both are plain static sites: no build step, no database, no server. **Each website is one file,
+`index.html`.** The design, the English/Tamil switch, the contact form and the logo are built into it,
+so it looks complete even when it's the only file you open or upload.
 
 ```
-index.html          ← the complete website (styling and scripts are inside it)
-assets/             ← logo files for your own use; the website doesn't need them
-  logo.svg          ← full logo (mark + "StatsTech"), vector
-  logo.png          ← full logo, 1200×288 transparent PNG (for documents, email signatures)
-  logo-mark.svg     ← icon only, vector (used as the browser-tab icon)
-  logo-mark.png     ← icon only, 400×400 PNG (use as your LinkedIn / social profile picture)
-CNAME               ← tells GitHub Pages the domain is statstech.in (harmless elsewhere)
+index.html                ← statstech.in (everything is inside this file)
+CNAME                     ← tells GitHub Pages this site is statstech.in
+solutions/
+  index.html              ← solutions.statstech.in (everything is inside this file)
+  CNAME                   ← says "solutions.statstech.in" (used in Part 3 below)
+assets/                   ← logo files for your own use; the websites don't need them
+  logo.svg / logo.png           ← full logo (mark + "StatsTech")
+  logo-mark.svg / logo-mark.png ← icon only (use as your LinkedIn / social profile picture)
 ```
 
 ---
 
-## Step 0 — Preview it on your computer
+## Step 0 — Preview on your computer
 
-Download the project (on GitHub: **Code → Download ZIP**), unzip it, and double-click
-`index.html`. It opens in your browser exactly as it will look online.
+Download the project (on GitHub: **Code → Download ZIP**), unzip it, and double-click `index.html`
+or `solutions/index.html`. Each opens in your browser exactly as it will look online.
 
-## Step 1 — Contact email (already set)
+## Step 1 — Contact settings: email and WhatsApp
 
-Enquiries go to **statstech2023@gmail.com**. This address is set near the bottom of `index.html`, at the start of the `<script>` section:
+Each website's contact settings are near the bottom of its `index.html`, at the top of the
+`<script>` section:
 
 ```js
 const CONTACT_EMAIL = "statstech2023@gmail.com";
+const WHATSAPP_NUMBER = "";
 ```
 
-To use a different address later, change it there. The page picks it up everywhere it appears.
+- **Email** is already set to statstech2023@gmail.com.
+- **WhatsApp**: put your WhatsApp number between the quotes as **country code + number, digits
+  only**. For an Indian number 98765 43210, that's `"919876543210"`. While it's empty, every
+  WhatsApp button stays hidden. Once it's filled in, these appear:
+  - a green floating WhatsApp button at the bottom right of every page;
+  - a "Chat with us on WhatsApp" link in the contact section;
+  - a **Send on WhatsApp** button next to **Send by email** on the enquiry form.
 
-The contact form opens the visitor's own email app with their enquiry already filled in and
-addressed to this email. It needs no server, so it works on every hosting option below.
+  Change it in **both** files: `index.html` and `solutions/index.html`.
+
+How enquiries reach you: the visitor fills in the form, then taps **Send on WhatsApp** or **Send
+by email**. Their own WhatsApp or email app opens with the message already written and addressed
+to you, and they press Send. The message fields always arrive in English, even when the visitor
+used the Tamil version of the site.
+
+### Are any keys or secrets exposed?
+
+No. Neither website uses an API key, password or secret of any kind. Email and WhatsApp work
+through ordinary `mailto:` and `wa.me` links, which need no keys. The only contact details in
+the code, your email address and WhatsApp number, are ones you *want* visitors to see. So there's
+nothing to move into a backend.
+
+If you ever add a service that needs a secret key, such as a form service that emails you
+automatically, an SMS gateway or a payment provider, that key must live on a server or in that
+service's dashboard, **never** inside these `index.html` files. Anyone can read a website's files.
+
+## English / தமிழ்
+
+Both websites have a **தமிழ் / English** button in the menu bar. The visitor's choice is
+remembered on their device. You can also share a link that opens straight in Tamil:
+`https://statstech.in/?lang=ta` or `https://solutions.statstech.in/?lang=ta`.
+
+The Tamil text is in the `const TA = { … }` list in each `index.html`. Each line reads
+`"English text": "Tamil text",`. To change a Tamil translation, edit the right-hand side.
+**If you change any English text on the page, change the left-hand side of its line to match
+exactly**, otherwise that sentence will stay in English in Tamil mode. Brand names, web addresses
+and software names such as SPSS and Python intentionally stay in English.
+
+> The Tamil translations were written for you in one pass. Please have a native Tamil speaker
+> read through both sites once before you share them widely.
 
 ---
 
@@ -177,11 +218,47 @@ Use this only if **My Products** lists a **Web Hosting** plan, not just the doma
 4. In cPanel, open **SSL/TLS Status** and click **Run AutoSSL** for the padlock.
 In this case, skip Parts 1 and 2: GoDaddy connects the domain to its own hosting automatically.
 
+### Part 3 — Publish solutions.statstech.in (about 10 minutes)
+
+GitHub Pages gives **one web address per repository**, and this repository already serves
+statstech.in. So the Solutions site needs **its own repository**. It's a one-time setup.
+
+**3.1 Create the repository**
+
+1. On github.com, click **+** (top right) → **New repository**.
+2. Name it `statstech-solutions`, choose **Public**, and click **Create repository**.
+3. On the new repository's page, click **uploading an existing file**.
+4. Drag in **`index.html` and `CNAME` from this project's `solutions/` folder**, not the ones
+   from the top folder. Then click **Commit changes**.
+
+**3.2 Turn on Pages**
+
+1. In the new repository: **Settings → Pages**.
+2. Set **Source** to **Deploy from a branch**, **Branch** to **main**, folder **/ (root)**, then
+   click **Save**.
+3. Under **Custom domain**, type `solutions.statstech.in` and click **Save**.
+
+**3.3 Add the subdomain in GoDaddy**
+
+1. Open GoDaddy → **statstech.in** → **DNS**, the same page as in Part 2.
+2. Click **Add New Record** and enter Type **CNAME**, Name **solutions**, Value
+   **abbastatistician2026-a11y.github.io**, then click **Save**.
+   Don't change the four `A` records or the `www` record. Those keep statstech.in working.
+3. After 15 minutes to a few hours, tick **Enforce HTTPS** in the new repository's
+   **Settings → Pages**. As before, it can take up to an hour before the box becomes clickable.
+
+**Updating the Solutions site later:** edit `index.html` in the `statstech-solutions`
+repository. Editing the copy in this repository's `solutions/` folder doesn't change
+solutions.statstech.in, so keep the two copies in sync, or edit only the one in
+`statstech-solutions`.
+
 ---
 
 ## Step 3 — Check it
 
-- Open **https://statstech.in** and **https://www.statstech.in**. Both should load, with a padlock.
+- Open **https://statstech.in**, **https://www.statstech.in** and **https://solutions.statstech.in**.
+  All three should load, with a padlock.
+- Tap **தமிழ்** on each site, then check that it switches back with **English**.
 - Test on your phone. The menu turns into a ☰ button.
 - Send a test enquiry through the form.
 
@@ -196,7 +273,7 @@ address on your own domain, note that the domain doesn't include a mailbox. Choo
   Zoho gives you **MX** and **TXT** records. Add them in **GoDaddy → DNS**, the same page as above.
 
 Mail records (MX/TXT) and website records (A/CNAME) don't affect each other, so you can set up
-both. Afterwards, change `CONTACT_EMAIL` in `index.html` to the new address. Gmail can also
+both. Afterwards, change `CONTACT_EMAIL` in both `index.html` files to the new address. Gmail can also
 fetch mail from that mailbox, so everything still arrives in statstech2023@gmail.com:
 **Gmail → Settings → Accounts and Import → Check mail from other accounts**.
 
@@ -204,22 +281,28 @@ fetch mail from that mailbox, so everything still arrives in statstech2023@gmail
 
 ## Editing content later
 
-All text is in `index.html`, grouped by section with comments such as
-`<!-- ============ PRODUCTS ============ -->`.
+Text is in each `index.html`, grouped by section with comments such as
+`<!-- ============ SERVICES ============ -->`. After changing English text, update its
+Tamil line too (see **English / தமிழ்** above).
 
-- **Services**: statistical services are the six cards in the `SERVICES` section. Website, app,
-  dashboard and custom-tool services are in the dark **"Also from StatsTech"** box below them
-  (search for `class="digital`).
-- **Products**: each product is one `<article class="pcard …">` block in the `PRODUCTS` section.
-  - Word Games India is the first card, linked to https://wordgameindia.statstech.in. To change
-    the link, search `index.html` for `wordgameindia`.
-  - **To add a product:** copy the comment line `<!-- Product card: … -->` and the `<article>`
-    under it, paste the copy just before the "More products on the way" card, then change the
-    name, text, badge and link.
-  - For a product that has no preview picture, delete the `<a class="pcard__visual">…</a>` part
-    of the copy, and change `pcard pcard--wide` to just `pcard` so it becomes a normal-width card.
-- **Colours**: the `:root { … }` block at the start of the `<style>` section in `index.html`.
-- **LinkedIn / YouTube links**: the `CONTACT` section and the footer `social` icons in `index.html`.
+**statstech.in** (`index.html`)
+- **Statistical services**: the six cards in the `SERVICES` section.
+- **StatsTech Solutions advert**: the card at the end of the `SERVICES` section (search for
+  `class="sol-ad`).
+- **LinkedIn / YouTube links**: the `CONTACT` section and the footer icons.
 
-The game preview, chart and statistics in the hero and product sections are illustrative visuals,
-not real client data.
+**solutions.statstech.in** (`solutions/index.html`)
+- **Services**: the seven cards in the `SERVICES` section. Advertising & Content Creation is the
+  wide one.
+- **Our work**: each project is one `<article class="project">` block in the `WORK` section:
+  Unicorn Travel & Tourism, Unigo Pilot & Share Taxi, statstech.in and Word Games India.
+  To add a project, copy one block, change its name, text and link, then add its Tamil lines.
+  The Unigo card has no link yet. Replace `<span class="project__link project__link--muted">Mobile apps</span>`
+  with a link once the apps are on the Play Store or App Store.
+- **Why choose us**: the five short points in the `PRICING` section. No prices are listed; every
+  button asks for a free quote.
+
+**Both:** colours are in the `:root { … }` block at the top of the `<style>` section.
+
+The project pictures, the chart and the numbers shown in the design are illustrations, not
+screenshots of the real sites or real client data.
