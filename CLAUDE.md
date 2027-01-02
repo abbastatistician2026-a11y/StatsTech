@@ -22,7 +22,7 @@ Set in the `<script>` section of each `index.html`:
 
 Social links, the same on both sites (contact section and footer icons):
 
-- Instagram: https://www.instagram.com/statstech_official/
+- Instagram: https://www.instagram.com/statstechsolutions.in/
 - LinkedIn: https://www.linkedin.com/company/stats-tech/
 - YouTube: https://www.youtube.com/@statstech-y2x
 
