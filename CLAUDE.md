@@ -111,12 +111,15 @@ Read `social/README.md` before making posts. In short:
   Its projects are "StatsTech websites" and "StatsTech Solutions marketing". When the owner asks,
   update it with the db_* tools.
 
-## Client previews (unlisted)
+## Demo websites (unlisted)
 
-- `solutions.statstech.in/imayampromoters/`: a redesign of imayampromoters.com for a client.
-  It lives only in the `solutions-statstech` repo (folder `imayampromoters/`, with an `img/` folder).
-  It has `noindex`, and nothing on either site may link to it. All its content comes from the
-  client's current site; don't add facts.
-  Its enquiry form posts to the StatsTech receiver for now (`FORM_ENDPOINT`, site "Imayam Promoters (preview)").
-  Its own receiver, `imayampromoters/backend/google-apps-script.gs`, emails admin@imayampromoters.com and
-  sends the visitor an automatic thank-you; switch `FORM_ENDPOINT` to it once the client deploys it.
+- `solutions.statstech.in/realestate-demo/`: a real estate demo website to show to clients (the first one
+  was made for Imayam Promoters). It lives only in the `solutions-statstech` repo (folder `realestate-demo/`).
+  It has `noindex`, and nothing on either site may link to it.
+- **Everything in it is made up**: company "Nova Land Promoters", places (Lakeview, Hillview, ...,
+  "Demo District"), layouts, numbers, reviews, phone numbers (+91 00000 0000x), email `sales@example.com`.
+  All pictures are drawings (SVG in `img/`, made by a script) marked "Demo picture". The owner said:
+  never use a real company's names, photos, phone numbers, emails or property names in a demo.
+- Its enquiry form posts to the StatsTech receiver (`FORM_ENDPOINT`, site "Real estate demo website").
+  `realestate-demo/backend/google-apps-script.gs` is a receiver for a client's own Google account: it emails
+  `NOTIFY_EMAIL` and sends the visitor an automatic thank-you.
