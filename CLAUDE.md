@@ -116,10 +116,11 @@ Read `social/README.md` before making posts. In short:
 - `solutions.statstech.in/realestate-demo/`: a real estate demo website to show to clients (the first one
   was made for Imayam Promoters). It lives only in the `solutions-statstech` repo (folder `realestate-demo/`).
   It has `noindex`, and nothing on either site may link to it.
-- **Everything in it is made up**: company "Nova Land Promoters", places (Lakeview, Hillview, ...,
-  "Demo District"), layouts, numbers, reviews, phone numbers (+91 00000 0000x), email `sales@example.com`.
+- **Only the company name "Imayam Promoters" and its logo (our redrawn `img/imayam-logo.svg`) are real.**
+  Everything else is made up: places (Lakeview, Hillview, ..., "Demo District"), layouts, numbers,
+  reviews, founder ("FOUNDER NAME"), phone numbers (+91 00000 0000x), email `sales@example.com`.
   All pictures are drawings (SVG in `img/`, made by a script) marked "Demo picture". The owner said:
-  never use a real company's names, photos, phone numbers, emails or property names in a demo.
+  never use a real company's photos, phone numbers, emails, addresses, property names or history in a demo.
 - Its enquiry form posts to the StatsTech receiver (`FORM_ENDPOINT`, site "Real estate demo website").
   `realestate-demo/backend/google-apps-script.gs` is a receiver for a client's own Google account: it emails
   `NOTIFY_EMAIL` and sends the visitor an automatic thank-you.
